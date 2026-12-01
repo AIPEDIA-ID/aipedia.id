@@ -1,5 +1,5 @@
 import { db, schema } from '../../db';
-import { eq, and, gt } from 'drizzle-orm';
+import { eq, and, gt, isNull, or } from 'drizzle-orm';
 import { isProductionRuntime } from '../config/auth';
 import type { AstroCookies } from 'astro';
 
@@ -124,11 +124,20 @@ export async function validateSession(cookies: AstroCookies): Promise<AuthContex
 
     const currentUser = userList[0];
 
-    // Fetch user grants/entitlements
+    // Fetch user grants/entitlements. Expired entitlements never leave the
+    // database: canAccess() also re-checks expiresAt at check time (fail-closed).
     const userEntitlements = await db
       .select({ grant: schema.entitlements.grant })
       .from(schema.entitlements)
-      .where(eq(schema.entitlements.userId, currentUser.id));
+      .where(
+        and(
+          eq(schema.entitlements.userId, currentUser.id),
+          or(
+            isNull(schema.entitlements.expiresAt),
+            gt(schema.entitlements.expiresAt, now),
+          ),
+        ),
+      );
 
     const grants = userEntitlements.map((e) => e.grant);
 
