@@ -85,6 +85,42 @@ products:
       - Rencana Ekspansi Usaha & Valuasi Pasar
       - SOP Operasional Berstandar Korporat
 
+  - slug: course-ai-for-beginners
+    title: "Kursus: AI & Prompting untuk Pemula"
+    description: Kursus pengantar memahami cara kerja LLM (ChatGPT, Claude) dan cara merumuskan prompt agar hasilnya akurat, tidak berhalusinasi, dan relevan dengan konteks bisnis Anda.
+    price: 299000
+    originalPrice: 449000
+    currency: IDR
+    thumbnail: https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=700&q=80
+    badge: Kursus
+    visibility: public
+    access_level: starter
+    includes:
+      - course/ai-for-beginners
+      - tutorial/how-to-use-prompt
+    features:
+      - "4 Modul Terstruktur: Dasar AI hingga Evaluasi Hasil"
+      - "Rumus Prompt: Peran + Konteks + Tugas + Format Output"
+      - Teknik Mengatasi Halusinasi AI (RAG Sederhana)
+
+  - slug: custom-ai-marketing-pack
+    title: Custom AI Marketing Assistant Pack
+    description: Sistem instruksi lengkap untuk membangun Custom GPT asisten marketing pribadi yang mengerti brand voice, membalas komen, dan membuat caption untuk Anda.
+    price: 249000
+    originalPrice: 349000
+    currency: IDR
+    thumbnail: https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80
+    badge: Pro
+    visibility: public
+    access_level: pro
+    includes:
+      - prompts/custom-ai/ai-marketing-assistant
+      - tutorial/how-to-use-resource
+    features:
+      - Instruksi Lengkap CustomGPT Asisten Marketing
+      - Brand Voice & Kepribadian Asisten yang Konsisten
+      - Panduan Penggunaan Resource AIPEDIA
+
   - slug: ecommerce-auto-pilot
     title: E-Commerce & Marketplace Auto-Pilot
     description: Generator deskripsi produk Shopee & Tokopedia, formula penanganan komplain, dan skrip closing WhatsApp otomatis.

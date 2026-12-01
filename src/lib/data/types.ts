@@ -51,6 +51,8 @@ export type Product = {
   features?: string[];
   originalPrice?: number;
   badge?: string;
+  // Tier of content this product unlocks (null/absent for legacy entries).
+  access_level?: "free" | "starter" | "pro";
 };
 
 export type Bundle = Product;

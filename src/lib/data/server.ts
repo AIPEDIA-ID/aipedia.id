@@ -65,6 +65,11 @@ export async function getResourceById(id: string): Promise<Resource | null> {
 export async function getCatalog(): Promise<{ products: Product[]; bundles: Bundle[] }> {
   try {
     const catalog = getCatalogFromEngine(resourcesDir);
+    // Honor the product tier end-to-end; unknown values drop the field so a
+    // product can never read as a tier it is not.
+    const accessLevel = (v: any): "free" | "starter" | "pro" | undefined =>
+      v === "free" || v === "starter" || v === "pro" ? v : undefined;
+
     const products: Product[] = (catalog.products || []).map((p: any) => ({
       slug: p.slug || "product",
       title: p.title,
@@ -76,6 +81,7 @@ export async function getCatalog(): Promise<{ products: Product[]; bundles: Bund
       visibility: "public",
       thumbnail: p.thumbnail,
       badge: p.badge || undefined,
+      access_level: accessLevel(p.access_level),
       features: Array.isArray(p.features) ? p.features : undefined,
     }));
 
@@ -90,6 +96,7 @@ export async function getCatalog(): Promise<{ products: Product[]; bundles: Bund
       visibility: "public",
       thumbnail: b.thumbnail,
       badge: b.badge || undefined,
+      access_level: accessLevel(b.access_level),
       features: Array.isArray(b.features) ? b.features : undefined,
     }));
 
