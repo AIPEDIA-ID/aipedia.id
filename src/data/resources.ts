@@ -22,7 +22,7 @@ export const resources: Resource[] = [
     description:
       "Prompt untuk menyusun rangkaian email penjualan yang conversing, dari cold email hingga follow-up.",
     category: "llm-prompt",
-    access_level: "paid",
+    access_level: "starter",
     teaser:
       "Susun rangkaian email penjualan lengkap dengan subjek yang menarik dan isi yang membuat calon pembeli ingin membalas.",
     tools: ["ChatGPT", "Claude"],
@@ -48,7 +48,7 @@ export const resources: Resource[] = [
     description:
       "Prompt visual untuk membuat banner promosi yang menarik menggunakan Midjourney, lengkap dengan parameter dan gaya.",
     category: "visual-prompt",
-    access_level: "paid",
+    access_level: "starter",
     teaser:
       "Buat banner promosi profesional dengan Midjourney menggunakan prompt yang sudah dioptimalkan untuk berbagai gaya visual.",
     tools: ["Midjourney", "DALL-E"],
@@ -74,7 +74,7 @@ export const resources: Resource[] = [
     description:
       "Panduan membangun asisten AI khusus untuk menjawab pertanyaan pelanggan UMKM secara otomatis.",
     category: "custom-ai",
-    access_level: "paid",
+    access_level: "starter",
     teaser:
       "Buat asisten AI yang menjawab pertanyaan pelanggan tentang produk, harga, dan pengiriman tanpa perlu coding.",
     tools: ["Custom GPT", "Claude Projects", "OpenAI Assistants"],
@@ -116,7 +116,7 @@ export const resources: Resource[] = [
     description:
       "Kompilasi 200 prompt untuk berbagai tugas harian: email, rapat, ringkasan, brainstorming, dan lainnya.",
     category: "resource",
-    access_level: "paid",
+    access_level: "starter",
     teaser:
       "200 prompt terorganisir per kategori yang siap dipakai untuk menghemat waktu kerja harian Anda.",
     tools: ["ChatGPT", "Claude", "Gemini"],
@@ -150,7 +150,7 @@ export const resources: Resource[] = [
     description:
       "Pelajari cara menghubungkan AI dengan alat kerja sehari-hari menggunakan Zapier untuk otomatisasi yang hemat waktu.",
     category: "tutorial",
-    access_level: "paid",
+    access_level: "starter",
     teaser:
       "Hubungkan AI dengan Gmail, Google Sheets, dan Slack untuk otomatisasi alur kerja tanpa coding.",
     tools: ["Zapier", "OpenAI API", "Google Sheets"],
@@ -175,7 +175,7 @@ export const resources: Resource[] = [
     description:
       "Rangkaian prompt dan kerangka pikir untuk menyusun strategi go-to-market menggunakan AI sebagai co-pilot.",
     category: "founder-space",
-    access_level: "paid",
+    access_level: "starter",
     teaser:
       "Gunakan AI untuk meneliti pasar, menentukan positioning, dan menyusun rencana peluncuran produk Anda.",
     tools: ["ChatGPT", "Claude", "Perplexity"],
@@ -202,7 +202,7 @@ export const resources: Resource[] = [
     description:
       "Panduan menyusun pitch deck yang menarik investor menggunakan AI untuk setiap slide.",
     category: "founder-space",
-    access_level: "paid",
+    access_level: "starter",
     teaser:
       "Susun 10 slide pitch deck yang siap ditampilkan ke investor dengan bantuan AI dari awal hingga akhir.",
     tools: ["ChatGPT", "Gamma", "Tome"],
@@ -228,7 +228,7 @@ export const resources: Resource[] = [
     description:
       "Kursus lengkap untuk pemula yang ingin menguasai AI tools secara praktis. 4 modul, video, dan latihan.",
     category: "course",
-    access_level: "paid",
+    access_level: "pro",
     teaser:
       "Belajar AI dari nol: mengenal ChatGPT, menulis prompt efektif, otomatisasi tugas, dan menerapkan AI di pekerjaan harian.",
     tools: ["ChatGPT", "Claude", "Midjourney", "Zapier"],
@@ -274,7 +274,7 @@ export const resources: Resource[] = [
     description:
       "Panduan membuat asisten AI khusus untuk menganalisis data penjualan, pelanggan, dan keuangan.",
     category: "custom-ai",
-    access_level: "paid",
+    access_level: "starter",
     teaser:
       "Buat asisten AI yang membaca data bisnis Anda dan memberikan insight yang dapat ditindaklanjuti.",
     tools: ["ChatGPT Advanced Data Analysis", "Claude", "Google Sheets"],
@@ -300,7 +300,7 @@ export const resources: Resource[] = [
     description:
       "Panduan memulai Midjourney dari pendaftaran hingga membuat gambar pertama yang menarik.",
     category: "tutorial",
-    access_level: "paid",
+    access_level: "starter",
     teaser:
       "Mulai membuat gambar dengan AI menggunakan Midjourney dalam 20 menit, tanpa pengalaman desain.",
     tools: ["Midjourney", "Discord"],

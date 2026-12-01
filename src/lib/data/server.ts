@@ -17,8 +17,12 @@ function adaptResource(item: { id: string; data: Record<string, any>; content: s
     title: d.title || item.id,
     description: d.description || "",
     category: (d.category as any) || "llm-prompt",
-    // Map starter / pro / paid to 'paid', free to 'free'
-    access_level: d.access_level === "free" ? "free" : "paid",
+    // Honor the content tier end-to-end; an unknown value maps to 'pro' so it
+    // can never silently read as free (canAccess fails closed on it anyway).
+    access_level:
+      d.access_level === "free" || d.access_level === "starter" || d.access_level === "pro"
+        ? d.access_level
+        : "pro",
     teaser: d.teaser || d.description || "",
     tools: Array.isArray(d.tools) ? d.tools : [],
     topics: Array.isArray(d.topics) ? d.topics : [],

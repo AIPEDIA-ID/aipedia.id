@@ -29,18 +29,22 @@ const category = data.category || "llm-prompt";
 const isPaidProduct = data.price !== undefined;
 const priceLabel = isPaidProduct ? `Rp ${Math.round(data.price / 1000)}K` : "";
 
-const isPro = data.access_level === "paid" || data.access_level === "pro";
+const isPro = data.access_level === "pro";
 const badgeClass = isPaidProduct
   ? "bg-[var(--color-tint)] text-white"
   : isPro
     ? "bg-[rgba(0,122,255,0.1)] text-[var(--color-tint)] border border-[rgba(0,122,255,0.2)]"
-    : "bg-[var(--color-fill)] text-[var(--color-secondary-label)]";
+    : data.access_level === "starter"
+      ? "bg-[rgba(88,86,214,0.1)] text-[#5856d6] border border-[rgba(88,86,214,0.2)]"
+      : "bg-[var(--color-fill)] text-[var(--color-secondary-label)]";
 
 const badgeLabel = isPaidProduct
   ? data.badge || priceLabel
   : isPro
     ? "PRO"
-    : "GRATIS";
+    : data.access_level === "starter"
+      ? "STARTER"
+      : "GRATIS";
 
 const showBadge = true;
 const cardHref = `${hrefPrefix}/${resource.id}`;

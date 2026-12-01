@@ -7,7 +7,7 @@ export type Category =
   | "founder-space"
   | "course";
 
-export type AccessLevel = "free" | "paid";
+export type AccessLevel = "free" | "starter" | "pro";
 
 export type Resource = {
   id: string;

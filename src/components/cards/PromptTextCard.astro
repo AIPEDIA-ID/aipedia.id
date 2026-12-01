@@ -24,7 +24,8 @@ const typeIcons: Record<string, string> = {
   "founder-space": "briefcase",
   course: "video",
 };
-const isPro = badgeLabel === "PRO" || data.access_level === "paid";
+const isPro = badgeLabel === "PRO" || data.access_level === "pro";
+const isPaid = isPro || data.access_level === "starter";
 ---
 
 <a
@@ -48,9 +49,9 @@ const isPro = badgeLabel === "PRO" || data.access_level === "paid";
         {
           showBadge && (
             <span
-              class={isPro ? (locked ? "badge-tactile-locked" : "badge-tactile-pro") : badgeLabel === "GRATIS" ? "badge-tactile-free" : `text-xs px-2.5 py-0.5 rounded-full font-semibold ${badgeClass}`}
+              class={locked ? "badge-tactile-locked" : isPro ? "badge-tactile-pro" : badgeLabel === "GRATIS" ? "badge-tactile-free" : `text-xs px-2.5 py-0.5 rounded-full font-semibold ${badgeClass}`}
             >
-              {locked && isPro ? "🔒 PRO" : badgeLabel}
+              {locked && isPaid ? `🔒 ${badgeLabel}` : badgeLabel}
             </span>
           )
         }
