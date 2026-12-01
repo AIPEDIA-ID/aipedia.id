@@ -90,6 +90,8 @@ export const catalogProductSchema = z.object({
   thumbnail: z.string().optional(),
   badge: z.string().optional(),
   features: z.array(z.string()).optional().default([]),
+  // Tier of content this product unlocks; matches the resource access_level vocabulary.
+  access_level: z.enum(['free', 'starter', 'pro']).optional(),
   visibility: z.enum(['public', 'private']).default('public')
 });
 
@@ -103,7 +105,8 @@ export const catalogBundleSchema = z.object({
   includes: z.array(z.string()),
   thumbnail: z.string().optional(),
   badge: z.string().optional(),
-  features: z.array(z.string()).optional().default([])
+  features: z.array(z.string()).optional().default([]),
+  access_level: z.enum(['free', 'starter', 'pro']).optional()
 });
 
 export const catalogSchema = z.object({
