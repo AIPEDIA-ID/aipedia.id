@@ -1,5 +1,6 @@
 import { db, schema } from '../../db';
 import { eq, and, gt } from 'drizzle-orm';
+import { isProductionRuntime } from '../config/auth';
 import type { AstroCookies } from 'astro';
 
 export const SESSION_COOKIE_NAME = 'aipedia_session';
@@ -62,8 +63,10 @@ export async function validateSession(cookies: AstroCookies): Promise<AuthContex
     return { user: null, session: null, grants: [] };
   }
 
-  // Handle mock session
-  if (token.startsWith('mock_') || token === 'demo') {
+  // Mock/demo sessions carry full-access grants, so they are only honored
+  // outside a production runtime. In production a mock token falls through to
+  // the DB lookup below, which finds nothing and fails closed.
+  if (!isProductionRuntime() && (token.startsWith('mock_') || token === 'demo')) {
     return {
       user: {
         id: 'u_demo',

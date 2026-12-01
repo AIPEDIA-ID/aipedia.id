@@ -99,10 +99,12 @@ export async function getCatalog(): Promise<{ products: Product[]; bundles: Bund
 }
 
 import type { AstroCookies } from "astro";
-import { AUTH_CONFIG } from "../../config/auth";
+import { AUTH_CONFIG, isProductionRuntime } from "../../config/auth";
 import { validateSession, BYPASS_COOKIE_NAME } from "../auth";
 
 export function isMockBypassActive(cookies?: AstroCookies): boolean {
+  // The bypass cookie is a demo affordance and is ignored in production.
+  if (isProductionRuntime()) return false;
   const cookieVal = cookies?.get(BYPASS_COOKIE_NAME)?.value;
   if (cookieVal === "true") return true;
   if (cookieVal === "false") return false;

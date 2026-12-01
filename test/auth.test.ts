@@ -8,6 +8,20 @@ import {
 } from "../src/lib/auth";
 import { isMockBypassActive } from "../src/lib/data/server";
 import { GET as meHandler } from "../src/pages/api/auth/me";
+import { GET as mockToggleHandler } from "../src/pages/api/auth/mock-toggle";
+import { AUTH_CONFIG, isProductionRuntime } from "../src/config/auth";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+// Make the production-runtime guard mockable so tests can simulate production.
+vi.mock("../src/config/auth", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../src/config/auth")>();
+  return {
+    ...actual,
+    isProductionRuntime: vi.fn(() => false),
+  };
+});
 
 function createMockCookies(initial: Record<string, string> = {}) {
   const store = new Map<string, string>(Object.entries(initial));
@@ -23,9 +37,42 @@ function createMockCookies(initial: Record<string, string> = {}) {
   } as any;
 }
 
+function createRouteContext(cookies: any, urlStr: string) {
+  return {
+    cookies,
+    url: new URL(urlStr),
+    request: new Request(urlStr),
+    redirect: vi.fn(
+      (location: string, status?: number) =>
+        new Response(null, { status: status ?? 302, headers: { Location: location } }),
+    ),
+  } as any;
+}
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+/** Recursively collect files under src/pages containing the given needle. */
+function findPageReferences(needle: string): string[] {
+  const pagesDir = path.join(repoRoot, "src", "pages");
+  const offenders: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(dir)) {
+      const full = path.join(dir, entry);
+      if (statSync(full).isDirectory()) {
+        walk(full);
+      } else if (readFileSync(full, "utf-8").includes(needle)) {
+        offenders.push(path.relative(repoRoot, full));
+      }
+    }
+  };
+  walk(pagesDir);
+  return offenders;
+}
+
 describe("Authentication & Session Logic (src/lib/auth)", () => {
   beforeEach(() => {
     vi.resetAllMocks();
+    vi.mocked(isProductionRuntime).mockReturnValue(false);
   });
 
   it("validateSession returns unauthenticated context when no session cookie is present", async () => {
@@ -124,5 +171,84 @@ describe("Authentication & Session Logic (src/lib/auth)", () => {
       expect(data.user?.email).toBe("demo@aipedia.id");
       expect(data.grants.length).toBeGreaterThan(0);
     });
+  });
+});
+
+describe("Production auth hardening (membership spec D1)", () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+    vi.mocked(isProductionRuntime).mockReturnValue(false);
+  });
+
+  it("mockBypass defaults to false", () => {
+    expect(AUTH_CONFIG.mockBypass).toBe(false);
+  });
+
+  it("email sign-in endpoint is removed from the repo", () => {
+    const removedRoute = path.join(
+      repoRoot,
+      "src",
+      "pages",
+      "api",
+      "auth",
+      "sign-in",
+      "email.ts",
+    );
+    expect(existsSync(removedRoute)).toBe(false);
+  });
+
+  it("no page references the removed email sign-in endpoint", () => {
+    expect(findPageReferences("/api/auth/sign-in/email")).toEqual([]);
+  });
+
+  it("validateSession ignores mock session tokens in production", async () => {
+    vi.mocked(isProductionRuntime).mockReturnValue(true);
+
+    const cookies = createMockCookies({
+      [SESSION_COOKIE_NAME]: "mock_session_demo",
+    });
+    const result = await validateSession(cookies);
+
+    // Fail closed: a mock token must resolve to no user and no grants.
+    expect(result.user).toBeNull();
+    expect(result.session).toBeNull();
+    expect(result.grants).toEqual([]);
+  });
+
+  it("isMockBypassActive ignores the bypass cookie in production", () => {
+    vi.mocked(isProductionRuntime).mockReturnValue(true);
+
+    const cookies = createMockCookies({ [BYPASS_COOKIE_NAME]: "true" });
+    expect(isMockBypassActive(cookies)).toBe(false);
+  });
+
+  it("mock-toggle endpoint returns 404 in production", async () => {
+    vi.mocked(isProductionRuntime).mockReturnValue(true);
+
+    const res = await mockToggleHandler(
+      createRouteContext(
+        createMockCookies(),
+        "http://localhost/api/auth/mock-toggle?enable=true",
+      ),
+    );
+    expect(res.status).toBe(404);
+  });
+
+  it("mock-toggle endpoint toggles the bypass cookie outside production", async () => {
+    const cookies = createMockCookies();
+
+    const res = await mockToggleHandler(
+      createRouteContext(
+        cookies,
+        "http://localhost/api/auth/mock-toggle?enable=true",
+      ),
+    );
+
+    expect(res.status).toBe(302);
+    expect(cookies.set).toHaveBeenCalledWith(
+      BYPASS_COOKIE_NAME,
+      "true",
+      expect.objectContaining({ path: "/" }),
+    );
   });
 });
