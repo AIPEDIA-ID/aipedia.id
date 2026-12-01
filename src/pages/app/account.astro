@@ -4,10 +4,13 @@ import DashboardLayout from "../../layouts/DashboardLayout.astro";
 import StatusBadge from "../../components/StatusBadge.astro";
 import EmptyState from "../../components/EmptyState.astro";
 import { getCurrentUser, getOrders, isMockBypassActive } from "../../lib/data";
+import { isProductionRuntime } from "../../config/auth";
 
 const user = await getCurrentUser(Astro.cookies);
 const orders = user ? await getOrders(user.id, Astro.cookies) : [];
 const bypassActive = isMockBypassActive(Astro.cookies);
+// Demo affordances (bypass banner, one-click demo login) exist only outside production.
+const showMockTools = !isProductionRuntime();
 
 function formatDate(date: string): string {
   const d = new Date(date);
@@ -22,21 +25,23 @@ function formatPrice(price: number): string {
 <DashboardLayout title="Pengaturan Akun - AIPEDIA Workspace" activeNav="account" user={user}>
   {user ? (
     <div class="max-w-4xl mx-auto space-y-8">
-      <!-- Dev / Mock Access Control Banner -->
-      <div class="flex items-center justify-between p-3.5 rounded-xl border border-[var(--color-separator)] bg-[var(--color-fill)] text-xs">
-        <div class="flex items-center gap-2">
-          <span class={`inline-block w-2.5 h-2.5 rounded-full ${bypassActive ? 'bg-[#34c759]' : 'bg-[#ff9500]'}`}></span>
-          <span class="font-medium text-[var(--color-label)]">
-            Mode Akses Bebas: <strong>{bypassActive ? 'AKTIF (Semua Halaman Terbuka)' : 'NONAKTIF (Wajib Login)'}</strong>
-          </span>
+      {showMockTools && (
+        <!-- Dev / Mock Access Control Banner -->
+        <div class="flex items-center justify-between p-3.5 rounded-xl border border-[var(--color-separator)] bg-[var(--color-fill)] text-xs">
+          <div class="flex items-center gap-2">
+            <span class={`inline-block w-2.5 h-2.5 rounded-full ${bypassActive ? 'bg-[#34c759]' : 'bg-[#ff9500]'}`}></span>
+            <span class="font-medium text-[var(--color-label)]">
+              Mode Akses Bebas: <strong>{bypassActive ? 'AKTIF (Semua Halaman Terbuka)' : 'NONAKTIF (Wajib Login)'}</strong>
+            </span>
+          </div>
+          <a
+            href={`/api/auth/mock-toggle?enable=${bypassActive ? 'false' : 'true'}`}
+            class="font-semibold text-[var(--color-tint)] hover:underline"
+          >
+            {bypassActive ? 'Matikan untuk Test Login' : 'Nyalakan Akses Bebas'} &rarr;
+          </a>
         </div>
-        <a
-          href={`/api/auth/mock-toggle?enable=${bypassActive ? 'false' : 'true'}`}
-          class="font-semibold text-[var(--color-tint)] hover:underline"
-        >
-          {bypassActive ? 'Matikan untuk Test Login' : 'Nyalakan Akses Bebas'} &rarr;
-        </a>
-      </div>
+      )}
 
       <div>
         <h1 class="text-large-title page-title">Pengaturan Akun</h1>
@@ -118,18 +123,20 @@ function formatPrice(price: number): string {
         actionLabel="Masuk ke Akun"
         actionHref="/login"
       />
-      <div class="text-center p-4 rounded-xl border border-[var(--color-separator)] bg-[var(--color-fill)] text-xs text-[var(--color-secondary-label)] space-y-2">
-        <p class="font-medium text-[var(--color-label)]">Opsi Cepat Demo & Pengembangan:</p>
-        <div class="flex items-center justify-center gap-3">
-          <a href="/api/auth/mock-login" class="text-[var(--color-tint)] font-semibold hover:underline">
-            ⚡ Masuk Cepat Akun Demo
-          </a>
-          <span>•</span>
-          <a href="/api/auth/mock-toggle?enable=true" class="text-[var(--color-tint)] font-semibold hover:underline">
-            Aktifkan Akses Bebas
-          </a>
+      {showMockTools && (
+        <div class="text-center p-4 rounded-xl border border-[var(--color-separator)] bg-[var(--color-fill)] text-xs text-[var(--color-secondary-label)] space-y-2">
+          <p class="font-medium text-[var(--color-label)]">Opsi Cepat Demo & Pengembangan:</p>
+          <div class="flex items-center justify-center gap-3">
+            <a href="/api/auth/mock-login" class="text-[var(--color-tint)] font-semibold hover:underline">
+              ⚡ Masuk Cepat Akun Demo
+            </a>
+            <span>•</span>
+            <a href="/api/auth/mock-toggle?enable=true" class="text-[var(--color-tint)] font-semibold hover:underline">
+              Aktifkan Akses Bebas
+            </a>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )}
 </DashboardLayout>

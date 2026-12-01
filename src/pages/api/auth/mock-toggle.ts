@@ -1,10 +1,15 @@
 import type { APIRoute } from 'astro';
 import { BYPASS_COOKIE_NAME, SESSION_MAX_AGE } from '../../../lib/auth';
-import { AUTH_CONFIG } from '../../../config/auth';
+import { AUTH_CONFIG, isProductionRuntime } from '../../../config/auth';
 
 export const prerender = false;
 
 export const GET: APIRoute = async ({ cookies, url, request, redirect }) => {
+  // Mock bypass is a demo affordance; the toggle endpoint does not exist in production.
+  if (isProductionRuntime()) {
+    return new Response('Not found', { status: 404 });
+  }
+
   const enableParam = url.searchParams.get('enable');
   let currentVal = cookies.get(BYPASS_COOKIE_NAME)?.value;
   let nextState: boolean;
