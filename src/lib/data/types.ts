@@ -76,3 +76,18 @@ export type Order = {
 };
 
 export type Grant = string;
+
+/**
+ * Membership lifecycle as the UI sees it (mirrors db membership_status enum).
+ * "none" means no livable membership row exists for the user.
+ */
+export type MembershipStatus = "active" | "past_due" | "cancelling" | "expired";
+
+export type MembershipView = {
+  plan: string;
+  status: MembershipStatus;
+  /** ISO timestamp of the current period end (renewal or access end). */
+  currentPeriodEnd: string;
+  /** ISO timestamp of the member's cancel request, when present. */
+  canceledAt?: string;
+};

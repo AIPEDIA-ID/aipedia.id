@@ -3,8 +3,9 @@ export const prerender = false;
 import DashboardLayout from "../../layouts/DashboardLayout.astro";
 import ResourceCard from "../../components/ResourceCard.astro";
 import Icon from "../../components/Icon.astro";
-import { getResources, getCurrentUser, getGrants } from "../../lib/data";
+import { getResources, getCurrentUser, getGrants, getMembershipForUser } from "../../lib/data";
 import { canAccess } from "../../lib/access";
+import { presentMembershipStatus } from "../../lib/membership-ui";
 
 const user = await getCurrentUser(Astro.cookies);
 if (!user) {
@@ -12,6 +13,8 @@ if (!user) {
 }
 const grants = await getGrants(user.id, Astro.cookies);
 const allResources = await getResources();
+const membership = await getMembershipForUser(user.id, Astro.cookies);
+const membershipStatusView = membership ? presentMembershipStatus(membership.status) : null;
 
 const accessibleResources = allResources.filter((r) => canAccess(r, grants));
 
@@ -45,6 +48,33 @@ const categories = [
       </div>
 
       <div class="flex items-center gap-3 shrink-0">
+        {membership && membershipStatusView ? (
+          <a
+            href="/app/account"
+            class="workspace-badge px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--color-fill)] border border-[var(--color-separator)] text-[var(--color-secondary-label)] hover:border-[var(--color-tint)] transition-colors"
+            data-membership-chip={membership.status}
+          >
+            <span
+              class:list={[
+                "inline-block w-1.5 h-1.5 rounded-full mr-1.5",
+                membershipStatusView.tone === "positive"
+                  ? "bg-[#34c759]"
+                  : membershipStatusView.tone === "warning"
+                    ? "bg-[#ff9500]"
+                    : "bg-[var(--color-tertiary-label)]",
+              ]}
+            ></span>
+            Pro · {membershipStatusView.label}
+          </a>
+        ) : (
+          <a
+            href="/app/account#membership"
+            class="px-3 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#ffe580] to-[#f2c94c] text-[#3d2700] border border-[#f2c94c]/40 shadow-xs hover:opacity-90 transition-opacity"
+            data-membership-chip="none"
+          >
+            👑 Buka All-Access
+          </a>
+        )}
         <div
           class="workspace-badge px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--color-fill)] border border-[var(--color-separator)] text-[var(--color-secondary-label)]"
         >

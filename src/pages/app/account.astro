@@ -3,17 +3,39 @@ export const prerender = false;
 import DashboardLayout from "../../layouts/DashboardLayout.astro";
 import StatusBadge from "../../components/StatusBadge.astro";
 import EmptyState from "../../components/EmptyState.astro";
-import { getCurrentUser, getOrders, isMockBypassActive } from "../../lib/data";
+import { getCurrentUser, getOrders, getGrants, getMembershipForUser, isMockBypassActive } from "../../lib/data";
+import { presentMembershipStatus, presentEntitlementExpiry } from "../../lib/membership-ui";
 import { isProductionRuntime } from "../../config/auth";
+import { db, schema } from "../../../db";
+import { eq, desc } from "drizzle-orm";
 
 const user = await getCurrentUser(Astro.cookies);
 const orders = user ? await getOrders(user.id, Astro.cookies) : [];
+const membership = user ? await getMembershipForUser(user.id, Astro.cookies) : null;
 const bypassActive = isMockBypassActive(Astro.cookies);
 // Demo affordances (bypass banner, one-click demo login) exist only outside production.
 const showMockTools = !isProductionRuntime();
 
-function formatDate(date: string): string {
-  const d = new Date(date);
+// Entitlements with their expiry for the access list. Mock users have no rows.
+let entitlementRows: { grant: string; expiresAt: Date | null }[] = [];
+if (user && db) {
+  try {
+    entitlementRows = await db
+      .select({ grant: schema.entitlements.grant, expiresAt: schema.entitlements.expiresAt })
+      .from(schema.entitlements)
+      .where(eq(schema.entitlements.userId, user.id))
+      .orderBy(desc(schema.entitlements.createdAt))
+      .limit(50);
+  } catch (error) {
+    console.error("[Account] Failed to load entitlements:", error);
+  }
+}
+
+const statusView = membership ? presentMembershipStatus(membership.status) : null;
+const periodEnd = membership ? new Date(membership.currentPeriodEnd) : null;
+
+function formatDate(date: string | Date): string {
+  const d = typeof date === "string" ? new Date(date) : date;
   return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
 }
 
@@ -63,6 +85,151 @@ function formatPrice(price: number): string {
           <span>Katalog Toko &rarr;</span>
         </a>
       </div>
+
+      <!-- Membership Status Card -->
+      <section id="membership" class="space-y-3">
+        <div class="flex items-center justify-between pb-1 border-b border-[var(--color-separator)]">
+          <h2 class="text-base font-semibold text-[var(--color-label)]">Keanggotaan</h2>
+          {membership && statusView && (
+            <span
+              class:list={[
+                "px-2.5 py-0.5 rounded-full text-xs font-semibold border",
+                statusView.tone === "positive"
+                  ? "bg-[rgba(52,199,89,0.1)] text-[#248a3d] border-[rgba(52,199,89,0.25)]"
+                  : statusView.tone === "warning"
+                    ? "bg-[rgba(255,149,0,0.1)] text-[#c93400] border-[rgba(255,149,0,0.25)]"
+                    : "bg-[var(--color-fill)] text-[var(--color-secondary-label)] border-[var(--color-separator)]",
+              ]}
+              data-membership-status={membership.status}
+            >
+              {statusView.label}
+            </span>
+          )}
+        </div>
+
+        {membership && statusView && periodEnd ? (
+          <div class="apple-card p-6 space-y-4">
+            <div class="flex items-start justify-between gap-4 flex-wrap">
+              <div class="space-y-1">
+                <h3 class="text-lg font-bold text-[var(--color-label)]">
+                  AIPEDIA Pro — All-Access
+                </h3>
+                <p class="text-sm text-[var(--color-secondary-label)] max-w-lg">
+                  {statusView.description}
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="flex items-center gap-2 p-3.5 rounded-xl border border-[var(--color-separator)] bg-[var(--color-fill)] text-sm"
+              data-testid="membership-period"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="text-[var(--color-secondary-label)] shrink-0">
+                <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.5" />
+                <path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <span class="font-medium text-[var(--color-label)]">{statusView.periodLabel}:</span>
+              <span class="font-semibold text-[var(--color-label)]">{formatDate(periodEnd)}</span>
+            </div>
+
+            <div class="flex items-center gap-3 flex-wrap" data-testid="membership-actions">
+              {membership.status === "expired" ? (
+                <button
+                  type="button"
+                  id="membership-subscribe-btn"
+                  class="btn-primary-sm text-xs py-2 px-4"
+                  data-endpoint="/api/membership/subscribe"
+                >
+                  <span>Berlangganan Kembali</span>
+                </button>
+              ) : membership.status === "cancelling" ? (
+                <button
+                  type="button"
+                  id="membership-resume-btn"
+                  class="btn-primary-sm text-xs py-2 px-4"
+                  data-endpoint="/api/membership/cancel"
+                >
+                  <span>Aktifkan Kembali</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  id="membership-cancel-btn"
+                  class="text-xs py-2 px-4 rounded-lg border border-[rgba(255,59,48,0.35)] text-[#ff3b30] font-semibold hover:bg-[rgba(255,59,48,0.06)] transition-colors"
+                  data-endpoint="/api/membership/cancel"
+                >
+                  <span>Batalkan Keanggotaan</span>
+                </button>
+              )}
+              <a href="/catalog" class="btn-secondary-sm text-xs py-2 px-3">
+                <span>Jelajahi Materi &rarr;</span>
+              </a>
+            </div>
+            <p class="text-xs text-[var(--color-tertiary-label)]" id="membership-action-msg" hidden></p>
+          </div>
+        ) : (
+          <div class="apple-card p-6 space-y-3" data-testid="membership-none">
+            <div class="flex items-start justify-between gap-4 flex-wrap">
+              <div class="space-y-1">
+                <h3 class="text-lg font-bold text-[var(--color-label)]">AIPEDIA Pro — All-Access</h3>
+                <p class="text-sm text-[var(--color-secondary-label)] max-w-lg">
+                  Buka semua kursus, prompt pack, dan materi pro dengan satu langganan bulanan.
+                </p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--color-fill)] text-[var(--color-secondary-label)] border border-[var(--color-separator)]">
+                Belum Berlangganan
+              </span>
+            </div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <button
+                type="button"
+                id="membership-subscribe-btn"
+                class="btn-primary-sm text-xs py-2 px-4"
+                data-endpoint="/api/membership/subscribe"
+              >
+                <span>Berlangganan — Rp129.000/bulan</span>
+              </button>
+              <a href="/catalog" class="btn-secondary-sm text-xs py-2 px-3">
+                <span>Lihat Katalog &rarr;</span>
+              </a>
+            </div>
+          </div>
+        )}
+      </section>
+
+      <!-- Entitlements / Access List -->
+      {user && entitlementRows.length > 0 && (
+        <section id="access" class="space-y-3">
+          <div class="flex items-center justify-between pb-1 border-b border-[var(--color-separator)]">
+            <h2 class="text-base font-semibold text-[var(--color-label)]">Akses &amp; Kepemilikan</h2>
+            <span class="text-xs text-[var(--color-secondary-label)]">{entitlementRows.length} hak akses</span>
+          </div>
+          <div class="apple-card overflow-hidden">
+            {entitlementRows.map((row) => {
+              const badge = presentEntitlementExpiry(row.expiresAt ? new Date(row.expiresAt) : null);
+              return (
+                <div class="entitlement-row" data-expiry-badge={badge.label}>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-mono text-xs text-[var(--color-label)] truncate">{row.grant}</span>
+                  </div>
+                  <span
+                    class:list={[
+                      "px-2 py-0.5 rounded-full text-[11px] font-semibold border shrink-0",
+                      badge.tone === "positive"
+                        ? "bg-[rgba(52,199,89,0.1)] text-[#248a3d] border-[rgba(52,199,89,0.25)]"
+                        : badge.tone === "warning"
+                          ? "bg-[rgba(255,149,0,0.1)] text-[#c93400] border-[rgba(255,149,0,0.25)]"
+                          : "bg-[var(--color-fill)] text-[var(--color-secondary-label)] border-[var(--color-separator)]",
+                    ]}
+                  >
+                    {badge.label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <!-- Order History Section -->
       <section id="orders" class="space-y-3">
@@ -141,6 +308,53 @@ function formatPrice(price: number): string {
   )}
 </DashboardLayout>
 
+<script>
+  // Membership lifecycle actions: cancel (POST /api/membership/cancel),
+  // resume (PUT /api/membership/resume), subscribe
+  // (POST /api/membership/subscribe). Each drives the route end-to-end and
+  // reloads so the server-rendered state — the source of truth — re-renders.
+  const msg = document.getElementById("membership-action-msg") as HTMLElement | null;
+
+  function showMsg(text: string): void {
+    if (msg) {
+      msg.textContent = text;
+      msg.hidden = false;
+    }
+  }
+
+  function setBusy(btn: HTMLButtonElement, busy: boolean): void {
+    btn.disabled = busy;
+    btn.style.opacity = busy ? "0.5" : "";
+    btn.style.pointerEvents = busy ? "none" : "";
+  }
+
+  async function membershipAction(btn: HTMLButtonElement): Promise<void> {
+    const endpoint = btn.dataset.endpoint || "";
+    const method = btn.id === "membership-resume-btn" ? "PUT" : "POST";
+    setBusy(btn, true);
+    showMsg("Memproses…");
+    try {
+      const res = await fetch(endpoint, { method, headers: { "Content-Type": "application/json" } });
+      const body = await res.json().catch(() => null);
+      if (res.ok && body?.success) {
+        window.location.reload();
+        return;
+      }
+      showMsg(body?.error || "Terjadi kesalahan. Coba lagi.");
+      setBusy(btn, false);
+    } catch (err) {
+      console.error("[Membership] action failed:", err);
+      showMsg("Tidak dapat menghubungi server. Coba lagi.");
+      setBusy(btn, false);
+    }
+  }
+
+  for (const id of ["membership-cancel-btn", "membership-resume-btn", "membership-subscribe-btn"]) {
+    const btn = document.getElementById(id) as HTMLButtonElement | null;
+    btn?.addEventListener("click", () => membershipAction(btn));
+  }
+</script>
+
 <style>
   .orders-header {
     display: grid;
@@ -178,6 +392,17 @@ function formatPrice(price: number): string {
   }
   .settings-row:hover {
     background: var(--color-fill);
+  }
+  .entitlement-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--color-separator);
+  }
+  .entitlement-row:last-child {
+    border-bottom: none;
   }
   @media (max-width: 640px) {
     .orders-header { display: none; }

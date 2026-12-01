@@ -1,5 +1,7 @@
 import path from "node:path";
-import type { Resource, Product, Bundle, User, Order } from "./types";
+import type { Resource, Product, Bundle, User, Order, MembershipView } from "./types";
+import { db as appDb, schema } from "../../../db";
+import { eq, desc } from "drizzle-orm";
 import { getAllResources, getResourceById as getResourceByIdFromEngine, getCatalog as getCatalogFromEngine } from "../../../resources/index.ts";
 import { mockUser, mockLoggedIn, mockGrants, mockOrders, products as fallbackProducts, bundles as fallbackBundles } from "../../data/catalog";
 import { resources as fallbackResources } from "../../data/resources";
@@ -171,4 +173,45 @@ export async function getOrders(userId: string, cookies?: AstroCookies): Promise
 
 export async function getOrder(orderId: string): Promise<Order | null> {
   return mockOrders.find((o) => o.id === orderId) ?? null;
+}
+
+/**
+ * The user's membership row for UI surfaces, through the same seam as
+ * getCurrentUser/getGrants. Returns null when no livable membership exists
+ * (signed out, no row, or the only row is expired). DB unavailable (build
+ * time) → null, matching the null-stub convention in db/index.ts.
+ */
+export async function getMembershipForUser(
+  userId: string,
+  cookies?: AstroCookies,
+): Promise<MembershipView | null> {
+  if (isMockBypassActive(cookies) || userId === mockUser.id || !appDb) {
+    return null;
+  }
+
+  try {
+    const rows = await appDb
+      .select()
+      .from(schema.memberships)
+      .where(eq(schema.memberships.userId, userId))
+      .orderBy(desc(schema.memberships.createdAt))
+      .limit(1);
+
+    const membership = rows[0];
+    // Expired rows still surface: the spec's lifecycle table requires the
+    // account page to show the lapsed state (what was lost + resubscribe),
+    // not a generic "not subscribed" card. The fail-closed access check has
+    // already lapsed the grants; presentation is the expired view.
+    if (!membership) return null;
+
+    return {
+      plan: membership.plan,
+      status: membership.status,
+      currentPeriodEnd: membership.currentPeriodEnd.toISOString(),
+      canceledAt: membership.canceledAt ? membership.canceledAt.toISOString() : undefined,
+    };
+  } catch (error) {
+    console.error("[Data] Failed to load membership:", error);
+    return null;
+  }
 }
