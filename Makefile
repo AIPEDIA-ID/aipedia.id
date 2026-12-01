@@ -64,7 +64,7 @@ test-file: ## Run a specific test file (e.g. make test-file FILE=test/checkout.t
 	yarn vitest run $(FILE)
 
 ##@ ⚙️ Operations & Manufacturing (ops-*)
-.PHONY: ops-sync ops-sync-web ops-icons ops-prompts ops-build ops-content
+.PHONY: ops-sync ops-sync-web ops-icons ops-prompts ops-build ops-content ops-member-help ops-member-grant ops-member-revoke ops-member-extend ops-member-status
 ops-sync: ## Full sync: SSOT assistants.json -> web characters, CustomGPT prompts & guide
 	python3 ops/scripts/manager.py generate-all
 
@@ -82,6 +82,25 @@ ops-build: ## Compile customer deliverables (PDF guides and packaged ZIPs)
 
 ops-content: ## Run automated social media carousel slide and caption generator
 	python3 ops/content-generator/generator.py
+
+ops-member-help: ## Show member support operations usage
+	@echo -e "Usage: make ops-member-<action> EMAIL=<email> [GRANT=<grant>] [EXPIRES=<ISO>|DAYS=<n>]\n"
+	@echo -e "  $(GREEN)ops-member-grant$(RESET)   Grant an entitlement (perpetual unless EXPIRES or DAYS is set)"
+	@echo -e "  $(GREEN)ops-member-revoke$(RESET)  Revoke an entitlement by grant string"
+	@echo -e "  $(GREEN)ops-member-extend$(RESET)  Extend an expiring entitlement by DAYS days"
+	@echo -e "  $(GREEN)ops-member-status$(RESET)  Print a member's grants + memberships as JSON"
+
+ops-member-grant: ## Grant an entitlement to a member by email (D7 support tooling)
+	npx tsx ops/member-ops-cli.ts grant --email "$(EMAIL)" --grant "$(GRANT)" $(if $(EXPIRES),--expires "$(EXPIRES)") $(if $(DAYS),--days "$(DAYS)")
+
+ops-member-revoke: ## Revoke an entitlement from a member by email (D7 support tooling)
+	npx tsx ops/member-ops-cli.ts revoke --email "$(EMAIL)" --grant "$(GRANT)"
+
+ops-member-extend: ## Extend a member's expiring entitlement by DAYS days (D7 support tooling)
+	npx tsx ops/member-ops-cli.ts extend --email "$(EMAIL)" --grant "$(GRANT)" --days "$(DAYS)"
+
+ops-member-status: ## Print a member's entitlement + membership status as JSON (D7 support tooling)
+	npx tsx ops/member-ops-cli.ts status --email "$(EMAIL)"
 
 ##@ 🗄️ Database & Drizzle ORM (db-*)
 .PHONY: db-generate db-push db-studio
