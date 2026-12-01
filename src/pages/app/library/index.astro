@@ -5,10 +5,17 @@ import Card from "../../../components/Card.astro";
 import ResourceCard from "../../../components/ResourceCard.astro";
 import CopyButton from "../../../components/CopyButton.astro";
 import Pagination from "../../../components/Pagination.astro";
-import { getResources, getCurrentUser } from "../../../lib/data";
+import { getResources, getCurrentUser, getGrants } from "../../../lib/data";
+import { canAccess } from "../../../lib/access";
 
 const user = await getCurrentUser(Astro.cookies);
 const resources = await getResources();
+// Tier-aware locking: signed-out visitors see free resources readable and
+// paid ones locked; grants (checked fail-closed at access time) open the rest.
+const grants = user ? await getGrants(user.id, Astro.cookies) : [];
+const lockedIds = new Set(
+  resources.filter((r) => !canAccess(r, grants)).map((r) => r.id),
+);
 const freshResource =
   resources.find(
     (r) =>
@@ -142,7 +149,7 @@ const totalPages = Math.ceil(resources.length / PAGE_SIZE);
           data-tools={r.tools.join(" ").toLowerCase()}
           data-topics={r.topics.join(" ").toLowerCase()}
         >
-          <ResourceCard resource={r} hrefPrefix="/app/r" />
+          <ResourceCard resource={r} locked={lockedIds.has(r.id)} hrefPrefix="/app/r" />
         </div>
       ))
     }
