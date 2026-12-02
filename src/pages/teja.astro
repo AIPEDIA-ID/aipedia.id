@@ -1,0 +1,25 @@
+---
+// Legacy alias: /teja historically hosted the Teja specialist sales page.
+// It now renders the shared data-driven template with the same checkout
+// slug ("teja"), so old links and checkout flows keep working.
+import SalesLayout from "../layouts/SalesLayout.astro";
+import SpecialistSalesPage from "../components/SpecialistSalesPage.astro";
+import { resolveSpecialistPageCopy } from "../data/specialist-pages";
+import { parseAssistantPrice } from "../lib/data";
+import { assistants } from "../data/assistants";
+
+const assistant = assistants.find((a) => a.id === "teja")!;
+const copy = resolveSpecialistPageCopy(assistant);
+const price = parseAssistantPrice(assistant.price);
+const formattedPrice = `Rp${price.toLocaleString("id-ID")}`;
+const bundleFormattedPrice = `Rp999.000`; // bundle-all-access, matches resources/catalog.yaml
+---
+
+<SalesLayout title={copy.metaTitle} description={copy.metaDescription}>
+  <SpecialistSalesPage
+    assistant={assistant}
+    copy={copy}
+    formattedPrice={formattedPrice}
+    bundleFormattedPrice={bundleFormattedPrice}
+  />
+</SalesLayout>
