@@ -80,22 +80,193 @@ const faqs = [
     a: "Akses terbuka otomatis secara instan setelah pembayaran Midtrans atau QRIS berhasil. Anda dapat langsung membuka semua prompt dan template di dashboard.",
   },
 ];
+
+// AI timeline milestones (ABM section). Every date and source URL was
+// verified on the official announcement page this session.
+const timelineMilestones = [
+  {
+    vendor: "OpenAI",
+    date: "30 NOV 2022",
+    year: "2022",
+    headline: "ChatGPT membuka era AI generatif",
+    description:
+      "OpenAI memperkenalkan ChatGPT sebagai research preview gratis pada 30 November 2022. Format percakapan yang bisa menjawab pertanyaan lanjutan dan mengakui kesalahan membuat AI generatif untuk pertama kalinya terasa bisa dipakai siapa saja. Ekosistem prompt, kursus, dan tool yang ada sekarang lahir dari momen ini.",
+    sourceUrl: "https://openai.com/index/chatgpt/",
+    related: [
+      { href: "/r/course/ai-for-beginners", title: "AI & Prompting untuk Pemula", tag: "KURSUS" },
+      { href: "/r/tutorial/how-to-use-prompt", title: "Cara Menggunakan Prompt Ini", tag: "TUTORIAL" },
+    ],
+  },
+  {
+    vendor: "OpenAI",
+    date: "14 MAR 2023",
+    year: "2023",
+    headline: "GPT-4 menaikkan standar kualitas jawaban",
+    description:
+      "GPT-4 dirilis 14 Maret 2023 sebagai model paling canggih OpenAI saat itu. Menurut evaluasi internal OpenAI, model ini 82% lebih kecil kemungkinannya merespons permintaan yang dilarang dan 40% lebih mungkin menghasilkan jawaban faktual dibanding GPT-3.5. Kemampuan menalar pada instruksi kompleks menjadikannya standar baru untuk tugas bisnis.",
+    sourceUrl: "https://openai.com/index/gpt-4/",
+    related: [
+      { href: "/r/prompts/llm-prompt/copywriting-marketing/copy-ads-facebook-ig", title: "Copy Ads Facebook/Instagram (AIDA Formula)", tag: "PROMPT" },
+      { href: "/r/prompts/llm-prompt/copywriting-marketing/framework-copy-pas-problem-agitate-solve", title: "Framework PAS: Problem-Agitate-Solve", tag: "PROMPT" },
+      { href: "/products/bundle-all-access", title: "All-Access Pass", tag: "PAKET" },
+    ],
+  },
+  {
+    vendor: "Google",
+    date: "06 DES 2023",
+    year: "2023",
+    headline: "Gemini: jawaban Google untuk model frontier",
+    description:
+      "Google memperkenalkan Gemini pada 6 Desember 2023 sebagai model paling andal yang pernah dibuatnya, dirilis bersama oleh CEO Sundar Pichai dan Demis Hassabis. Generasi pertama ini multimodal native sejak pelatihan dan menjadi fondasi seluruh produk AI Google berikutnya.",
+    sourceUrl: "https://blog.google/technology/ai/google-gemini-ai/",
+    related: [
+      { href: "/r/tutorial/keyword-research-guide", title: "Cara Riset Keyword Menggunakan ChatGPT", tag: "TUTORIAL" },
+      { href: "/r/tutorial/how-to-use-prompt", title: "Cara Menggunakan Prompt Ini", tag: "TUTORIAL" },
+    ],
+  },
+  {
+    vendor: "Anthropic",
+    date: "04 MAR 2024",
+    year: "2024",
+    headline: "Claude 3 hadir dalam tiga tingkat",
+    description:
+      "Anthropic merilis keluarga Claude 3 pada 4 Maret 2024 dengan tiga tingkat kemampuan: Haiku, Sonnet, dan Opus. Menurut Anthropic, Opus mengungguli pesaingnya di benchmark standar industri seperti MMLU dan GPQA, dan API-nya tersedia di 159 negara sejak hari pertama.",
+    sourceUrl: "https://www.anthropic.com/news/claude-3-family",
+    related: [
+      { href: "/r/prompts/llm-prompt/copywriting-marketing/copy-ads-facebook-ig", title: "Copy Ads Facebook/Instagram (AIDA Formula)", tag: "PROMPT" },
+      { href: "/r/prompts/llm-prompt/copywriting-marketing/copy-landing-page-hero", title: "Copy Landing Page Hero", tag: "PROMPT" },
+    ],
+  },
+  {
+    vendor: "OpenAI",
+    date: "13 MEI 2024",
+    year: "2024",
+    headline: "GPT-4o membawa real-time multimodal",
+    description:
+      "GPT-4o (\u201Co\u201D untuk omni) diumumkan 13 Mei 2024 sebagai model flagship OpenAI yang menalar lintas audio, visual, dan teks sekaligus. Respons audionya bisa selambat 232 milidetik — setara tempo percakapan manusia — dengan harga API 50% lebih murah dari GPT-4 Turbo.",
+    sourceUrl: "https://openai.com/index/hello-gpt-4o/",
+    related: [
+      { href: "/r/prompts/visual-prompt/minimalist-tech-logo", title: "Modern Minimalist Tech Logo", tag: "VISUAL" },
+      { href: "/r/prompts/custom-ai/ai-marketing-assistant", title: "AI Marketing Assistant (CustomGPT)", tag: "CUSTOM AI" },
+    ],
+  },
+  {
+    vendor: "OpenAI",
+    date: "12 SEP 2024",
+    year: "2024",
+    headline: "o1: model yang belajar berpikir dulu",
+    description:
+      "OpenAI merilis seri o1 pada 12 September 2024, model pertama yang dirancang menghabiskan lebih banyak waktu \u201Cberpikir\u201D sebelum menjawab. Hasilnya, model ini menyelesaikan soal sains, coding, dan matematika yang lebih sulit dibanding model sebelumnya.",
+    sourceUrl: "https://openai.com/index/introducing-openai-o1-preview/",
+    related: [
+      { href: "/r/tutorial/keyword-research-guide", title: "Cara Riset Keyword Menggunakan ChatGPT", tag: "TUTORIAL" },
+      { href: "/r/prompts/custom-ai/ai-marketing-assistant", title: "AI Marketing Assistant (CustomGPT)", tag: "CUSTOM AI" },
+    ],
+  },
+  {
+    vendor: "Google",
+    date: "11 DES 2024",
+    year: "2024",
+    headline: "Gemini 2.0 masuk era agentic",
+    description:
+      "Gemini 2.0 diperkenalkan 11 Desember 2024 sebagai \u201Cmodel AI untuk era agentic\u201D. Modalitas native dan kemampuan tool-use-nya diperluas, menjadikannya fondasi agen AI di seluruh ekosistem Google.",
+    sourceUrl: "https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/",
+    related: [
+      { href: "/r/prompts/custom-ai/ai-marketing-assistant", title: "AI Marketing Assistant (CustomGPT)", tag: "CUSTOM AI" },
+      { href: "/r/tutorial/how-to-use-prompt", title: "Cara Menggunakan Prompt Ini", tag: "TUTORIAL" },
+    ],
+  },
+  {
+    vendor: "DeepSeek",
+    date: "20 JAN 2025",
+    year: "2025",
+    headline: "DeepSeek-R1 membuat penalaran jadi open-source",
+    description:
+      "DeepSeek merilis R1 pada 20 Januari 2025 sebagai model penalaran open-source dengan performa setara OpenAI o1 pada tugas matematika, kode, dan reasoning. Lisensi MIT-nya mengizinkan distilasi dan komersialisasi bebas — momen yang mengguncang asumsi biaya model frontier.",
+    sourceUrl: "https://api-docs.deepseek.com/news/news250120",
+    related: [
+      { href: "/r/course/ai-for-beginners", title: "AI & Prompting untuk Pemula", tag: "KURSUS" },
+      { href: "/r/tutorial/how-to-use-prompt", title: "Cara Menggunakan Prompt Ini", tag: "TUTORIAL" },
+    ],
+  },
+  {
+    vendor: "Google DeepMind",
+    date: "20 MEI 2025",
+    year: "2025",
+    headline: "Veo 3 menghasilkan video dengan suara",
+    description:
+      "Veo 3 diumumkan di Google I/O pada 20 Mei 2025 sebagai model video generatif yang untuk pertama kalinya menghasilkan audio bersama videonya — mulai dari suara latar hingga efek. Dirilis bersama Imagen 4 dan Flow, tool pembuatan film AI dari Google DeepMind.",
+    sourceUrl: "https://blog.google/innovation-and-ai/products/generative-media-models-io-2025/",
+    related: [
+      { href: "/r/prompts/visual-prompt/minimalist-tech-logo", title: "Modern Minimalist Tech Logo", tag: "VISUAL" },
+      { href: "/r/tutorial/how-to-use-visual", title: "Cara Menggunakan Visual Prompt", tag: "TUTORIAL" },
+    ],
+  },
+  {
+    vendor: "Anthropic",
+    date: "22 MEI 2025",
+    year: "2025",
+    headline: "Claude 4 menetapkan standar coding & agen",
+    description:
+      "Claude Opus 4 dan Sonnet 4 diperkenalkan 22 Mei 2025 dengan standar baru untuk coding, penalaran lanjutan, dan agen AI. Anthropic menyebut Opus 4 model coding terbaik dunia untuk tugas panjang yang berjalan berjam-jam, dengan extended thinking yang bisa memakai tools seperti web search.",
+    sourceUrl: "https://www.anthropic.com/news/claude-4",
+    related: [
+      { href: "/r/prompts/custom-ai/ai-marketing-assistant", title: "AI Marketing Assistant (CustomGPT)", tag: "CUSTOM AI" },
+      { href: "/r/prompts/llm-prompt/copywriting-marketing/copy-ads-facebook-ig", title: "Copy Ads Facebook/Instagram (AIDA Formula)", tag: "PROMPT" },
+    ],
+  },
+  {
+    vendor: "Anthropic",
+    date: "16 OKT 2025",
+    year: "2025",
+    headline: "Agent Skills: kemampuan modular untuk AI",
+    description:
+      "Anthropic memperkenalkan Agent Skills pada 16 Oktober 2025: folder berisi instruksi, script, dan resource yang Claude muat hanya saat relevan dengan tugas. Skills kini dipakai di aplikasi Claude, Claude Code, dan API — dan sejak Desember 2025 dipublikasikan sebagai standar terbuka lintas platform.",
+    sourceUrl: "https://www.anthropic.com/news/skills",
+    related: [
+      { href: "/r/prompts/custom-ai/ai-marketing-assistant", title: "AI Marketing Assistant (CustomGPT)", tag: "CUSTOM AI" },
+      { href: "/r/tutorial/how-to-use-prompt", title: "Cara Menggunakan Prompt Ini", tag: "TUTORIAL" },
+      { href: "/products/bundle-all-access", title: "All-Access Pass", tag: "PAKET" },
+    ],
+  },
+  {
+    vendor: "Google",
+    date: "18 NOV 2025",
+    year: "2025",
+    headline: "Gemini 3 membawa era kecerdasan baru",
+    description:
+      "Gemini 3 dirilis 18 November 2025 sebagai model paling cerdas Google dengan penalaran dan kemampuan agentic baru untuk developer. Google menyebutnya \u201Cera kecerdasan baru\u201D dan membawa model ini langsung ke Search, AI Mode, dan Gemini App.",
+    sourceUrl: "https://blog.google/products-and-platforms/products/gemini/gemini-3/",
+    related: [
+      { href: "/r/tutorial/keyword-research-guide", title: "Cara Riset Keyword Menggunakan ChatGPT", tag: "TUTORIAL" },
+      { href: "/r/prompts/llm-prompt/copywriting-marketing/copy-ads-facebook-ig", title: "Copy Ads Facebook/Instagram (AIDA Formula)", tag: "PROMPT" },
+      { href: "/products/bundle-all-access", title: "All-Access Pass", tag: "PAKET" },
+    ],
+  },
+];
+
+// Group milestones by year for the timeline's left column.
+const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((year) => ({
+  year,
+  items: timelineMilestones.map((m, i) => ({ ...m, index: i })).filter((m) => m.year === year),
+}));
 ---
 
-<Base title="AIPEDIA - Belajar & Terapkan AI untuk Bisnis" wide>
+<Base title="AIPEDIA - Belajar & Terapkan AI untuk Bisnis" wide bodyClass="page-abm">
   <div class="home-canvas">
     <!-- Hero Section: Asymmetric 2-Column Dark Block Focal Point (#17191F -> #20283A) -->
     <section class="hero-block block-dark">
       <div class="hero-grid">
         <!-- Left Column: Copy & Actions -->
         <div class="hero-copy-col">
+          <span class="hero-eyebrow-chip">Prompt · SOP · Playbook untuk bisnis</span>
           <h1 class="hero-title">
             Curated Prompts, Workflows &amp; <span class="text-gold-accent"
               >AI Specialists</span
             >
           </h1>
           <p class="hero-desc">
-            SOP, tested prompts, dan playbook automasi siap pakai untuk eksekusi bisnis tanpa gimmick.
+            SOP, tested prompts, dan playbook automasi siap pakai untuk <span class="hl">eksekusi bisnis</span> tanpa gimmick.
           </p>
 
           <div class="hero-actions">
@@ -136,7 +307,7 @@ const faqs = [
     <section class="section-container">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Materi &amp; Prompt Pilihan</h2>
+          <h2 class="section-title">Materi &amp; Prompt <span class="hl">Pilihan</span></h2>
         </div>
         <a href="/library" class="section-link">Buka seluruh library &rarr;</a>
       </div>
@@ -162,7 +333,7 @@ const faqs = [
     <section class="section-container">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Jelajahi per Kategori</h2>
+          <h2 class="section-title">Jelajahi per <span class="hl">Kategori</span></h2>
         </div>
       </div>
 
@@ -210,7 +381,7 @@ const faqs = [
     <section class="section-container">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Production-Ready Toolkits</h2>
+          <h2 class="section-title">Production-Ready <span class="hl">Toolkits</span></h2>
           <p class="section-subtitle">Toolkit spesifik per use case: dari Marketing, Customer Service, hingga SOP Operasional.</p>
         </div>
         <a href="/catalog" class="section-link">Explore all toolkits &rarr;</a>
@@ -221,10 +392,85 @@ const faqs = [
       </div>
     </section>
 
+    <!-- Section 5.5: AI Timeline (dark ABM panel) -->
+    <section class="section-container" aria-label="Garis waktu AI">
+      <div class="abm-timeline">
+        <span class="abm-timeline-eyebrow">Dari Prompt ke Agen</span>
+        <h2 class="abm-timeline-title">Garis waktu AI yang membentuk cara kerja bisnis</h2>
+        <p class="abm-timeline-intro">
+          Dua belas momen sejak ChatGPT yang mengubah apa yang bisa dilakukan AI —
+          dan apa yang bisa Anda pakai hari ini di AIPEDIA untuk mengikutinya.
+        </p>
+
+        <div class="abm-timeline-grid">
+          <!-- Left column: year-grouped milestone list -->
+          <div class="abm-timeline-years">
+            {timelineYears.map(({ year, items }) => (
+              <div class="abm-year-block">
+                <span class="abm-year-label">{year}</span>
+                <div class="abm-year-group">
+                  {items.map((m) => (
+                    <button
+                      type="button"
+                      class="abm-milestone"
+                      data-index={m.index}
+                      aria-pressed={m.index === 0 ? "true" : "false"}
+                    >
+                      <span class="abm-milestone-num">{String(m.index + 1).padStart(2, "0")}</span>
+                      <span class="abm-milestone-copy">
+                        <span class="abm-milestone-meta">{m.vendor} · {m.date}</span>
+                        <span class="abm-milestone-headline">{m.headline}</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Right column: sticky detail panel -->
+          <div class="abm-detail-wrap">
+            <div class="abm-detail" aria-live="polite">
+              {timelineMilestones.map((m, i) => (
+                <div
+                  class="abm-detail-item"
+                  data-index={i}
+                  hidden={i !== 0 ? true : undefined}
+                >
+                  <div class="abm-detail-meta">
+                    <span class="abm-vendor-pill">{m.vendor}</span>
+                    <span class="abm-detail-date">{m.date}</span>
+                  </div>
+                  <h3 class="abm-detail-headline">{m.headline}</h3>
+                  <p class="abm-detail-desc">{m.description}</p>
+                  <a class="abm-detail-source" href={m.sourceUrl} target="_blank" rel="noopener noreferrer">
+                    Source <span aria-hidden="true">↗</span>
+                  </a>
+
+                  <hr class="abm-detail-divider" />
+
+                  <p class="abm-related-label">What answers it today</p>
+                  <div class="abm-related-list">
+                    {m.related.map((r) => (
+                      <a class="abm-related-card" href={r.href}>
+                        <span class="abm-related-title">{r.title}</span>
+                        <span class="abm-related-tag">{r.tag}</span>
+                      </a>
+                    ))}
+                  </div>
+                  <p class="abm-related-count">{m.related.length} resource terkait di AIPEDIA</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Section 6: Pertanyaan Umum (FAQ) -->
     <section class="section-container">
       <div class="max-w-3xl mx-auto">
-        <h2 class="section-title text-center home-faq-title">Pertanyaan umum</h2>
+        <h2 class="section-title text-center home-faq-title">Pertanyaan <span class="hl">umum</span></h2>
         <div class="faq-list">
           {faqs.map((faq) => <FaqItem q={faq.q} a={faq.a} />)}
         </div>
@@ -236,6 +482,24 @@ const faqs = [
       <ClosingCta tone="dark" />
     </section>
   </div>
+
+  <script>
+    // ABM timeline: clicking a milestone row shows its detail panel.
+    // Vanilla JS, no framework additions.
+    const milestones = document.querySelectorAll<HTMLButtonElement>(".abm-milestone");
+    const detailItems = document.querySelectorAll<HTMLElement>(".abm-detail-item");
+
+    milestones.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const index = btn.dataset.index;
+        if (!index) return;
+        milestones.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+        detailItems.forEach((item) => {
+          item.hidden = item.dataset.index !== index;
+        });
+      });
+    });
+  </script>
 </Base>
 
 <style>
@@ -284,13 +548,13 @@ const faqs = [
     padding: 0.3rem 0.85rem;
     border-radius: 9999px;
     background: var(--gradient-glass-chip);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(20, 20, 19, 0.16);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.2),
-      0 2px 6px rgba(0, 0, 0, 0.25);
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      0 2px 6px rgba(20, 20, 19, 0.06);
     font-size: 0.75rem;
     font-weight: 600;
-    color: #f3f4f6;
+    color: #141413;
     margin-bottom: 18px;
   }
 
@@ -299,7 +563,7 @@ const faqs = [
     font-weight: 800;
     line-height: 1.22;
     letter-spacing: -0.035em;
-    color: #0f172a;
+    color: #141413;
     margin-bottom: 16px;
   }
 
@@ -313,7 +577,7 @@ const faqs = [
   .hero-desc {
     font-size: 1rem;
     line-height: 1.6;
-    color: var(--color-dark-text-muted);
+    color: #475569;
     max-width: 500px;
     margin-bottom: 28px;
   }
@@ -331,7 +595,7 @@ const faqs = [
     margin-bottom: 32px;
   }
 
-  /* Secondary button on dark background */
+  /* Secondary button on the light ABM hero panel */
   .btn-secondary-dark {
     display: inline-flex;
     align-items: center;
@@ -342,17 +606,17 @@ const faqs = [
     font-weight: 500;
     font-size: 0.9375rem;
     text-decoration: none !important;
-    background: rgba(255, 255, 255, 0.12);
-    color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #ffffff;
+    color: #141413 !important;
+    border: 1px solid #e2e0da;
     box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      0 1px 2px rgba(20, 20, 19, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
     transition: all 0.15s ease;
   }
   .btn-secondary-dark:hover {
-    background: rgba(255, 255, 255, 0.18);
-    border-color: rgba(255, 255, 255, 0.3);
+    background: #faf9f6;
+    border-color: #d6d4cc;
   }
 
   .hero-proof-bar {
@@ -401,11 +665,11 @@ const faqs = [
     width: 100%;
     max-width: 520px;
     border-radius: var(--radius-lg);
-    background: #1e2029;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #141413;
+    border: 1px solid #141413;
     box-shadow:
-      0 24px 48px -12px rgba(0, 0, 0, 0.65),
-      0 0 0 1px rgba(255, 255, 255, 0.08);
+      0 24px 48px -16px rgba(20, 20, 19, 0.3),
+      0 0 0 1px rgba(20, 20, 19, 0.08);
     overflow: hidden;
   }
 
@@ -413,7 +677,7 @@ const faqs = [
     width: 100%;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    background: #111318;
+    background: #141413;
   }
 
   .screenshot-body img {
