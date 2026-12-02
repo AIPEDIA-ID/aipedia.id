@@ -1,23 +1,22 @@
 ---
 export const prerender = false;
 import Base from "../../layouts/Base.astro";
-import ProductCard from "../../components/ProductCard.astro";
+import CatalogCard from "../../components/CatalogCard.astro";
 import FeaturedShowcase from "../../components/FeaturedShowcase.astro";
 import SegmentedControl from "../../components/SegmentedControl.astro";
-import Icon from "../../components/Icon.astro";
+import Pagination from "../../components/Pagination.astro";
 import SectionBand from "../../components/SectionBand.astro";
-import { getCatalog, getCurrentUser } from "../../lib/data";
+import Icon from "../../components/Icon.astro";
+import {
+  getCatalog,
+  getCatalogItems,
+  CATALOG_CATEGORIES,
+  CATALOG_CATEGORY_LABELS,
+} from "../../lib/data";
 
-const user = await getCurrentUser(Astro.cookies);
 const { products, bundles } = await getCatalog();
 const featuredBundle =
   bundles.find((b) => b.slug === "bundle-all-access") || bundles[0];
-const otherBundles = bundles.filter((b) => b.slug !== featuredBundle?.slug);
-const all = [...otherBundles, ...products];
-
-function formatPrice(price: number): string {
-  return "Rp" + price.toLocaleString("id-ID");
-}
 
 // Category art strip under the header; art matches the kept chibi-robot style.
 const categoryArt = [
@@ -29,15 +28,43 @@ const categoryArt = [
   { label: "Founder Space", slug: "founder-space", img: "/card-preset.webp" },
   { label: "Kursus", slug: "course", img: "/card-tutorial.webp" },
 ];
+
+// The unified multi-kind surface: every CatalogItem kind renders in one grid.
+// The featured All-Access bundle keeps its own banner and is pulled from the
+// grid to avoid a duplicate card.
+const allItems = await getCatalogItems();
+const gridItems = featuredBundle
+  ? allItems.filter((item) => item.id !== featuredBundle.slug)
+  : allItems;
+
+/** Kind segments: "Produk" covers single products (and future packs). */
+const KIND_SEGMENTS = [
+  { label: "Semua", value: "all" },
+  { label: "Produk", value: "single" },
+  { label: "Bundle", value: "bundle" },
+  { label: "Spesialis", value: "specialist" },
+  { label: "Layanan", value: "service" },
+] as const;
+
+// Category chips: only categories actually present in the grid, in taxonomy order.
+const presentCategories = CATALOG_CATEGORIES.filter((category) =>
+  gridItems.some((item) => item.category === category),
+);
+
+const PAGE_SIZE = 24;
+const totalPages = Math.max(1, Math.ceil(gridItems.length / PAGE_SIZE));
+
+
 ---
 
-<Base title="Katalog Toolkit AI - AIPEDIA" wide user={user}>
+<Base title="Katalog AI - AIPEDIA" wide>
   <!-- Catalog Page Header -->
   <header class="catalog-header page-intro">
     <div class="max-w-2xl">
-      <h1 class="page-title text-[var(--color-label)]">Katalog Toolkit AI</h1>
+      <h1 class="page-title text-[var(--color-label)]">Katalog AI</h1>
       <p class="page-description text-[var(--color-secondary-label)]">
-        Prompt, workflow, dan panduan praktis untuk bisnis.
+        Produk, bundle, AI spesialis, prompt, kursus, dan layanan — semuanya
+        dalam satu tempat.
       </p>
     </div>
   </header>
@@ -75,59 +102,111 @@ const categoryArt = [
     )
   }
 
-  <!-- Store Catalog Controls -->
   <SectionBand
     class="catalog-products"
     aria-labelledby="catalog-products-title"
   >
     <div
-      class="store-controls flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"
+      id="catalog-multi"
+      data-page-size={PAGE_SIZE}
+      class="flex flex-col gap-6"
     >
-      <div>
-        <h2
-          id="catalog-products-title"
-          class="text-xl font-bold tracking-tight text-[var(--color-label)]"
-        >
-          Pilihan Paket & Toolkit Satuan
-        </h2>
-        <p class="text-xs text-[var(--color-secondary-label)]">
-          {all.length} produk
-        </p>
+      <div class="flex flex-col gap-4">
+        <div>
+          <h2
+            id="catalog-products-title"
+            class="text-xl font-bold tracking-tight text-[var(--color-label)]"
+          >
+            Jelajahi Katalog
+          </h2>
+          <p class="text-xs text-[var(--color-secondary-label)]">
+            {gridItems.length} item
+          </p>
+        </div>
+
+        <!-- Kind filter -->
+        <div class="catalog-controls">
+          <SegmentedControl name="catalog-kind" segments={[...KIND_SEGMENTS]} />
+        </div>
+
+        <!-- Category chips + search -->
+        <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+          <div
+            id="catalog-category-chips"
+            class="flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label="Filter kategori"
+          >
+            {
+              presentCategories.map((category) => (
+                <button
+                  type="button"
+                  class="catalog-chip"
+                  data-category={category}
+                  aria-pressed="false"
+                >
+                  {CATALOG_CATEGORY_LABELS[category]}
+                </button>
+              ))
+            }
+          </div>
+
+          <div class="catalog-search relative lg:ml-auto lg:w-72">
+            <Icon
+              name="search"
+              size={15}
+              class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-tertiary-label)] pointer-events-none"
+            />
+            <input
+              id="catalog-search"
+              type="search"
+              placeholder="Cari judul atau deskripsi…"
+              aria-label="Cari katalog"
+              class="w-full pl-9 pr-3 py-2 text-sm rounded-lg bg-[var(--color-fill)] border border-[var(--color-separator)] text-[var(--color-label)] placeholder:text-[var(--color-tertiary-label)] focus:outline-none focus:border-[var(--color-tint)]"
+            />
+          </div>
+        </div>
       </div>
 
-      <div class="catalog-controls">
-        <SegmentedControl
-          name="catalog-filter"
-          segments={[
-            { label: "Semua", value: "all" },
-            { label: "Bundel Hemat", value: "bundles" },
-            { label: "Paket Satuan", value: "products" },
-          ]}
-        />
+      <!-- Empty state (shown by the client script when filters match nothing) -->
+      <div
+        id="catalog-empty"
+        class="hidden py-16 text-center text-sm text-[var(--color-secondary-label)]"
+      >
+        Tidak ada item yang cocok dengan filter ini. Coba hapus kata kunci atau
+        pilih kategori lain.
       </div>
-    </div>
 
-    <!-- Store Product Grid -->
-    <div id="catalog-grid" class="product-grid">
-      {
-        all.map((product) => {
-          const isBundle = bundles.some((b) => b.slug === product.slug);
-          const type = isBundle ? "bundle" : "product";
-          return (
-            <div class="catalog-item" data-type={type}>
-              <ProductCard product={product} />
+      <!-- Multi-kind grid -->
+      <div id="catalog-grid" class="product-grid">
+        {
+          gridItems.map((item) => (
+            <div
+              class="catalog-item"
+              data-kind={item.kind}
+              data-category={item.category}
+              data-search={`${item.title} ${item.description}`.toLowerCase()}
+            >
+              <CatalogCard item={item} />
             </div>
-          );
-        })
-      }
+          ))
+        }
+      </div>
+
+      <!-- Client-driven pagination (matches > PAGE_SIZE) -->
+      <Pagination
+        clientDriven
+        currentPage={1}
+        totalPages={totalPages}
+        totalItems={gridItems.length}
+        pageSize={PAGE_SIZE}
+        itemLabel="item katalog"
+      />
     </div>
   </SectionBand>
 </Base>
 
 <style>
-  .catalog-controls {
-    margin-bottom: 0;
-  }
   .catalog-header {
     margin-bottom: var(--space-4);
   }
@@ -195,18 +274,165 @@ const categoryArt = [
       grid-template-columns: repeat(3, 1fr);
     }
   }
+  .catalog-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 14px;
+    min-height: 30px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-secondary-label);
+    background: var(--color-fill);
+    border: 1px solid var(--color-separator);
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .catalog-chip:hover {
+    color: var(--color-label);
+    border-color: var(--color-tint-border);
+  }
+  .catalog-chip.active {
+    color: var(--color-tint);
+    background: var(--color-tint-wash);
+    border-color: var(--color-tint-border);
+    font-weight: 600;
+  }
 </style>
 
 <script>
-  const control = document.querySelector(".segmented-control");
-  const items = document.querySelectorAll<HTMLElement>(".catalog-item");
+  // Client-side catalog filtering: kind segment + category chips + search,
+  // combined, with pagination over the matched subset. The server renders the
+  // full grid once; this script only toggles visibility and pages it.
+  const PAGE_SIZE_FALLBACK = 24;
 
-  control?.addEventListener("segment-change", (e: Event) => {
-    const value = (e as CustomEvent).detail.value as string;
-    items.forEach((item) => {
-      const type = item.getAttribute("data-type");
-      item.style.display =
-        value === "all" || value === type + "s" ? "" : "none";
+  function setupCatalog() {
+    const section = document.getElementById("catalog-multi");
+    if (!section || section.dataset.initialized) return;
+    section.dataset.initialized = "true";
+
+    const items = Array.from(
+      section.querySelectorAll<HTMLElement>(".catalog-item"),
+    );
+    const emptyState = document.getElementById("catalog-empty");
+    const searchInput = document.getElementById(
+      "catalog-search",
+    ) as HTMLInputElement | null;
+    const chips = Array.from(
+      section.querySelectorAll<HTMLButtonElement>(".catalog-chip"),
+    );
+    const paginationNav = section.querySelector<HTMLElement>(
+      "nav[data-pagination][data-client-driven]",
+    );
+
+    const state = {
+      kind: "all",
+      categories: new Set<string>(),
+      query: "",
+      page: 1,
+    };
+
+    /** Kinds a segment value selects; "Produk" covers single products and packs. */
+    function kindsForSegment(segment: string): string[] {
+      if (segment === "all") return [];
+      if (segment === "single") return ["single", "pack"];
+      return [segment];
+    }
+
+    function itemMatches(item: HTMLElement): boolean {
+      const allowedKinds = kindsForSegment(state.kind);
+      if (allowedKinds.length && !allowedKinds.includes(item.dataset.kind || "")) {
+        return false;
+      }
+      if (
+        state.categories.size &&
+        !state.categories.has(item.dataset.category || "")
+      ) {
+        return false;
+      }
+      const q = state.query.trim().toLowerCase();
+      if (q && !(item.dataset.search || "").includes(q)) return false;
+      return true;
+    }
+
+    function apply() {
+      const matched = items.filter(itemMatches);
+      const pageSize = Number(section?.dataset.pageSize) || PAGE_SIZE_FALLBACK;
+      const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+      state.page = Math.min(Math.max(1, state.page), totalPages);
+
+      const start = (state.page - 1) * pageSize;
+      const end = start + pageSize;
+      const visible = new Set(matched.slice(start, end));
+
+      for (const item of items) {
+        item.style.display = visible.has(item) ? "" : "none";
+      }
+
+      if (emptyState) {
+        emptyState.classList.toggle("hidden", matched.length > 0);
+      }
+
+      // Keep the shared Pagination component in sync with the filtered set.
+      paginationNav?.dispatchEvent(
+        new CustomEvent("pagination:update", {
+          bubbles: true,
+          detail: {
+            totalMatches: matched.length,
+            currentPage: state.page,
+            pageSize,
+          },
+        }),
+      );
+    }
+
+    // Kind segment
+    document.addEventListener("segment-change", ((e: CustomEvent) => {
+      if ((e as CustomEvent).detail?.name !== "catalog-kind") return;
+      state.kind = (e as CustomEvent).detail.value as string;
+      state.page = 1;
+      apply();
+    }) as EventListener);
+
+    // Category chips (multi-select)
+    for (const chip of chips) {
+      chip.addEventListener("click", () => {
+        const category = chip.dataset.category || "";
+        const active = chip.classList.toggle("active");
+        chip.setAttribute("aria-pressed", active ? "true" : "false");
+        if (active) {
+          state.categories.add(category);
+        } else {
+          state.categories.delete(category);
+        }
+        state.page = 1;
+        apply();
+      });
+    }
+
+    // Search (debounced)
+    let debounce: ReturnType<typeof setTimeout> | undefined;
+    searchInput?.addEventListener("input", () => {
+      clearTimeout(debounce);
+      debounce = setTimeout(() => {
+        state.query = searchInput.value;
+        state.page = 1;
+        apply();
+      }, 200);
     });
-  });
+
+    // Pagination page changes
+    document.addEventListener("pagination:change", ((e: CustomEvent) => {
+      if (!(e.target as HTMLElement)?.closest?.("#catalog-multi")) return;
+      state.page = (e as CustomEvent).detail.page as number;
+      apply();
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }) as EventListener);
+
+    apply();
+  }
+
+  setupCatalog();
+  document.addEventListener("astro:page-load", setupCatalog);
 </script>
