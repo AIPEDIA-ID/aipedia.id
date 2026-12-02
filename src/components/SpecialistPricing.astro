@@ -202,7 +202,7 @@ const {
   .pricing-title {
     font-size: clamp(1.6rem, 3.2vw, 2.3rem);
     font-weight: 800;
-    color: var(--color-label, #1d1d1f);
+    color: var(--color-label, var(--color-label));
     letter-spacing: -0.03em;
     line-height: 1.15;
     margin: 0 0 10px;
@@ -210,7 +210,7 @@ const {
 
   .pricing-subtitle {
     font-size: 0.94rem;
-    color: var(--color-secondary-label, #6e6e73);
+    color: var(--color-secondary-label, var(--color-secondary-label));
     line-height: 1.6;
     margin: 0;
   }
@@ -248,12 +248,12 @@ const {
   }
 
   .hero-card {
-    background: linear-gradient(165deg, #ffffff 0%, #f6f9fe 45%, #ecf4ff 100%);
+    background: linear-gradient(165deg, var(--color-surface) 0%, #f6f9fe 45%, #ecf4ff 100%);
     border: 2px solid rgba(0, 113, 227, 0.38);
     box-shadow:
       0 20px 48px rgba(0, 113, 227, 0.12),
       0 0 0 1px rgba(255, 255, 255, 0.8),
-      inset 0 2px 0 #fff;
+      inset 0 2px 0 var(--color-surface);
     transform: scale(1.02);
   }
 
@@ -280,7 +280,7 @@ const {
     top: -13px;
     left: 50%;
     transform: translateX(-50%);
-    background: linear-gradient(180deg, #fff0ad 0%, #f2c94c 54%, #d9ad2f 100%);
+    background: linear-gradient(180deg, #fff0ad 0%, var(--color-gold) 54%, #d9ad2f 100%);
     color: #5d3f04;
     font-size: 0.68rem;
     font-weight: 800;
@@ -309,14 +309,14 @@ const {
     margin: 0 0 6px;
     font-size: 1.4rem;
     font-weight: 800;
-    color: var(--color-label, #1d1d1f);
+    color: var(--color-label, var(--color-label));
     letter-spacing: -0.025em;
   }
 
   .tier-desc {
     margin: 0;
     font-size: 0.83rem;
-    color: var(--color-secondary-label, #6e6e73);
+    color: var(--color-secondary-label, var(--color-secondary-label));
     line-height: 1.45;
   }
 
@@ -331,7 +331,7 @@ const {
   .orig-price {
     display: block;
     font-size: 0.78rem;
-    color: #94a3b8;
+    color: var(--color-tertiary-label);
     margin-bottom: 3px;
   }
 
@@ -339,7 +339,7 @@ const {
     font-size: 2.35rem;
     font-weight: 800;
     letter-spacing: -0.04em;
-    color: var(--color-label, #1d1d1f);
+    color: var(--color-label, var(--color-label));
     line-height: 1.1;
   }
 
@@ -351,7 +351,7 @@ const {
     display: block;
     margin-top: 5px;
     font-size: 0.73rem;
-    color: var(--color-tertiary-label, #86868b);
+    color: var(--color-tertiary-label, var(--color-tertiary-label));
   }
 
   .features-list {
@@ -372,11 +372,11 @@ const {
     gap: 11px;
     font-size: 0.875rem;
     line-height: 1.5;
-    color: #475569;
+    color: var(--color-secondary-label);
   }
 
   .hero-features li {
-    color: #1e293b;
+    color: var(--color-label);
     font-weight: 550;
   }
 
@@ -393,12 +393,12 @@ const {
 
   .standard-check {
     background: rgba(0, 0, 0, 0.06);
-    color: #475569;
+    color: var(--color-secondary-label);
   }
 
   .hero-check {
-    background: linear-gradient(180deg, #2b8bf5 0%, #0071e3 100%);
-    color: #fff;
+    background: linear-gradient(180deg, var(--color-tint) 0%, var(--color-tint) 100%);
+    color: var(--color-surface);
     box-shadow: 0 2px 6px rgba(0, 113, 227, 0.3);
   }
 
@@ -412,16 +412,16 @@ const {
     font-size: 0.88rem;
     font-weight: 700;
     text-decoration: none;
-    background: linear-gradient(180deg, #ffffff 0%, #f9fafc 40%, #edf1f6 100%);
-    color: #1d1d1f;
+    background: linear-gradient(180deg, var(--color-surface) 0%, #f9fafc 40%, #edf1f6 100%);
+    color: var(--color-label);
     border: 1px solid rgba(0, 0, 0, 0.12);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05), inset 0 1px 0 #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05), inset 0 1px 0 var(--color-surface);
     transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 1;
   }
 
   .btn-single:hover {
-    background: #ffffff;
+    background: var(--color-surface);
     border-color: rgba(0, 0, 0, 0.22);
     transform: translateY(-2px);
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
@@ -438,7 +438,7 @@ const {
     font-size: 0.9rem;
     font-weight: 750;
     text-decoration: none;
-    background: linear-gradient(180deg, #fff0ad 0%, #f2c94c 54%, #d9ad2f 100%);
+    background: linear-gradient(180deg, #fff0ad 0%, var(--color-gold) 54%, #d9ad2f 100%);
     color: #5d3f04;
     border: 1px solid rgba(217, 173, 47, 0.45);
     box-shadow:
@@ -453,14 +453,14 @@ const {
     transform: translateY(-2px) scale(1.01);
     box-shadow:
       0 8px 22px rgba(242, 201, 76, 0.48),
-      inset 0 1px 0 #fff;
+      inset 0 1px 0 var(--color-surface);
   }
 
   .bump-note {
     position: relative;
     margin: 12px 0 0;
     font-size: 0.73rem;
-    color: #64748b;
+    color: var(--color-secondary-label);
     text-align: center;
     line-height: 1.45;
     z-index: 1;

@@ -11,7 +11,11 @@ const errorParam = Astro.url.searchParams.get("error");
 const showMockTools = !isProductionRuntime();
 ---
 
-<Base title="Masuk ke Akun - AIPEDIA" user={user}>
+<Base
+  title="Masuk ke Akun - AIPEDIA"
+  description="Masuk ke akun AIPEDIA Anda untuk mengakses prompt, kursus, dan toolkit AI yang sudah Anda beli."
+  user={user}
+>
   <div class="auth-page">
     <div class="auth-card card p-7 sm:p-9 space-y-6">
       {errorParam === "google_not_configured" && (

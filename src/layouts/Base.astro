@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import TabBar from "../components/TabBar.astro";
 import CheckoutHandler from "../components/CheckoutHandler.astro";
 import Footer from "../components/Footer.astro";
+import HeadMeta from "../components/HeadMeta.astro";
 import { getCurrentUser } from "../lib/data";
 
 interface Props {
@@ -44,6 +45,7 @@ const currentPath = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <HeadMeta title={title} description={description} image={ogImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>

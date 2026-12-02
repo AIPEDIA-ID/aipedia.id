@@ -1,4 +1,7 @@
 ---
+import BrandLogo from "./BrandLogo.astro";
+import { site } from "../data/site";
+
 const year = new Date().getFullYear();
 ---
 
@@ -42,35 +45,12 @@ const year = new Date().getFullYear();
     <div class="footer-grid">
       <!-- Col 1: Brand & Value -->
       <div class="footer-col footer-col-brand">
-        <a href="/" class="footer-logo" aria-label="AIPEDIA Beranda">
-          <svg
-            class="logo-icon"
-            width="28"
-            height="28"
-            viewBox="0 0 32 32"
-            fill="none"
-          >
-            <rect
-              x="2"
-              y="2"
-              width="28"
-              height="28"
-              rx="7"
-              fill="var(--color-tint)"></rect>
-            <path
-              d="M10 22L16 10L22 22"
-              stroke="white"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"></path>
-            <path
-              d="M12.5 18H19.5"
-              stroke="white"
-              stroke-width="2.2"
-              stroke-linecap="round"></path>
-          </svg>
-          <span class="logo-title">AIPEDIA</span>
-        </a>
+        <BrandLogo
+          variant="full"
+          size="lg"
+          className="footer-logo"
+          ariaLabel="AIPEDIA Beranda"
+        />
         <p class="brand-desc">
           Platform edukasi dan toolkit prompt AI untuk bisnis, creator, dan UMKM
           di Indonesia.
@@ -122,7 +102,7 @@ const year = new Date().getFullYear();
         <ul class="footer-link-list">
           <li><a href="/about">Tentang AIPEDIA</a></li>
           <li><a href="/contact">Hubungi Tim</a></li>
-          <li><a href="/catalog#faq">FAQ Pembelian</a></li>
+          <li><a href="/pro#faq">FAQ Pembelian</a></li>
           <li><a href="/ketentuan">Ketentuan Layanan</a></li>
           <li><a href="/privasi">Kebijakan Privasi</a></li>
         </ul>
@@ -192,7 +172,7 @@ const year = new Date().getFullYear();
 <style>
   .app-footer {
     border-top: 1px solid var(--color-separator);
-    background: #ffffff;
+    background: var(--color-surface);
     padding: 48px 20px calc(32px + var(--safe-bottom));
     margin-top: 64px;
     position: relative;
@@ -214,8 +194,8 @@ const year = new Date().getFullYear();
     gap: 24px;
     padding: 32px 28px;
     background: var(--gradient-footer-surface);
-    border: 1px solid #dcdde1;
-    border-bottom: 2px solid #cbccd2;
+    border: 1px solid var(--color-separator);
+    border-bottom: 2px solid var(--color-separator);
     border-radius: var(--radius-xl);
   }
 
@@ -262,8 +242,8 @@ const year = new Date().getFullYear();
   .newsletter-input-group {
     display: flex;
     align-items: center;
-    background: #ffffff;
-    border: 1px solid #bcc0ca;
+    background: var(--color-surface);
+    border: 1px solid var(--color-separator);
     border-radius: 9999px;
     padding: 4px 5px 4px 14px;
     box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.05);
@@ -356,13 +336,6 @@ const year = new Date().getFullYear();
     gap: 9px;
     text-decoration: none;
     color: inherit;
-  }
-
-  .logo-title {
-    font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--color-label);
   }
 
   .brand-desc {

@@ -37,9 +37,27 @@ const categories = [
 
 const PAGE_SIZE = 12;
 const totalPages = Math.ceil(resources.length / PAGE_SIZE);
+
+// Footer links arrive as /library?category=<slug> (the redirect forwards the
+// query string). The filter state is applied server-side on this server
+// route: matching items are revealed, the rest render hidden so the
+// client-side filter can still restore the full list via "Semua".
+const requestedCategory = Astro.url.searchParams.get("category");
+const activeCategory = categories.some((c) => c.slug === requestedCategory)
+  ? (requestedCategory as string)
+  : "all";
+const visibleCount =
+  activeCategory === "all"
+    ? resources.length
+    : resources.filter((r) => r.category === activeCategory).length;
 ---
 
-<DashboardLayout title="Direktori Vault - AIPEDIA" activeNav="library" user={user}>
+<DashboardLayout
+  title="Direktori Vault - AIPEDIA"
+  description="Direktori lengkap Vault AIPEDIA: 100+ prompt bisnis, script WhatsApp, dan panduan taktis siap pakai."
+  activeNav="library"
+  user={user}
+>
   <header class="library-header">
     <div>
       <span class="eyebrow">DIREKTORI LENGKAP</span>
@@ -119,19 +137,26 @@ const totalPages = Math.ceil(resources.length / PAGE_SIZE);
       />
     </div>
     <span id="library-result-count" class="result-count"
-      >{resources.length} materi</span
+      >{visibleCount} materi</span
     >
   </div>
 
   <nav class="category-tabs" aria-label="Filter kategori">
-    <button class="category-tab active" type="button" data-category="all"
+    <button
+      class:list={["category-tab", { active: activeCategory === "all" }]}
+      type="button"
+      data-category="all"
       >Semua <span>{resources.length}</span></button
     >
     {
       categories.map((cat) => {
         const count = resources.filter((r) => r.category === cat.slug).length;
         return (
-          <button class="category-tab" type="button" data-category={cat.slug}>
+          <button
+            class:list={["category-tab", { active: activeCategory === cat.slug }]}
+            type="button"
+            data-category={cat.slug}
+          >
             {cat.label} <span>{count}</span>
           </button>
         );
@@ -148,6 +173,7 @@ const totalPages = Math.ceil(resources.length / PAGE_SIZE);
           data-title={r.title.toLowerCase()}
           data-tools={r.tools.join(" ").toLowerCase()}
           data-topics={r.topics.join(" ").toLowerCase()}
+          hidden={activeCategory !== "all" && r.category !== activeCategory ? true : undefined}
         >
           <ResourceCard resource={r} locked={lockedIds.has(r.id)} hrefPrefix="/app/r" />
         </div>
@@ -360,7 +386,10 @@ const totalPages = Math.ceil(resources.length / PAGE_SIZE);
   const toolbar = document.querySelector(".library-toolbar");
 
   const PAGE_SIZE = 12;
-  let activeCategory = "all";
+  // Start from the server-rendered active tab (set from ?category=) so the
+  // initial applyFilters matches what the server already revealed.
+  let activeCategory =
+    document.querySelector<HTMLButtonElement>(".category-tab.active")?.dataset.category ?? "all";
   let currentPage = 1;
 
   function applyFilters(resetPage = true) {

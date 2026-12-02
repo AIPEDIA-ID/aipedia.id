@@ -361,11 +361,11 @@ const faqs = [
     background:
       radial-gradient(circle at 10% 20%, rgba(229, 57, 53, 0.08), transparent 45%),
       radial-gradient(circle at 90% 80%, rgba(245, 158, 11, 0.1), transparent 45%),
-      linear-gradient(180deg, #ffffff 0%, #fdfbfb 100%);
+      linear-gradient(180deg, var(--color-surface) 0%, #fdfbfb 100%);
     border: 1px solid rgba(229, 57, 53, 0.16);
     box-shadow:
       0 20px 48px rgba(229, 57, 53, 0.06),
-      inset 0 1.5px 0.5px #fff;
+      inset 0 1.5px 0.5px var(--color-surface);
     backdrop-filter: blur(24px);
     margin-bottom: 52px;
     overflow: hidden;
@@ -438,7 +438,7 @@ const faqs = [
   .hero-title {
     font-size: clamp(2.1rem, 4.5vw, 3.35rem);
     font-weight: 800;
-    color: var(--color-label, #1d1d1f);
+    color: var(--color-label, var(--color-label));
     line-height: 1.1;
     letter-spacing: -0.035em;
     margin: 0 0 16px;
@@ -452,7 +452,7 @@ const faqs = [
 
   .hero-desc {
     font-size: 1.02rem;
-    color: var(--color-secondary-label, #6e6e73);
+    color: var(--color-secondary-label, var(--color-secondary-label));
     line-height: 1.65;
     margin: 0 0 24px;
     max-width: 520px;
@@ -486,7 +486,7 @@ const faqs = [
     border: 1px solid rgba(22, 163, 74, 0.22);
     padding: 6px 13px;
     border-radius: 999px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), inset 0 1px 0 #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), inset 0 1px 0 var(--color-surface);
   }
 
   .hero-actions {
@@ -512,7 +512,7 @@ const faqs = [
     font-weight: 750;
     text-decoration: none;
     background: linear-gradient(180deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%);
-    color: #fff;
+    color: var(--color-surface);
     box-shadow:
       0 4px 16px rgba(220, 38, 38, 0.35),
       inset 0 1px 0.5px rgba(255, 255, 255, 0.45);
@@ -533,10 +533,10 @@ const faqs = [
     font-size: 0.92rem;
     font-weight: 700;
     text-decoration: none;
-    background: #fff;
-    color: #1d1d1f;
+    background: var(--color-surface);
+    color: var(--color-label);
     border: 1px solid rgba(0, 0, 0, 0.12);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04), inset 0 1px 0 #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04), inset 0 1px 0 var(--color-surface);
     transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s;
   }
 
@@ -547,7 +547,7 @@ const faqs = [
 
   .disclaimer-text {
     font-size: 0.72rem;
-    color: #94a3b8;
+    color: var(--color-tertiary-label);
     margin: 0;
   }
 
@@ -566,7 +566,7 @@ const faqs = [
     box-shadow:
       0 16px 38px rgba(229, 57, 53, 0.09),
       0 0 0 1px rgba(255, 255, 255, 0.8),
-      inset 0 2px 0 #fff;
+      inset 0 2px 0 var(--color-surface);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -617,7 +617,7 @@ const faqs = [
     display: block;
     font-size: 1.18rem;
     font-weight: 800;
-    color: var(--color-label, #1d1d1f);
+    color: var(--color-label, var(--color-label));
     letter-spacing: -0.02em;
   }
 
@@ -651,14 +651,14 @@ const faqs = [
   .section-title {
     font-size: clamp(1.6rem, 3.2vw, 2.3rem);
     font-weight: 800;
-    color: var(--color-label, #1d1d1f);
+    color: var(--color-label, var(--color-label));
     margin: 0 0 10px;
     letter-spacing: -0.03em;
   }
 
   .section-subtitle {
     font-size: 0.94rem;
-    color: var(--color-secondary-label, #6e6e73);
+    color: var(--color-secondary-label, var(--color-secondary-label));
     margin: 0;
     line-height: 1.6;
   }
@@ -708,7 +708,7 @@ const faqs = [
     margin: 0 0 8px;
     font-size: 1.18rem;
     font-weight: 750;
-    color: var(--color-label, #1d1d1f);
+    color: var(--color-label, var(--color-label));
     letter-spacing: -0.02em;
     z-index: 1;
   }
@@ -717,7 +717,7 @@ const faqs = [
     position: relative;
     margin: 0;
     font-size: 0.86rem;
-    color: var(--color-secondary-label, #6e6e73);
+    color: var(--color-secondary-label, var(--color-secondary-label));
     line-height: 1.58;
     z-index: 1;
   }
@@ -741,7 +741,7 @@ const faqs = [
     border: 1px solid rgba(0, 0, 0, 0.07);
     box-shadow:
       0 4px 18px rgba(0, 0, 0, 0.03),
-      inset 0 1.5px 0.5px #fff;
+      inset 0 1.5px 0.5px var(--color-surface);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -751,7 +751,7 @@ const faqs = [
   .cap-card:hover {
     transform: translateY(-3px);
     border-color: rgba(229, 57, 53, 0.3);
-    box-shadow: 0 14px 32px rgba(229, 57, 53, 0.08), inset 0 1.5px 0 #fff;
+    box-shadow: 0 14px 32px rgba(229, 57, 53, 0.08), inset 0 1.5px 0 var(--color-surface);
   }
 
   .cap-num {
@@ -773,7 +773,7 @@ const faqs = [
     margin: 0 0 8px;
     font-size: 1.15rem;
     font-weight: 750;
-    color: var(--color-label, #1d1d1f);
+    color: var(--color-label, var(--color-label));
     letter-spacing: -0.02em;
     z-index: 1;
   }
@@ -782,7 +782,7 @@ const faqs = [
     position: relative;
     margin: 0 0 16px;
     font-size: 0.85rem;
-    color: var(--color-secondary-label, #6e6e73);
+    color: var(--color-secondary-label, var(--color-secondary-label));
     line-height: 1.58;
     flex-grow: 1;
     z-index: 1;
@@ -857,8 +857,8 @@ const faqs = [
     background:
       radial-gradient(circle at 10% 90%, rgba(229, 57, 53, 0.22), transparent 45%),
       radial-gradient(circle at 90% 10%, rgba(245, 158, 11, 0.18), transparent 45%),
-      linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-    color: #fff;
+      linear-gradient(135deg, var(--color-label) 0%, var(--color-label) 100%);
+    color: var(--color-surface);
     box-shadow: 0 24px 54px rgba(15, 23, 42, 0.18);
     overflow: hidden;
   }
@@ -880,14 +880,14 @@ const faqs = [
   .closing-box h2 {
     font-size: clamp(1.6rem, 3.2vw, 2.3rem);
     font-weight: 800;
-    color: #fff;
+    color: var(--color-surface);
     margin: 0 0 12px;
     letter-spacing: -0.03em;
   }
 
   .closing-box p {
     font-size: 0.95rem;
-    color: #cbd5e1;
+    color: var(--color-separator);
     margin: 0 0 28px;
     line-height: 1.6;
   }

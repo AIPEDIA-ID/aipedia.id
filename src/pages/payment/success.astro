@@ -111,7 +111,10 @@ const statusConfig = {
 const current = statusConfig[status] || statusConfig.paid;
 ---
 
-<Base title={`${current.title} - AIPEDIA`}>
+<Base
+  title={`${current.title} - AIPEDIA`}
+  description={`Pembayaran ${current.title} berhasil. Akses materi Anda terbuka otomatis di dashboard AIPEDIA.`}
+>
   <div class="payment-result-container">
     <div class:list={["status-hero-icon", `icon-${status}`]}>
       {

@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import ResourceCard from "../components/ResourceCard.astro";
 import ProductCard from "../components/ProductCard.astro";
 import FaqItem from "../components/FaqItem.astro";
-import ClosingCta from "../components/ClosingCta.astro";
+import SectionBand from "../components/SectionBand.astro";
 import FeaturedShowcase from "../components/FeaturedShowcase.astro";
 import FeaturePathway from "../components/FeaturePathway.astro";
 import { getResources, getCatalog } from "../lib/data";
@@ -252,7 +252,12 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
 }));
 ---
 
-<Base title="AIPEDIA - Belajar & Terapkan AI untuk Bisnis" wide bodyClass="page-abm">
+<Base
+  title="AIPEDIA - Belajar & Terapkan AI untuk Bisnis"
+  description="Platform prompt AI, SOP, dan playbook otomasi siap pakai untuk belajar dan menerapkan AI di bisnis Anda — beli lepas, akses selamanya."
+  wide
+  bodyClass="page-abm"
+>
   <div class="home-canvas">
     <!-- Hero Section: Asymmetric 2-Column Dark Block Focal Point (#17191F -> #20283A) -->
     <section class="hero-block block-dark">
@@ -293,7 +298,7 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
           <div class="screenshot-window">
             <div class="screenshot-body">
               <img
-                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80"
+                src="/images/hero-aipedia-workspace.jpg"
                 alt=""
                 loading="eager"
               />
@@ -477,10 +482,19 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
       </div>
     </section>
 
-    <!-- Section 7: Closing CTA -->
-    <section class="section-container">
-      <ClosingCta tone="dark" />
-    </section>
+    <!-- Section 7: Closing CTA (duotone band) -->
+    <SectionBand tone="duotone" class="section-container home-closing-band">
+      <span class="home-closing-eyebrow">SIAP MENAIKKAN PRODUKTIVITAS?</span>
+      <h2 class="home-closing-title">Scale Workflow Bisnis Anda dengan AI</h2>
+      <p class="home-closing-desc">
+        Akses curated prompts, SOP framework, dan AI Specialists siap pakai untuk
+        standarisasi eksekusi tim Anda.
+      </p>
+      <div class="home-closing-actions">
+        <a href="/catalog" class="btn-gold"><span>Jelajahi Katalog</span></a>
+        <a href="/library" class="btn-ghost-wash"><span>Lihat Vault Gratis</span></a>
+      </div>
+    </SectionBand>
   </div>
 
   <script>
@@ -547,14 +561,11 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
     display: inline-flex;
     padding: 0.3rem 0.85rem;
     border-radius: 9999px;
-    background: var(--gradient-glass-chip);
-    border: 1px solid rgba(20, 20, 19, 0.16);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.6),
-      0 2px 6px rgba(20, 20, 19, 0.06);
+    background: var(--color-feature-blue-wash);
+    border: 1px solid var(--color-feature-blue-border);
     font-size: 0.75rem;
     font-weight: 600;
-    color: #141413;
+    color: var(--color-feature-blue-ink);
     margin-bottom: 18px;
   }
 
@@ -563,7 +574,7 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
     font-weight: 800;
     line-height: 1.22;
     letter-spacing: -0.035em;
-    color: #141413;
+    color: var(--color-feature-blue-ink);
     margin-bottom: 16px;
   }
 
@@ -577,7 +588,7 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
   .hero-desc {
     font-size: 1rem;
     line-height: 1.6;
-    color: #475569;
+    color: var(--color-feature-blue-muted);
     max-width: 500px;
     margin-bottom: 28px;
   }
@@ -595,7 +606,7 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
     margin-bottom: 32px;
   }
 
-  /* Secondary button on the light ABM hero panel */
+  /* Secondary button on the duotone hero field */
   .btn-secondary-dark {
     display: inline-flex;
     align-items: center;
@@ -606,17 +617,13 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
     font-weight: 500;
     font-size: 0.9375rem;
     text-decoration: none !important;
-    background: #ffffff;
-    color: #141413 !important;
-    border: 1px solid #e2e0da;
-    box-shadow:
-      0 1px 2px rgba(20, 20, 19, 0.04),
-      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    background: var(--color-feature-blue-wash);
+    color: var(--color-feature-blue-ink) !important;
+    border: 1px solid var(--color-feature-blue-border);
     transition: all 0.15s ease;
   }
   .btn-secondary-dark:hover {
-    background: #faf9f6;
-    border-color: #d6d4cc;
+    background: var(--color-feature-blue-wash-hover);
   }
 
   .hero-proof-bar {
@@ -625,9 +632,9 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
     gap: 12px;
     flex-wrap: wrap;
     font-size: 0.75rem;
-    color: var(--color-dark-text-muted);
+    color: var(--color-feature-blue-muted);
     padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid var(--color-feature-blue-border);
   }
 
   .proof-rating {
@@ -686,6 +693,36 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
     object-fit: cover;
     display: block;
     opacity: 0.95;
+  }
+
+  /* ─── Closing duotone band copy ─── */
+  .home-closing-eyebrow {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-feature-blue-muted);
+  }
+
+  .home-closing-title {
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-feature-blue-ink);
+  }
+
+  .home-closing-desc {
+    font-size: 1rem;
+  }
+
+  .home-closing-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
   }
 
   /* ─── Standard Section Spacing & Layout ─── */
