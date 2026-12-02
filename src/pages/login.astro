@@ -2,10 +2,13 @@
 export const prerender = false;
 import Base from "../layouts/Base.astro";
 import { getCurrentUser, isMockBypassActive } from "../lib/data";
+import { isProductionRuntime } from "../config/auth";
 
 const user = await getCurrentUser(Astro.cookies);
 const bypassActive = isMockBypassActive(Astro.cookies);
 const errorParam = Astro.url.searchParams.get("error");
+// Demo affordances (bypass banner, one-click demo login) exist only outside production.
+const showMockTools = !isProductionRuntime();
 ---
 
 <Base title="Masuk ke Akun - AIPEDIA" user={user}>
@@ -13,29 +16,31 @@ const errorParam = Astro.url.searchParams.get("error");
     <div class="auth-card card p-7 sm:p-9 space-y-6">
       {errorParam === "google_not_configured" && (
         <div class="p-3.5 rounded-xl border border-[rgba(239,68,68,0.3)] bg-[rgba(239,68,68,0.1)] text-xs text-[#f87171] leading-relaxed">
-          Google OAuth belum dikonfigurasi di file <code>.env</code> server. Silakan gunakan <strong>Masuk Cepat (Akun Demo)</strong> atau sign-in email.
+          Google OAuth belum dikonfigurasi di file <code>.env</code> server. Tambahkan <strong>GOOGLE_CLIENT_ID</strong> dan <strong>GOOGLE_CLIENT_SECRET</strong>, lalu coba lagi.
         </div>
       )}
-      <!-- Mock Bypass Quick Switcher Banner -->
-      <div class="p-3.5 rounded-xl border border-[var(--color-separator)] bg-[var(--color-fill)] text-xs flex flex-col gap-2">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-1.5 font-medium text-[var(--color-label)]">
-            <span class={`w-2 h-2 rounded-full ${bypassActive ? 'bg-[#34c759]' : 'bg-[#ff9500]'}`}></span>
-            <span>Akses Bebas: <strong>{bypassActive ? 'AKTIF' : 'NONAKTIF'}</strong></span>
+      {showMockTools && (
+        <!-- Mock Bypass Quick Switcher Banner -->
+        <div class="p-3.5 rounded-xl border border-[var(--color-separator)] bg-[var(--color-fill)] text-xs flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5 font-medium text-[var(--color-label)]">
+              <span class={`w-2 h-2 rounded-full ${bypassActive ? 'bg-[#34c759]' : 'bg-[#ff9500]'}`}></span>
+              <span>Akses Bebas: <strong>{bypassActive ? 'AKTIF' : 'NONAKTIF'}</strong></span>
+            </div>
+            <a
+              href={`/api/auth/mock-toggle?enable=${bypassActive ? 'false' : 'true'}`}
+              class="text-[var(--color-tint)] font-semibold hover:underline"
+            >
+              {bypassActive ? 'Matikan' : 'Aktifkan'}
+            </a>
           </div>
-          <a
-            href={`/api/auth/mock-toggle?enable=${bypassActive ? 'false' : 'true'}`}
-            class="text-[var(--color-tint)] font-semibold hover:underline"
-          >
-            {bypassActive ? 'Matikan' : 'Aktifkan'}
-          </a>
+          <p class="text-[var(--color-secondary-label)] text-[11px] leading-relaxed">
+            {bypassActive 
+              ? 'Anda bisa membuka semua materi tanpa login. Matikan untuk menguji pembatasan akses.' 
+              : 'Halaman materi & akun memerlukan login. Klik "Aktifkan" untuk membuka semua tanpa login.'}
+          </p>
         </div>
-        <p class="text-[var(--color-secondary-label)] text-[11px] leading-relaxed">
-          {bypassActive 
-            ? 'Anda bisa membuka semua materi tanpa login. Matikan untuk menguji pembatasan akses.' 
-            : 'Halaman materi & akun memerlukan login. Klik "Aktifkan" untuk membuka semua tanpa login.'}
-        </p>
-      </div>
+      )}
 
       <div class="text-center">
         <h1 class="text-2xl font-bold tracking-tight text-[var(--color-label)]">
@@ -62,66 +67,18 @@ const errorParam = Astro.url.searchParams.get("error");
         </div>
       )}
 
-      <!-- 1-Click Instant Demo Login -->
-      <a
-        href="/api/auth/mock-login"
-        class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#0071e3] to-[#005fb8] hover:opacity-95 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-all"
-      >
-        <span>⚡ Masuk Cepat (Akun Demo)</span>
-      </a>
+      {showMockTools && (
+        <!-- 1-Click Instant Demo Login (dev/preview only) -->
+        <a
+          href="/api/auth/mock-login"
+          class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#0071e3] to-[#005fb8] hover:opacity-95 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-all"
+        >
+          <span>⚡ Masuk Cepat (Akun Demo)</span>
+        </a>
+      )}
 
       <div class="auth-divider">
-        <span>atau masuk dengan email</span>
-      </div>
-
-      <form
-        name="sign-in"
-        method="post"
-        action="/api/auth/sign-in/email"
-        class="auth-form"
-      >
-        <div class="form-field">
-          <label for="email" class="form-label">Email Terdaftar</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            class="form-input"
-            placeholder="demo@aipedia.id"
-            value="demo@aipedia.id"
-            required
-            autocomplete="email"
-          />
-        </div>
-
-        <div class="form-field">
-          <div class="flex items-center justify-between">
-            <label for="password" class="form-label">Kata Sandi</label>
-            <a
-              href="/forgot-password"
-              class="text-sm text-[var(--color-tint)] hover:underline"
-              >Lupa kata sandi?</a
-            >
-          </div>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            class="form-input"
-            placeholder="••••••••"
-            value="demo1234"
-            required
-            autocomplete="current-password"
-          />
-        </div>
-
-        <button type="submit" class="btn-primary-full text-sm py-2.5 mt-2">
-          <span>Masuk</span>
-        </button>
-      </form>
-
-      <div class="auth-divider">
-        <span>atau lanjutkan dengan</span>
+        <span>atau masuk dengan</span>
       </div>
 
       <a
@@ -173,47 +130,6 @@ const errorParam = Astro.url.searchParams.get("error");
   .auth-subtitle {
     color: var(--color-secondary-label);
     margin-bottom: 24px;
-  }
-  .auth-form {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .form-label {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--color-label);
-  }
-  .form-input {
-    padding: 12px 14px;
-    min-height: 44px;
-    background: var(--color-surface-elevated);
-    border: 0.5px solid var(--color-separator);
-    border-radius: var(--radius-md);
-    color: var(--color-label);
-    font-size: 1rem;
-    outline: none;
-    transition:
-      border-color 0.2s,
-      box-shadow 0.2s;
-  }
-  .form-input:focus {
-    border-color: var(--color-tint);
-    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12);
-  }
-  .demo-notice {
-    padding: 10px 14px;
-    background: rgba(255, 149, 0, 0.1);
-    color: var(--color-warning);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    border-radius: var(--radius-sm);
-    text-align: center;
   }
   .auth-divider {
     display: flex;

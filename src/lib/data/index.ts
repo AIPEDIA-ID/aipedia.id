@@ -12,6 +12,7 @@ export {
   getGrants,
   getOrders,
   getOrder,
+  getMembershipForUser,
   isMockBypassActive,
 } from "./server";
 
@@ -26,4 +27,6 @@ export type {
   Category,
   AccessLevel,
   Grant,
+  MembershipStatus,
+  MembershipView,
 } from "./types";

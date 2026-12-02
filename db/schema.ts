@@ -1,4 +1,18 @@
-import { pgTable, serial, text, timestamp, integer, varchar } from 'drizzle-orm/pg-core';
+import { pgTable, serial, text, timestamp, integer, varchar, pgEnum } from 'drizzle-orm/pg-core';
+
+/**
+ * Membership lifecycle states.
+ * - active:     subscription settled, grants valid until currentPeriodEnd
+ * - past_due:   Midtrans reported a failed recurring charge; grants stay until period end
+ * - cancelling: member requested cancel via Midtrans disable; access runs to period end
+ * - expired:    period ended with no settlement; grants lapsed (fail-closed at check time)
+ */
+export const membershipStatusEnum = pgEnum('membership_status', [
+  'active',
+  'past_due',
+  'cancelling',
+  'expired',
+]);
 
 /**
  * 1. Users Table (Core Identity)
@@ -32,7 +46,26 @@ export const entitlements = pgTable('entitlements', {
   id: serial('id').primaryKey(),
   userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
   grant: text('grant').notNull(), // Exact slug or resource path prefix
+  // Null = perpetual (one-time purchases). Membership grants carry the period end;
+  // canAccess() compares this to now on every request (fail-closed).
+  expiresAt: timestamp('expires_at'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
+/**
+ * 4. Memberships Table (Recurring All-Access Subscriptions)
+ * One row per Midtrans subscription; owns the member's `membership/<plan>` grants.
+ */
+export const memberships = pgTable('memberships', {
+  id: serial('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  midtransSubscriptionId: text('midtrans_subscription_id').notNull().unique(),
+  plan: text('plan').notNull(), // e.g. "pro" — grant becomes `membership/<plan>`
+  status: membershipStatusEnum('status').notNull().default('active'),
+  currentPeriodEnd: timestamp('current_period_end').notNull(),
+  canceledAt: timestamp('canceled_at'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
 
 /**
@@ -54,4 +87,5 @@ export const orders = pgTable('orders', {
 export type User = typeof users.$inferSelect;
 export type Session = typeof sessions.$inferSelect;
 export type Entitlement = typeof entitlements.$inferSelect;
+export type Membership = typeof memberships.$inferSelect;
 export type Order = typeof orders.$inferSelect;

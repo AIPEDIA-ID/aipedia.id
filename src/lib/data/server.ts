@@ -1,5 +1,7 @@
 import path from "node:path";
-import type { Resource, Product, Bundle, User, Order } from "./types";
+import type { Resource, Product, Bundle, User, Order, MembershipView } from "./types";
+import { db as appDb, schema } from "../../../db";
+import { eq, desc } from "drizzle-orm";
 import { getAllResources, getResourceById as getResourceByIdFromEngine, getCatalog as getCatalogFromEngine } from "../../../resources/index.ts";
 import { mockUser, mockLoggedIn, mockGrants, mockOrders, products as fallbackProducts, bundles as fallbackBundles } from "../../data/catalog";
 import { resources as fallbackResources } from "../../data/resources";
@@ -17,8 +19,12 @@ function adaptResource(item: { id: string; data: Record<string, any>; content: s
     title: d.title || item.id,
     description: d.description || "",
     category: (d.category as any) || "llm-prompt",
-    // Map starter / pro / paid to 'paid', free to 'free'
-    access_level: d.access_level === "free" ? "free" : "paid",
+    // Honor the content tier end-to-end; an unknown value maps to 'pro' so it
+    // can never silently read as free (canAccess fails closed on it anyway).
+    access_level:
+      d.access_level === "free" || d.access_level === "starter" || d.access_level === "pro"
+        ? d.access_level
+        : "pro",
     teaser: d.teaser || d.description || "",
     tools: Array.isArray(d.tools) ? d.tools : [],
     topics: Array.isArray(d.topics) ? d.topics : [],
@@ -61,6 +67,11 @@ export async function getResourceById(id: string): Promise<Resource | null> {
 export async function getCatalog(): Promise<{ products: Product[]; bundles: Bundle[] }> {
   try {
     const catalog = getCatalogFromEngine(resourcesDir);
+    // Honor the product tier end-to-end; unknown values drop the field so a
+    // product can never read as a tier it is not.
+    const accessLevel = (v: any): "free" | "starter" | "pro" | undefined =>
+      v === "free" || v === "starter" || v === "pro" ? v : undefined;
+
     const products: Product[] = (catalog.products || []).map((p: any) => ({
       slug: p.slug || "product",
       title: p.title,
@@ -72,6 +83,7 @@ export async function getCatalog(): Promise<{ products: Product[]; bundles: Bund
       visibility: "public",
       thumbnail: p.thumbnail,
       badge: p.badge || undefined,
+      access_level: accessLevel(p.access_level),
       features: Array.isArray(p.features) ? p.features : undefined,
     }));
 
@@ -86,6 +98,7 @@ export async function getCatalog(): Promise<{ products: Product[]; bundles: Bund
       visibility: "public",
       thumbnail: b.thumbnail,
       badge: b.badge || undefined,
+      access_level: accessLevel(b.access_level),
       features: Array.isArray(b.features) ? b.features : undefined,
     }));
 
@@ -99,10 +112,12 @@ export async function getCatalog(): Promise<{ products: Product[]; bundles: Bund
 }
 
 import type { AstroCookies } from "astro";
-import { AUTH_CONFIG } from "../../config/auth";
+import { AUTH_CONFIG, isProductionRuntime } from "../../config/auth";
 import { validateSession, BYPASS_COOKIE_NAME } from "../auth";
 
 export function isMockBypassActive(cookies?: AstroCookies): boolean {
+  // The bypass cookie is a demo affordance and is ignored in production.
+  if (isProductionRuntime()) return false;
   const cookieVal = cookies?.get(BYPASS_COOKIE_NAME)?.value;
   if (cookieVal === "true") return true;
   if (cookieVal === "false") return false;
@@ -158,4 +173,45 @@ export async function getOrders(userId: string, cookies?: AstroCookies): Promise
 
 export async function getOrder(orderId: string): Promise<Order | null> {
   return mockOrders.find((o) => o.id === orderId) ?? null;
+}
+
+/**
+ * The user's membership row for UI surfaces, through the same seam as
+ * getCurrentUser/getGrants. Returns null when no livable membership exists
+ * (signed out, no row, or the only row is expired). DB unavailable (build
+ * time) → null, matching the null-stub convention in db/index.ts.
+ */
+export async function getMembershipForUser(
+  userId: string,
+  cookies?: AstroCookies,
+): Promise<MembershipView | null> {
+  if (isMockBypassActive(cookies) || userId === mockUser.id || !appDb) {
+    return null;
+  }
+
+  try {
+    const rows = await appDb
+      .select()
+      .from(schema.memberships)
+      .where(eq(schema.memberships.userId, userId))
+      .orderBy(desc(schema.memberships.createdAt))
+      .limit(1);
+
+    const membership = rows[0];
+    // Expired rows still surface: the spec's lifecycle table requires the
+    // account page to show the lapsed state (what was lost + resubscribe),
+    // not a generic "not subscribed" card. The fail-closed access check has
+    // already lapsed the grants; presentation is the expired view.
+    if (!membership) return null;
+
+    return {
+      plan: membership.plan,
+      status: membership.status,
+      currentPeriodEnd: membership.currentPeriodEnd.toISOString(),
+      canceledAt: membership.canceledAt ? membership.canceledAt.toISOString() : undefined,
+    };
+  } catch (error) {
+    console.error("[Data] Failed to load membership:", error);
+    return null;
+  }
 }

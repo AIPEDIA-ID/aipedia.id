@@ -38,6 +38,7 @@ export interface CatalogProduct {
   includes: string[];
   thumbnail?: string;
   badge?: string;
+  access_level?: 'free' | 'starter' | 'pro';
   visibility?: 'public' | 'private';
 }
 
@@ -49,6 +50,7 @@ export interface CatalogBundle {
   currency: string;
   includes: string[];
   thumbnail?: string;
+  access_level?: 'free' | 'starter' | 'pro';
 }
 
 export interface CatalogData {

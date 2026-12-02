@@ -33,29 +33,94 @@ describe("pathCovers", () => {
 });
 
 describe("canAccess", () => {
-  it("free resource returns true with empty grants", () => {
-    const free = { id: "llm-prompt/chatgpt-pemasaran-umkm", access_level: "free" as const };
-    expect(canAccess(free, [])).toBe(true);
+  const freeResource = { id: "llm-prompt/chatgpt-pemasaran-umkm", access_level: "free" as const };
+  const starterResource = { id: "llm-prompt/email-penjualan-otomatis", access_level: "starter" as const };
+  const proResource = { id: "course/ai-untuk-pemula", access_level: "pro" as const };
+  const future = new Date("2030-01-01T00:00:00Z");
+  const past = new Date("2020-01-01T00:00:00Z");
+
+  it("free resource returns true with empty grants (signed-out)", () => {
+    expect(canAccess(freeResource, [])).toBe(true);
   });
 
-  it("paid resource returns false with empty grants", () => {
-    const paid = { id: "course/ai-untuk-pemula", access_level: "paid" as const };
-    expect(canAccess(paid, [])).toBe(false);
+  it("starter resource returns false with empty grants", () => {
+    expect(canAccess(starterResource, [])).toBe(false);
   });
 
-  it("paid resource returns true with matching grant", () => {
-    const paid = { id: "course/ai-untuk-pemula", access_level: "paid" as const };
-    expect(canAccess(paid, ["course/ai-untuk-pemula"])).toBe(true);
+  it("pro resource returns false with empty grants", () => {
+    expect(canAccess(proResource, [])).toBe(false);
   });
 
-  it("paid resource returns true with folder grant", () => {
-    const paid = { id: "course/ai-untuk-pemula", access_level: "paid" as const };
-    expect(canAccess(paid, ["course"])).toBe(true);
+  it("resource returns true with matching path grant", () => {
+    expect(canAccess(proResource, ["course/ai-untuk-pemula"])).toBe(true);
   });
 
-  it("paid resource returns false with non-matching grant", () => {
-    const paid = { id: "course/ai-untuk-pemula", access_level: "paid" as const };
-    expect(canAccess(paid, ["llm-prompt/email-penjualan-otomatis"])).toBe(false);
+  it("resource returns true with folder grant", () => {
+    expect(canAccess(proResource, ["course"])).toBe(true);
+  });
+
+  it("resource returns false with non-matching (dangling) grant", () => {
+    expect(canAccess(starterResource, ["llm-prompt/chatgpt-pemasaran-umkm"])).toBe(false);
+  });
+
+  it("expired grant denies access", () => {
+    expect(
+      canAccess(starterResource, [{ grant: "llm-prompt/email-penjualan-otomatis", expiresAt: past }]),
+    ).toBe(false);
+  });
+
+  it("grant expiring exactly now denies access (fail-closed boundary)", () => {
+    const now = new Date("2026-06-01T00:00:00Z");
+    expect(
+      canAccess(starterResource, [{ grant: "llm-prompt/email-penjualan-otomatis", expiresAt: now }], now),
+    ).toBe(false);
+  });
+
+  it("active expiring grant allows access", () => {
+    expect(
+      canAccess(starterResource, [{ grant: "llm-prompt/email-penjualan-otomatis", expiresAt: future }]),
+    ).toBe(true);
+  });
+
+  it("null expiry is perpetual", () => {
+    expect(
+      canAccess(proResource, [{ grant: "course/ai-untuk-pemula", expiresAt: null }]),
+    ).toBe(true);
+  });
+
+  it("pro grant covers starter content (tier hierarchy)", () => {
+    expect(canAccess(starterResource, ["pro"])).toBe(true);
+  });
+
+  it("membership/pro grant covers starter and pro content", () => {
+    expect(canAccess(starterResource, ["membership/pro"])).toBe(true);
+    expect(canAccess(proResource, ["membership/pro"])).toBe(true);
+  });
+
+  it("membership/starter grant covers starter but not pro content", () => {
+    expect(canAccess(starterResource, ["membership/starter"])).toBe(true);
+    expect(canAccess(proResource, ["membership/starter"])).toBe(false);
+  });
+
+  it("expired membership grant denies access", () => {
+    expect(
+      canAccess(starterResource, [{ grant: "membership/pro", expiresAt: past }]),
+    ).toBe(false);
+  });
+
+  it("unknown membership plan denies access (fail-closed)", () => {
+    expect(canAccess(starterResource, ["membership/enterprise"])).toBe(false);
+  });
+
+  it("unknown tier denies access even with wildcard grant (fail-closed)", () => {
+    const unknownTier = { id: "course/ai-untuk-pemula", access_level: "paid" as never };
+    expect(canAccess(unknownTier, ["*"])).toBe(false);
+    expect(canAccess(unknownTier, ["membership/pro"])).toBe(false);
+  });
+
+  it("all-access grants cover paid content", () => {
+    expect(canAccess(proResource, ["*"])).toBe(true);
+    expect(canAccess(proResource, ["bundle-all-access"])).toBe(true);
   });
 });
 
@@ -65,7 +130,7 @@ describe("toPublicView", () => {
     title: "Prompt Email Penjualan Otomatis",
     description: "Deskripsi test",
     category: "llm-prompt",
-    access_level: "paid",
+    access_level: "starter",
     teaser: "Teaser test",
     tools: ["ChatGPT"],
     topics: ["penjualan"],
@@ -101,7 +166,7 @@ describe("toPublicView", () => {
       title: "Kursus AI",
       description: "Deskripsi",
       category: "course",
-      access_level: "paid",
+      access_level: "pro",
       teaser: "Teaser",
       tools: ["ChatGPT"],
       topics: ["pemula"],

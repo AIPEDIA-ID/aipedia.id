@@ -23,7 +23,8 @@ const {
 } = Astro.props;
 const data = resource.data || resource;
 const category = data.category || "resource";
-const isPro = badgeLabel === "PRO" || data.access_level === "paid";
+const isPro = badgeLabel === "PRO" || data.access_level === "pro";
+const isPaid = isPro || data.access_level === "starter";
 ---
 
 <a
@@ -45,16 +46,16 @@ const isPro = badgeLabel === "PRO" || data.access_level === "paid";
         showBadge && (
           <span
             class={
-              isPro
-                ? locked
-                  ? "badge-tactile-locked"
-                  : "badge-tactile-pro"
-                : badgeLabel === "GRATIS"
-                  ? "badge-tactile-free"
-                  : `text-xs font-semibold px-2.5 py-0.5 rounded-full shadow-sm ${badgeClass}`
+              locked
+                ? "badge-tactile-locked"
+                : isPro
+                  ? "badge-tactile-pro"
+                  : badgeLabel === "GRATIS"
+                    ? "badge-tactile-free"
+                    : `text-xs font-semibold px-2.5 py-0.5 rounded-full shadow-sm ${badgeClass}`
             }
           >
-            {locked && isPro ? "🔒 PRO" : badgeLabel}
+            {locked && isPaid ? `🔒 ${badgeLabel}` : badgeLabel}
           </span>
         )
       }

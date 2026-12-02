@@ -23,11 +23,12 @@ const { products, bundles } = await getCatalog();
 const allCatalogItems = [...bundles, ...products];
 const allResources = await getResources();
 
-// Check All-Access entitlement
-const hasAllAccess =
-  grants.includes("bundle-all-access") ||
-  grants.includes("course/") ||
-  grants.includes("prompts/llm-prompt/");
+// Filter unlocked resources (fail-closed tier check with expiry)
+const accessibleResources = allResources.filter((r) => canAccess(r, grants));
+
+// Check All-Access entitlement: tier grants and membership grants open
+// everything the fail-closed canAccess check opens (kept in sync with it).
+const hasAllAccess = accessibleResources.length === allResources.length;
 
 // Filter owned products from catalog
 const ownedProducts = allCatalogItems.filter((item) => {
@@ -35,9 +36,6 @@ const ownedProducts = allCatalogItems.filter((item) => {
   if (grants.includes(item.slug)) return true;
   return item.includes?.some((inc) => grants.includes(inc));
 });
-
-// Filter unlocked resources
-const accessibleResources = allResources.filter((r) => canAccess(r, grants));
 ---
 
 <DashboardLayout

@@ -7,7 +7,7 @@ export type Category =
   | "founder-space"
   | "course";
 
-export type AccessLevel = "free" | "paid";
+export type AccessLevel = "free" | "starter" | "pro";
 
 export type Resource = {
   id: string;
@@ -51,6 +51,8 @@ export type Product = {
   features?: string[];
   originalPrice?: number;
   badge?: string;
+  // Tier of content this product unlocks (null/absent for legacy entries).
+  access_level?: "free" | "starter" | "pro";
 };
 
 export type Bundle = Product;
@@ -74,3 +76,18 @@ export type Order = {
 };
 
 export type Grant = string;
+
+/**
+ * Membership lifecycle as the UI sees it (mirrors db membership_status enum).
+ * "none" means no livable membership row exists for the user.
+ */
+export type MembershipStatus = "active" | "past_due" | "cancelling" | "expired";
+
+export type MembershipView = {
+  plan: string;
+  status: MembershipStatus;
+  /** ISO timestamp of the current period end (renewal or access end). */
+  currentPeriodEnd: string;
+  /** ISO timestamp of the member's cancel request, when present. */
+  canceledAt?: string;
+};

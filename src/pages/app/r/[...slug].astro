@@ -94,7 +94,7 @@ const categoryLabels: Record<string, string> = {
           >{categoryLabels[resource.category]}</span
         >
         {
-          resource.access_level === "paid" ? (
+          resource.access_level !== "free" ? (
             hasAccess ? (
               <span class="badge-tactile-free">● Akses Aktif</span>
             ) : (
