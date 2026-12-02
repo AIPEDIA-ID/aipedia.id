@@ -1912,8 +1912,14 @@ h3,
   font-weight: 800 !important;
 }
 
-/* Proof Bar */
-.hero-proof-bar,
+/* Proof Bar — .hero-proof-bar is landing-only (ABM dotted hairline,
+   ink stars); .specialist-strip keeps the shared theme for spesialis. */
+.hero-proof-bar {
+  border-top: 2px dotted #e2e0da !important;
+  padding-top: 16px !important;
+  margin-top: 24px !important;
+}
+
 .specialist-strip {
   border-top: 1.5px dashed #cbd5e1 !important;
   padding-top: 16px !important;
@@ -1921,7 +1927,7 @@ h3,
 }
 
 .proof-rating .stars {
-  color: #f59e0b !important;
+  color: #141413 !important;
   letter-spacing: 2px !important;
 }
 
@@ -1931,20 +1937,20 @@ h3,
   font-weight: 600 !important;
 }
 
-/* App Screenshot Mockup */
+/* App Screenshot Mockup (landing page only — ABM ink panel) */
 .screenshot-window {
-  background: #ffffff !important;
-  border: 2px solid #94a3b8 !important;
-  border-bottom: 4px solid #64748b !important;
+  background: #141413 !important;
+  border: 1px solid #141413 !important;
+  border-bottom: 1px solid #141413 !important;
   border-radius: 16px !important;
   overflow: hidden !important;
   box-shadow:
-    0 16px 40px -8px rgba(15, 23, 42, 0.18),
-    0 4px 12px rgba(15, 23, 42, 0.08) !important;
+    0 24px 48px -16px rgba(20, 20, 19, 0.3),
+    0 4px 12px rgba(20, 20, 19, 0.08) !important;
 }
 
 .screenshot-body img {
-  border-top: 1.5px solid #cbd5e1 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
 }
 
 /* ─── 5. Navigation Bar & Dropdowns (Crisp, Solid, Tactile) ─── */
@@ -2175,4 +2181,639 @@ h3,
   font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif !important;
   color: #0f172a !important;
   font-weight: 800 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   AI BLACK MAGIC LANDING THEME (landing-page scoped)
+   Applied only under body.page-abm (set by src/pages/index.astro).
+   Deliberately does NOT touch :root — mita.astro / teja.astro and the
+   rest of the site keep the High-Contrast Techie Light Theme above.
+   ═══════════════════════════════════════════════════════════════════ */
+
+body.page-abm {
+  /* Pastel gradient wash — pixel-anchored radial blobs, fixed so the
+     wash holds through the full page scroll (pattern from the study). */
+  background-color: #f0efec !important;
+  background-image:
+    radial-gradient(ellipse 620px 420px at 85% 120px, rgba(150, 113, 245, 0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 560px 460px at 10% 620px, rgba(205, 241, 56, 0.75) 0%, transparent 68%),
+    radial-gradient(ellipse 700px 520px at 92% 1500px, rgba(240, 140, 205, 0.42) 0%, transparent 70%),
+    radial-gradient(ellipse 640px 480px at 8% 2400px, rgba(96, 124, 246, 0.55) 0%, transparent 72%),
+    radial-gradient(ellipse 580px 440px at 88% 3300px, rgba(205, 241, 56, 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 660px 500px at 10% 4200px, rgba(150, 113, 245, 0.35) 0%, transparent 72%) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
+  background-attachment: fixed !important;
+  color: #141413 !important;
+}
+
+/* ─── ABM shared component overrides (landing scope only) ─── */
+
+/* Rounded lifted cards: 16px radius, 1px warm border, soft hover shadow. */
+body.page-abm .card,
+body.page-abm .apple-card,
+body.page-abm .news-hero,
+body.page-abm .featured-card,
+body.page-abm .news-card,
+body.page-abm .article-body,
+body.page-abm .article-cover,
+body.page-abm .related-card,
+body.page-abm .footer-newsletter,
+body.page-abm .specialist-card,
+body.page-abm .pricing-card,
+body.page-abm .product-card,
+body.page-abm .feed-card,
+body.page-abm .auth-card,
+body.page-abm .value-card,
+body.page-abm .feature-card,
+body.page-abm .pathway-card,
+body.page-abm .tool-card,
+body.page-abm .faq-item,
+body.page-abm .resource-item,
+body.page-abm .feature-pathway {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #e2e0da !important;
+  border-bottom: 1px solid #e2e0da !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04) !important;
+}
+
+body.page-abm .card:hover,
+body.page-abm .apple-card:hover,
+body.page-abm .product-card:hover,
+body.page-abm .specialist-card:hover,
+body.page-abm .pricing-card:hover,
+body.page-abm .news-card:hover,
+body.page-abm .featured-card:hover,
+body.page-abm .pathway-card:hover,
+body.page-abm .tool-card:hover {
+  transform: translateY(-3px) !important;
+  border-color: #d6d4cc !important;
+  border-bottom-color: #d6d4cc !important;
+  box-shadow: 0 14px 28px -8px rgba(20, 20, 19, 0.14) !important;
+}
+
+/* Kill the indigo/violet "accent lip" stripes; ABM cards use a lime tick. */
+body.page-abm .apple-card::before,
+body.page-abm .product-card::before,
+body.page-abm .pathway-card::before {
+  height: 3px !important;
+  border-top-left-radius: 16px !important;
+  border-top-right-radius: 16px !important;
+  background: linear-gradient(90deg, #cdf138, #b6dd10) !important;
+}
+
+/* Pill CTAs: flat lime pills with ink text (buttons were already 9999px
+   in the base theme — here they lose the keycap borders and gradients). */
+body.page-abm .btn-primary,
+body.page-abm .btn-primary-dark,
+body.page-abm .btn-primary-action,
+body.page-abm .btn-nav-login,
+body.page-abm .btn-primary-sm,
+body.page-abm .btn-gold {
+  background: #cdf138 !important;
+  border: 1px solid #cdf138 !important;
+  border-bottom: 1px solid #cdf138 !important;
+  color: #141413 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.08) !important;
+}
+
+body.page-abm .btn-primary:hover,
+body.page-abm .btn-primary-dark:hover,
+body.page-abm .btn-primary-action:hover,
+body.page-abm .btn-nav-login:hover,
+body.page-abm .btn-primary-sm:hover,
+body.page-abm .btn-gold:hover {
+  background: #c0e51e !important;
+  border-color: #c0e51e !important;
+  border-bottom-color: #c0e51e !important;
+  color: #141413 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 14px rgba(20, 20, 19, 0.12) !important;
+}
+
+body.page-abm .btn-primary:active,
+body.page-abm .btn-gold:active {
+  transform: translateY(1px) !important;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.1) !important;
+}
+
+/* Secondary/outline pills: white with a thin warm-grey border. */
+body.page-abm .btn-secondary,
+body.page-abm .btn-secondary-dark,
+body.page-abm .btn-secondary-action,
+body.page-abm .btn-secondary-sm {
+  background: #ffffff !important;
+  border: 1px solid #e2e0da !important;
+  border-bottom: 1px solid #e2e0da !important;
+  color: #141413 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04) !important;
+}
+
+body.page-abm .btn-secondary:hover,
+body.page-abm .btn-secondary-dark:hover,
+body.page-abm .btn-secondary-action:hover,
+body.page-abm .btn-secondary-sm:hover {
+  background: #faf9f6 !important;
+  border-color: #d6d4cc !important;
+  border-bottom-color: #d6d4cc !important;
+  color: #141413 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 14px rgba(20, 20, 19, 0.08) !important;
+}
+
+/* Mono uppercase pills for chips, tags and badges. */
+body.page-abm .chip,
+body.page-abm .filter-btn,
+body.page-abm .tag-badge,
+body.page-abm .badge-pro,
+body.page-abm .badge-free,
+body.page-abm .badge-locked,
+body.page-abm .badge-neutral,
+body.page-abm .badge-gold,
+body.page-abm .badge-glass-dark,
+body.page-abm .model-pill {
+  font-family: "JetBrains Mono", monospace !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e0da !important;
+  border-bottom: 1px solid #e2e0da !important;
+  color: #44403c !important;
+  box-shadow: none !important;
+}
+
+body.page-abm .chip:hover,
+body.page-abm .filter-btn:hover {
+  border-color: #141413 !important;
+  border-bottom-color: #141413 !important;
+  color: #141413 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 10px rgba(20, 20, 19, 0.08) !important;
+}
+
+body.page-abm .chip-count {
+  background: #f0efec !important;
+  border: 1px solid #e2e0da !important;
+  color: #44403c !important;
+}
+
+body.page-abm .chip.active .chip-count {
+  background: #cdf138 !important;
+  border-color: #cdf138 !important;
+  color: #141413 !important;
+}
+
+body.page-abm .badge-pro,
+body.page-abm .badge-gold {
+  background: #cdf138 !important;
+  border-color: #cdf138 !important;
+  color: #141413 !important;
+}
+
+/* Section headings: lime "//" prefix, ink text, dotted hairline. */
+body.page-abm .section-title::before {
+  color: #a4c40c !important;
+}
+
+body.page-abm .section-header {
+  border-bottom: 2px dotted #c9c7bf !important;
+}
+
+body.page-abm .section-link {
+  background: #ffffff !important;
+  border: 1px solid #e2e0da !important;
+  border-bottom: 1px solid #e2e0da !important;
+  color: #141413 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04) !important;
+}
+
+body.page-abm .section-link:hover {
+  background: #cdf138 !important;
+  border-color: #cdf138 !important;
+  border-bottom-color: #cdf138 !important;
+  color: #141413 !important;
+}
+
+/* Lime highlighter behind key heading words (markup uses span.hl). */
+body.page-abm .hl {
+  background: linear-gradient(0deg, #cdf138 0%, #cdf138 100%) no-repeat 0 78%;
+  background-size: 100% 46%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.12em;
+  color: inherit;
+}
+
+/* Hero: flat off-white panel with a soft outline; dotted texture sits on
+   the canvas behind it (see body.page-abm + .hero-block::after). */
+body.page-abm .block-dark,
+body.page-abm .hero-block,
+body.page-abm .section-band-dark,
+body.page-abm .cta-box,
+body.page-abm .news-hero,
+body.page-abm .hero-section {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #e2e0da !important;
+  border-bottom: 1px solid #e2e0da !important;
+  border-radius: 24px !important;
+  box-shadow: 0 2px 6px rgba(20, 20, 19, 0.04) !important;
+  color: #141413 !important;
+}
+
+/* Dotted texture accent over the hero block (16px dot grid). */
+body.page-abm .hero-block::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(20, 20, 19, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+body.page-abm .hero-block > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Lime highlight span in the hero title (replaces gradient text).
+   Must be !important to beat the old global gradient-text rule above. */
+body.page-abm .text-gold-accent,
+body.page-abm .hero-gradient {
+  background: linear-gradient(0deg, #cdf138 0%, #cdf138 100%) no-repeat 0 78% !important;
+  background-size: 100% 46% !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: #141413 !important;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.12em;
+}
+
+body.page-abm .hero-proof-bar {
+  border-top: 2px dotted #e2e0da !important;
+}
+
+/* FeaturedShowcase (All-Access Pass) keeps its warm panel but on the
+   ABM geometry: rounded, thin border, lime action button. */
+body.page-abm .featured-showcase-gold {
+  background: #ffffff !important;
+  border: 1px solid #e2e0da !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04) !important;
+}
+
+/* Pathway + closing CTA panels on the ABM geometry. */
+body.page-abm .feature-pathway {
+  background: #ffffff !important;
+  border: 1px solid #e2e0da !important;
+  border-bottom: 1px solid #e2e0da !important;
+}
+
+body.page-abm .closing-cta {
+  background: #ffffff !important;
+  border: 1px solid #e2e0da !important;
+  border-bottom: 1px solid #e2e0da !important;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04) !important;
+  border-radius: 16px !important;
+}
+
+/* ─── ABM AI timeline section ─── */
+
+.abm-timeline {
+  position: relative;
+  background: #141413;
+  color: #f4f3ef;
+  border-radius: 24px;
+  padding: clamp(28px, 4vw, 48px);
+  overflow: hidden;
+}
+
+/* Dotted texture accent inside the dark panel. */
+.abm-timeline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(244, 243, 239, 0.07) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.abm-timeline > * {
+  position: relative;
+  z-index: 1;
+}
+
+.abm-timeline-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.71875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #141413;
+  background: #cdf138;
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 18px;
+}
+
+.abm-timeline-title {
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #f4f3ef;
+  margin-bottom: 10px;
+}
+
+.abm-timeline-intro {
+  max-width: 620px;
+  color: rgba(244, 243, 239, 0.72);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.abm-timeline-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 860px) {
+  .abm-timeline-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px;
+    align-items: start;
+  }
+}
+
+/* Left column: year-grouped milestone rows. */
+.abm-timeline-years {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.abm-year-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.71875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 243, 239, 0.55);
+}
+
+.abm-year-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.abm-milestone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: #f4f3ef;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.abm-milestone:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.abm-milestone[aria-pressed="true"] {
+  background: #cdf138;
+  border-color: #cdf138;
+  color: #141413;
+}
+
+.abm-milestone-num {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.abm-milestone[aria-pressed="true"] .abm-milestone-num {
+  background: rgba(20, 20, 19, 0.12);
+  border-color: rgba(20, 20, 19, 0.2);
+}
+
+.abm-milestone-meta {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.62;
+  margin-bottom: 2px;
+}
+
+.abm-milestone-headline {
+  display: block;
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.90625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.abm-milestone-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.abm-year-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Right column: sticky detail panel. */
+.abm-detail {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: clamp(20px, 3vw, 30px);
+}
+
+@media (min-width: 860px) {
+  .abm-detail {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+.abm-detail-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.abm-vendor-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: #cdf138;
+  color: #141413;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.abm-detail-date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.71875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(244, 243, 239, 0.62);
+}
+
+.abm-detail-headline {
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #f4f3ef;
+  margin-bottom: 12px;
+}
+
+.abm-detail-desc {
+  color: rgba(244, 243, 239, 0.78);
+  font-size: 0.90625rem;
+  line-height: 1.65;
+  margin-bottom: 14px;
+}
+
+.abm-detail-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #cdf138;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(205, 241, 56, 0.4);
+  padding-bottom: 2px;
+}
+
+.abm-detail-source:hover {
+  border-bottom-color: #cdf138;
+}
+
+.abm-detail-divider {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 20px 0 16px;
+}
+
+.abm-related-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 243, 239, 0.55);
+  margin-bottom: 12px;
+}
+
+.abm-related-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.abm-related-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #f4f3ef;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.abm-related-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.abm-related-title {
+  font-size: 0.84375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.abm-related-tag {
+  flex: none;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(244, 243, 239, 0.55);
+}
+
+.abm-related-count {
+  margin-top: 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(244, 243, 239, 0.45);
+}
+
+@media (max-width: 639px) {
+  .abm-timeline {
+    border-radius: 18px;
+    padding: 22px 16px;
+  }
+
+  .abm-milestone {
+    padding: 10px 12px;
+  }
 }

@@ -12,6 +12,7 @@ interface Props {
   showFooter?: boolean;
   wide?: boolean;
   user?: any;
+  bodyClass?: string;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   showFooter = true,
   wide = false,
   user: userProp,
+  bodyClass = "",
 } = Astro.props;
 
 let user = userProp;
@@ -43,7 +45,7 @@ const currentPath = Astro.url.pathname;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
-  <body>
+  <body class={bodyClass}>
     <Header user={user} currentPath={currentPath} />
     <main class:list={["app-main", { wide }]}>
       <slot />
