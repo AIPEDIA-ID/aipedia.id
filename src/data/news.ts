@@ -22,7 +22,7 @@ export const newsArticles: NewsArticle[] = [
     category: "Tips",
     date: "22 Oktober 2026",
     readTime: "4 menit baca",
-    thumbnail: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
+    thumbnail: "/card-tutorial.webp",
     author: {
       name: "Tim Riset AIPEDIA",
       role: "AI Workflow Specialist",
@@ -57,7 +57,7 @@ export const newsArticles: NewsArticle[] = [
     category: "Studi Kasus",
     date: "19 Oktober 2026",
     readTime: "5 menit baca",
-    thumbnail: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
+    thumbnail: "/card-prompt-visual.webp",
     author: {
       name: "Rian Hendrawan",
       role: "Visual Creator & Mentor",
@@ -86,7 +86,7 @@ export const newsArticles: NewsArticle[] = [
     category: "Updates",
     date: "15 Oktober 2026",
     readTime: "3 menit baca",
-    thumbnail: "https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=800&q=80",
+    thumbnail: "/card-prompt-teks.webp",
     author: {
       name: "Sarah Amalia",
       role: "E-Commerce Strategy Lead",
