@@ -280,7 +280,7 @@ const faqs = [
     border: 1px solid rgba(0, 0, 0, 0.07);
     box-shadow:
       0 20px 48px rgba(17, 24, 39, 0.04),
-      inset 0 1.5px 0.5px #fff;
+      inset 0 1.5px 0.5px var(--color-surface);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     margin-bottom: 52px;
@@ -332,7 +332,7 @@ const faqs = [
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #0071e3;
+    background: var(--color-tint);
     box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.25);
     animation: pulse 2.2s infinite;
   }
@@ -346,7 +346,7 @@ const faqs = [
     position: relative;
     font-size: clamp(2rem, 3.8vw, 3rem);
     font-weight: 800;
-    color: var(--color-label, #0f172a);
+    color: var(--color-label, var(--color-label));
     line-height: 1.2;
     letter-spacing: -0.035em;
     margin: 0 0 18px;
@@ -354,7 +354,7 @@ const faqs = [
   }
 
   .hero-gradient {
-    background: linear-gradient(135deg, #0071e3 0%, #005bb5 55%, #e53935 100%);
+    background: linear-gradient(135deg, var(--color-tint) 0%, #005bb5 55%, #e53935 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -364,7 +364,7 @@ const faqs = [
     max-width: 640px;
     margin: 0 auto 24px;
     font-size: clamp(0.96rem, 1.8vw, 1.08rem);
-    color: var(--color-secondary-label, #6e6e73);
+    color: var(--color-secondary-label, var(--color-secondary-label));
     line-height: 1.68;
     z-index: 1;
   }
@@ -382,12 +382,12 @@ const faqs = [
   .pill-item {
     font-size: 0.78rem;
     font-weight: 650;
-    color: #1e293b;
+    color: var(--color-label);
     background: rgba(255, 255, 255, 0.88);
     border: 1px solid rgba(0, 0, 0, 0.08);
     padding: 6px 14px;
     border-radius: 999px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03), inset 0 1px 0 #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03), inset 0 1px 0 var(--color-surface);
   }
 
   .hero-actions {
@@ -409,8 +409,8 @@ const faqs = [
     font-size: 0.92rem;
     font-weight: 750;
     text-decoration: none;
-    background: linear-gradient(180deg, #2b8bf5 0%, #0077ed 44%, #005bb5 100%);
-    color: #fff;
+    background: linear-gradient(180deg, var(--color-tint) 0%, var(--color-tint-hover) 44%, #005bb5 100%);
+    color: var(--color-surface);
     box-shadow:
       0 4px 16px rgba(0, 113, 227, 0.35),
       inset 0 1px 0.5px rgba(255, 255, 255, 0.5);
@@ -421,7 +421,7 @@ const faqs = [
     transform: translateY(-2px);
     box-shadow:
       0 8px 22px rgba(0, 113, 227, 0.45),
-      inset 0 1px 0.5px #fff;
+      inset 0 1px 0.5px var(--color-surface);
   }
 
   .btn-secondary-action {
@@ -433,16 +433,16 @@ const faqs = [
     font-size: 0.92rem;
     font-weight: 700;
     text-decoration: none;
-    background: linear-gradient(180deg, #ffffff 0%, #f9fafc 40%, #edf1f6 100%);
-    color: #1d1d1f;
+    background: linear-gradient(180deg, var(--color-surface) 0%, #f9fafc 40%, #edf1f6 100%);
+    color: var(--color-label);
     border: 1px solid rgba(0, 0, 0, 0.12);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04), inset 0 1px 0 #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04), inset 0 1px 0 var(--color-surface);
     transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s;
   }
 
   .btn-secondary-action:hover {
     transform: translateY(-2px);
-    background: #fff;
+    background: var(--color-surface);
     border-color: rgba(0, 0, 0, 0.2);
   }
 
@@ -470,10 +470,10 @@ const faqs = [
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    border: 2px solid #fff;
+    border: 2px solid var(--color-surface);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     margin-left: -8px;
-    background: #e2e8f0;
+    background: var(--color-separator);
     object-fit: cover;
     transition: transform 0.2s;
   }
@@ -491,21 +491,21 @@ const faqs = [
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: #0f172a;
-    color: #fff;
+    background: var(--color-label);
+    color: var(--color-surface);
     font-size: 0.72rem;
     font-weight: 750;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid #fff;
+    border: 2px solid var(--color-surface);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     margin-left: -8px;
   }
 
   .strip-caption {
     font-size: 0.78rem;
-    color: var(--color-secondary-label, #6e6e73);
+    color: var(--color-secondary-label, var(--color-secondary-label));
   }
 
   /* Directory Section */
@@ -539,7 +539,7 @@ const faqs = [
   .directory-title {
     font-size: clamp(1.5rem, 3vw, 2.1rem);
     font-weight: 800;
-    color: var(--color-label, #1d1d1f);
+    color: var(--color-label, var(--color-label));
     letter-spacing: -0.025em;
     margin: 0;
   }
@@ -561,19 +561,19 @@ const faqs = [
     font-weight: 700;
     border: none;
     background: transparent;
-    color: var(--color-secondary-label, #6e6e73);
+    color: var(--color-secondary-label, var(--color-secondary-label));
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .filter-btn:hover {
-    color: var(--color-label, #1d1d1f);
+    color: var(--color-label, var(--color-label));
   }
 
   .filter-btn.active {
-    background: #fff;
-    color: #1d1d1f;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), inset 0 1px 0 #fff;
+    background: var(--color-surface);
+    color: var(--color-label);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), inset 0 1px 0 var(--color-surface);
   }
 
   .specialists-grid {
@@ -609,7 +609,7 @@ const faqs = [
     height: 46px;
     border-radius: 13px;
     background: rgba(0, 113, 227, 0.09);
-    color: #0071e3;
+    color: var(--color-tint);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -623,7 +623,7 @@ const faqs = [
     margin: 0 0 8px;
     font-size: 1.15rem;
     font-weight: 750;
-    color: var(--color-label, #1d1d1f);
+    color: var(--color-label, var(--color-label));
     z-index: 1;
   }
 
@@ -631,7 +631,7 @@ const faqs = [
     position: relative;
     margin: 0;
     font-size: 0.86rem;
-    color: var(--color-secondary-label, #6e6e73);
+    color: var(--color-secondary-label, var(--color-secondary-label));
     line-height: 1.58;
     z-index: 1;
   }
@@ -650,13 +650,13 @@ const faqs = [
   .faq-title {
     font-size: clamp(1.5rem, 3vw, 2.1rem);
     font-weight: 800;
-    color: var(--color-label, #1d1d1f);
+    color: var(--color-label, var(--color-label));
     margin: 0 0 8px;
   }
 
   .faq-desc {
     font-size: 0.92rem;
-    color: var(--color-secondary-label, #6e6e73);
+    color: var(--color-secondary-label, var(--color-secondary-label));
     margin: 0;
   }
 
@@ -675,8 +675,8 @@ const faqs = [
     background:
       radial-gradient(circle at 10% 90%, rgba(0, 113, 227, 0.22), transparent 45%),
       radial-gradient(circle at 90% 10%, rgba(242, 201, 76, 0.18), transparent 45%),
-      linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-    color: #fff;
+      linear-gradient(135deg, var(--color-label) 0%, var(--color-label) 100%);
+    color: var(--color-surface);
     box-shadow: 0 24px 54px rgba(15, 23, 42, 0.18);
     overflow: hidden;
   }
@@ -698,14 +698,14 @@ const faqs = [
   .closing-inner h2 {
     font-size: clamp(1.6rem, 3.2vw, 2.3rem);
     font-weight: 800;
-    color: #fff;
+    color: var(--color-surface);
     margin: 0 0 12px;
     letter-spacing: -0.03em;
   }
 
   .closing-inner p {
     font-size: 0.95rem;
-    color: #cbd5e1;
+    color: var(--color-separator);
     margin: 0 0 28px;
     line-height: 1.6;
   }

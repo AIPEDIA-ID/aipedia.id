@@ -1,4 +1,6 @@
 ---
 export const prerender = false;
-return Astro.redirect("/app/library");
+// Forward the query string (e.g. /library?category=llm-prompt from the
+// footer) so the Vault directory can apply the filter server-side.
+return Astro.redirect(`/app/library${Astro.url.search}`);
 ---

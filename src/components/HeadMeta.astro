@@ -1,0 +1,37 @@
+---
+/**
+ * Shared head partial: canonical URL, Open Graph, Twitter card and
+ * theme-color. Used by all three layouts so they stop differing in
+ * behavior. Canonical is absolute, computed from Astro.site.
+ */
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  path?: string;
+}
+
+const {
+  title,
+  description,
+  image = "/screenshots/hero.png",
+  path = Astro.url.pathname,
+} = Astro.props;
+
+const canonicalUrl = new URL(path, Astro.site);
+const imageUrl = new URL(image, Astro.site);
+const siteName = "AIPEDIA";
+---
+
+<link rel="canonical" href={canonicalUrl} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={imageUrl} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="theme-color" content="#F5F5F7" />

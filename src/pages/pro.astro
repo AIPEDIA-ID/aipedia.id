@@ -212,7 +212,7 @@ function formatPrice(price: number): string {
           </div>
         </section>
 
-        <section class="faq" aria-labelledby="faq-title">
+        <section id="faq" class="faq" aria-labelledby="faq-title">
           <div class="section-heading">
             <span class="section-kicker">SEBELUM MEMILIH</span>
             <h2 id="faq-title">Pertanyaan yang sering ditanyakan</h2>
@@ -331,9 +331,9 @@ function formatPrice(price: number): string {
         rgba(242, 201, 76, 0.12),
         transparent 38%
       ),
-      linear-gradient(145deg, #fff 0%, #f1f3f7 100%);
+      linear-gradient(145deg, var(--color-surface) 0%, #f1f3f7 100%);
     box-shadow:
-      inset 0 1.5px #fff,
+      inset 0 1.5px var(--color-surface),
       0 12px 34px rgba(17, 24, 39, 0.09);
   }
   .offer-copy {
@@ -348,9 +348,9 @@ function formatPrice(price: number): string {
     border-bottom: 2px solid rgba(0, 80, 170, 0.17);
     border-radius: 999px;
     color: #28537f;
-    background: linear-gradient(180deg, #fff, #edf5ff);
+    background: linear-gradient(180deg, var(--color-surface), #edf5ff);
     box-shadow:
-      inset 0 1px #fff,
+      inset 0 1px var(--color-surface),
       0 2px 5px rgba(0, 70, 140, 0.06);
     font-size: 0.65rem;
     font-weight: 700;
@@ -360,13 +360,13 @@ function formatPrice(price: number): string {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: linear-gradient(180deg, #ffe894, #f2c94c);
+    background: linear-gradient(180deg, #ffe894, var(--color-gold));
     box-shadow: 0 0 0 3px rgba(242, 201, 76, 0.18);
   }
   .offer h1 {
     max-width: 570px;
     margin-top: 20px;
-    color: #1d1d1f;
+    color: var(--color-label);
     font-size: clamp(2.25rem, 4.3vw, 3.55rem);
     line-height: 1.065;
     letter-spacing: -0.052em;
@@ -424,7 +424,7 @@ function formatPrice(price: number): string {
   }
   .checkout-card h2 {
     margin-top: 15px;
-    color: #fff;
+    color: var(--color-surface);
     font-size: 1.22rem;
     letter-spacing: -0.03em;
   }
@@ -449,7 +449,7 @@ function formatPrice(price: number): string {
   }
   .bundle-points svg {
     flex: 0 0 auto;
-    color: #f2c94c;
+    color: var(--color-gold);
   }
   .price-line {
     display: flex;
@@ -459,7 +459,7 @@ function formatPrice(price: number): string {
     margin-top: 20px;
   }
   .price {
-    color: #fff;
+    color: var(--color-surface);
     font-size: 2rem;
     font-weight: 760;
     letter-spacing: -0.055em;
@@ -503,7 +503,7 @@ function formatPrice(price: number): string {
     border-bottom: 2px solid #c6cbd4;
     border-radius: 11px;
     color: var(--color-label);
-    background: linear-gradient(180deg, #fff, #f5f7fa);
+    background: linear-gradient(180deg, var(--color-surface), #f5f7fa);
     font: inherit;
     font-size: 0.83rem;
   }
@@ -536,7 +536,7 @@ function formatPrice(price: number): string {
     text-decoration: none;
   }
   .preview-link span {
-    color: #f2c94c;
+    color: var(--color-gold);
   }
   .use-cases {
     margin-top: var(--space-section);
@@ -578,9 +578,9 @@ function formatPrice(price: number): string {
     border-bottom: 2px solid rgba(0, 0, 0, 0.12);
     border-radius: 15px;
     color: var(--color-label);
-    background: linear-gradient(155deg, #fff, #f0f2f6);
+    background: linear-gradient(155deg, var(--color-surface), #f0f2f6);
     box-shadow:
-      inset 0 1px #fff,
+      inset 0 1px var(--color-surface),
       0 3px 9px rgba(17, 24, 39, 0.045);
     text-decoration: none;
     transition:
@@ -590,7 +590,7 @@ function formatPrice(price: number): string {
   .use-case:hover {
     transform: translateY(-2px);
     box-shadow:
-      inset 0 1px #fff,
+      inset 0 1px var(--color-surface),
       0 8px 18px rgba(17, 24, 39, 0.09);
   }
   .use-case-number {
@@ -607,7 +607,7 @@ function formatPrice(price: number): string {
   .tone-2,
   .tone-3 {
     color: #4f5662;
-    background: linear-gradient(180deg, #fff, #e9edf3);
+    background: linear-gradient(180deg, var(--color-surface), #e9edf3);
     border: 1px solid var(--color-separator);
   }
   .use-case strong {
@@ -641,9 +641,9 @@ function formatPrice(price: number): string {
         rgba(242, 201, 76, 0.11),
         transparent 45%
       ),
-      linear-gradient(155deg, #fff, #f0f2f6);
+      linear-gradient(155deg, var(--color-surface), #f0f2f6);
     box-shadow:
-      inset 0 1px #fff,
+      inset 0 1px var(--color-surface),
       0 8px 22px rgba(17, 24, 39, 0.06);
   }
   .details-copy > p {
@@ -679,7 +679,7 @@ function formatPrice(price: number): string {
   }
   .type-chip b {
     min-width: 18px;
-    color: #1d1d1f;
+    color: var(--color-label);
     font-size: 0.77rem;
     text-align: right;
   }

@@ -89,7 +89,12 @@ const pageTitle = subcategorySlug
   : label;
 ---
 
-<DashboardLayout title={`${pageTitle} - AIPEDIA Vault`} activeNav={categorySlug} user={user}>
+<DashboardLayout
+  title={`${pageTitle} - AIPEDIA Vault`}
+  description={`Jelajahi koleksi ${pageTitle} di Vault AIPEDIA: prompt dan materi praktis siap pakai per kategori.`}
+  activeNav={categorySlug}
+  user={user}
+>
   <!-- Breadcrumbs & Header -->
   <div class="mb-6">
     <div class="flex items-center gap-2 text-sm text-[var(--color-secondary-label)] mb-2">

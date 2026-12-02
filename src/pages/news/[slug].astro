@@ -21,7 +21,7 @@ const otherArticles = newsArticles
   .slice(0, 2);
 ---
 
-<Base title={`${article.title} - AIPEDIA`}>
+<Base title={`${article.title} - AIPEDIA`} description={article.excerpt}>
   <div class="article-container">
     <!-- Back Navigation -->
     <a href="/news" class="back-link">

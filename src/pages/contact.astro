@@ -1,8 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
 ---
 
-<Base title="Hubungi Kami - AIPEDIA" wide>
+<Base
+  title="Hubungi Kami - AIPEDIA"
+  description="Hubungi tim AIPEDIA untuk pertanyaan pembelian, akses materi, atau kerja sama — respon cepat via WhatsApp dan email."
+  wide
+>
   <div class="contact-container">
     <div class="contact-grid">
       <!-- Left: Context & Direct Contact Channels -->
@@ -32,7 +37,7 @@ import Base from "../layouts/Base.astro";
               Respon cepat untuk panduan pembelian dan kendala akses materi.
             </p>
             <a
-              href="https://wa.me/6281234567890"
+              href={`https://wa.me/${site.whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
               class="text-sm font-semibold text-[var(--color-tint)] hover:underline inline-block mt-2"

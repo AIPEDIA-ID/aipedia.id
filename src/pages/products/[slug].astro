@@ -54,7 +54,12 @@ function discountPct(price: number, original?: number): number | null {
 const discount = discountPct(product.price, product.originalPrice);
 ---
 
-<Base title={`${product.title} - AIPEDIA`} wide user={user}>
+<Base
+  title={`${product.title} - AIPEDIA`}
+  description={product.description}
+  wide
+  user={user}
+>
   <div class="product-page-container">
     <a href="/catalog" class="back-link">
       <svg width="16" height="16" viewBox="0 0 24 24"
