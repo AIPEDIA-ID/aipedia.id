@@ -18,19 +18,19 @@ const defaultPlatforms: Platform[] = [
     name: "ChatGPT (CustomGPT)",
     badge: "Free & Plus",
     desc: "Tanya-jawab interaktif langsung di aplikasi ChatGPT web atau HP. Sudah dilengkapi instruksi rahasia & knowledge base.",
-    icon: "/vendors/chatgpt-white.png",
+    icon: "/vendors/chatgpt.svg",
   },
   {
     name: "Claude (Skills & Logic)",
     badge: "Akurasi Tinggi",
     desc: "Sangat cocok untuk analisis data laporan keuangan, audit dokumen panjang, dan penulisan copywriting berkualitas tinggi.",
-    icon: "/vendors/claude.png",
+    icon: "/vendors/claude.svg",
   },
   {
     name: "IDE & AI Agents (Codex)",
     badge: "Workflow Pro",
     desc: "Jalankan instruksi otomatis langsung di IDE seperti Cursor atau VSCode untuk auto-generate audit report, code, dan SOP.",
-    icon: "/vendors/codex.png",
+    icon: "/vendors/codex.svg",
   },
 ];
 
@@ -56,7 +56,11 @@ const {
 
         <div class="platform-card-top">
           <div class="platform-icon-box">
-            <img src={p.icon} alt={p.name} class="platform-icon" />
+            <span
+              class="platform-icon"
+              style={`background: currentColor; mask: url(${p.icon}) no-repeat center / contain; -webkit-mask: url(${p.icon}) no-repeat center / contain;`}
+              aria-hidden="true"
+            ></span>
           </div>
           {p.badge && <span class="platform-chip">{p.badge}</span>}
         </div>
@@ -161,9 +165,10 @@ const {
   }
 
   .platform-icon {
+    display: inline-block;
     width: 24px;
     height: 24px;
-    object-fit: contain;
+    color: #ffffff; /* glyph color on the dark icon box */
   }
 
   .platform-chip {

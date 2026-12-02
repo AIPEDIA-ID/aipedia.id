@@ -4,6 +4,15 @@
 **Tanggal:** 31 Oktober 2026  
 **Cakupan:** Seluruh aset gambar statis di `public/`, `_docs/assets/`, `ops/products/skills/`, dan dependensi gambar eksternal di `src/data/`.
 
+> **STATUS UPDATE (Desember 2026, OD-2 D5):**
+>
+> - **Fake WebP diperbaiki:** 6 `public/card-*.webp` diganti ilustrasi chibi robot baru — true WebP 1200×675, 17–70 KB per kartu (audit isu #1 selesai).
+> - **Dependensi eksternal nol:** seluruh URL Unsplash/Pexels di `src/data/*`, `template.astro`, dan hero homepage diganti aset lokal (audit isu #7 selesai).
+> - **Vendor badge:** 4 raster diganti SVG `viewBox 0 0 24 24` + `currentColor` (audit isu #5 selesai).
+> - **Ilustrasi baru:** hero homepage, band layanan, dan art kategori `/catalog` bergaya chibi robot; master di `_docs/assets/illustrations/*.webp` (q92), prompt terkunci di `ILLUSTRATION_PROMPT` `ops/scripts/manager.py`.
+> - **Pipeline:** `compress-icons` kini square-pad non-square master (audit isu #3 selesai untuk pipeline; file existing belum diregenerasi).
+> - **Keterbatasan:** master `hima` & `wita` tetap tidak ada di `_docs/assets/raw_icons/` — kedua avatar tetap 200×200 sampai master tersedia (audit isu #2 & #4 belum selesai).
+
 ---
 
 ## 1. Ringkasan Eksekutif & Temuan Kritis (Audit Findings)
@@ -157,8 +166,15 @@ Arah estetika visual baru untuk AIPEDIA mengacu pada prinsip **Apple Human Inter
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
+> **⚠️ KEPUTUSAN GAYA (Desember 2026, OD-2 D5):** arahan **"3D Matte Clay /
+> Semi-Realistic Stylized Avatar"** di dokumen ini **TIDAK BERLAKU** — dicoret
+> dan diganti keputusan pengguna: gaya **chibi 3D robot** (PROMPT_GENERATOR)
+> dipertahankan sebagai satu-satunya bahasa visual untuk seluruh artwork baru
+> (avatar maupun ilustrasi scene). Ilustrasi baru mengikuti palet `themeColor`
+> AIPEDIA; lihat `ILLUSTRATION_PROMPT` di `ops/scripts/manager.py`.
+
 ### 1. Avatar Karakter AI Spesialis (17 Karakter)
-- **Style:** **3D Matte Clay / Semi-Realistic Stylized Avatar** (seperti gaya visual Apple Memoji Pro / 3D Iconography macOS modern).
+- **Style:** ~~**3D Matte Clay / Semi-Realistic Stylized Avatar** (seperti gaya visual Apple Memoji Pro / 3D Iconography macOS modern).~~ **Dibatalkan — TIDAK BERLAKU.** Gaya terkunci: **matte-glossy chibi 3D robot** sesuai `PROMPT_GENERATOR` (keputusan pengguna, Des 2026).
 - **Komposisi:** Bust-up / portrait dari dada ke atas, menghadap depan atau 15° three-quarter view, ekspresi profesional ramah (*business-approachable*).
 - **Kanvas & Format:**
   - Ukuran: **1024×1024 px** murni (1:1 aspect ratio).
@@ -168,7 +184,7 @@ Arah estetika visual baru untuk AIPEDIA mengacu pada prinsip **Apple Human Inter
   - Key light lembut dari sudut kiri atas (ambient white `#FFFFFF`, fill light lembut `#E2E8F0`).
   - Subtle colored rim light (edge lighting) yang disesuaikan dengan domain tier spesialis:
     - **Tier 1 (Acquisition - Mita, Wita, Gita, Wilo, Sona):** Aksen Blue / Amber glow halus.
-    - **Tier 2 (Pain Points - Fina, Wanda, Tira):** Aksen Emerald / Warm Gold glow halus.
+    - **Tier 2 (Pain Points - Fina, Wanda):** Aksen Emerald / Warm Gold glow halus.
     - **Tier 3 (Supporting - Loka, Dany, Hima, dll.):** Aksen Indigo / Slate neutral.
 
 ### 2. Thumbnail Kartu & Fallback Kategori (`card-*.webp`)
@@ -208,7 +224,7 @@ Bagi desainer atau agent AI yang akan me-*generate* aset karakter atau kartu bar
 ```text
 3D stylized bust portrait of [CHARACTER NAME], an Indonesian professional [JOB ROLE], 
 warm and approachable friendly expression, modern minimalist business casual attire, 
-Pixar meets Apple Memoji style, soft matte clay material, subsurface scattering, 
+Pixar meets Apple Memoji style, soft matte clay material, subsurface scattering, ~~(dicoret — gaya diganti chibi robot)~~
 clean geometric shapes, soft diffused studio lighting from top-left, 
 subtle rim light, pure transparent solid background, centered composition, 
 high detail 8k render, isolated on alpha background --ar 1:1 --style raw
@@ -251,7 +267,7 @@ flowchart TD
 
 - **Fase 4: Rombak Karakter Spesialis AI (P1)**
   - Prioritaskan pembuatan ulang source master resolusi tinggi untuk **Hima** dan **Wita** (saat ini darurat 200×200 px).
-  - Samakan kanvas semua 17 karakter ke 1:1 (1024×1024 px) dengan gaya 3D Matte Clay yang seragam.
+  - Samakan kanvas semua 17 karakter ke 1:1 (1024×1024 px) — ~~dengan gaya 3D Matte Clay yang seragam~~ square-pad transparan kini ditangani otomatis oleh `compress-icons` (OD-2 D5).
   - Ekspor ke `public/character/*.png` (dan mirror ke `ops/products/skills/codex/skills/*/icon.png` untuk packaging).
 
 - **Fase 5: Standarisasi Mockup & Screenshot (P2)**
@@ -268,7 +284,7 @@ flowchart TD
 AIPEDIA memiliki script manajemen otomatis di `ops/scripts/manager.py`. Saat overhaul visual dilakukan, fungsi script berikut perlu diselaraskan:
 
 1. **`generate_visual_prompts()`**
-   - Update string `PROMPT_GENERATOR` (line 32-42) agar menggunakan prompt master 3D Matte Clay / Apple Memoji modern di atas, menggantikan deskripsi robot chibi lama.
+   - ~~Update string `PROMPT_GENERATOR` (line 32-42) agar menggunakan prompt master 3D Matte Clay / Apple Memoji modern di atas, menggantikan deskripsi robot chibi lama.~~ **Tidak jadi** — chibi robot dipertahankan (keputusan pengguna, Des 2026). Kini `generate-visual-prompts` juga menulis prompt ilustrasi scene (hero, band layanan, art kategori) dari template `ILLUSTRATION_PROMPT`.
 2. **`compress_icons()`**
    - Perbaiki handling kanvas agar selalu menghasilkan output **1:1 square RGBA** (bukan sekadar `thumbnail()` yang mempertahankan aspek rasio potret bawaan sumber).
    - Tambahkan fallback auto-centering / square canvas padding transparan jika file input berdimensi non-persegi.
