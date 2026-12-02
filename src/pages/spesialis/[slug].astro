@@ -1,0 +1,39 @@
+---
+import type { Assistant } from "../../data/assistants";
+import SalesLayout from "../../layouts/SalesLayout.astro";
+import SpecialistSalesPage from "../../components/SpecialistSalesPage.astro";
+import { assistants } from "../../data/assistants";
+import { resolveSpecialistPageCopy } from "../../data/specialist-pages";
+import { parseAssistantPrice } from "../../lib/data";
+
+// One static page per specialist in the SSOT — all 17 render from here.
+// The resolved assistant travels as props so the render path never re-searches.
+export function getStaticPaths() {
+  return assistants.map((assistant) => ({
+    params: { slug: assistant.id },
+    props: { assistant },
+  }));
+}
+
+interface Props {
+  assistant: Assistant;
+}
+
+const { assistant } = Astro.props;
+const copy = resolveSpecialistPageCopy(assistant);
+
+// Display-only price string; checkout derives the real amount from the SSOT
+// via the same parse path as src/pages/api/checkout.ts.
+const price = parseAssistantPrice(assistant.price);
+const formattedPrice = `Rp${price.toLocaleString("id-ID")}`;
+const bundleFormattedPrice = `Rp999.000`; // bundle-all-access, matches resources/catalog.yaml
+---
+
+<SalesLayout title={copy.metaTitle} description={copy.metaDescription}>
+  <SpecialistSalesPage
+    assistant={assistant}
+    copy={copy}
+    formattedPrice={formattedPrice}
+    bundleFormattedPrice={bundleFormattedPrice}
+  />
+</SalesLayout>

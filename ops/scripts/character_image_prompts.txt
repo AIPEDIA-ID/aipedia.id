@@ -202,3 +202,75 @@ If the model cannot output native transparency, generate on solid white or green
 Style constraints: no weapons, no text, no letters, no background scenes; focus on a reusable, modular mascot asset with consistent proportions for a design system.
 
 
+--- Prompt for illustration: Homepage hero ---
+Create a matte-glossy, chibi 3D robot mascot scene illustration for the AIPEDIA brand, using the exact visual language of the AI Specialist avatars: rounded shapes, soft bevels, face as a black matte frosted glass display with cyan glow eyes, friendly competent mood.
+Scene: a chibi robot assistant presenting a floating product dashboard with prompt cards, analytics chart and a chat bubble.
+Palette: primary accent #0164e0 (hex) on dominant body panels and props, with neutral complements (charcoal gray, slate, white) on a light neutral background (#F5F5F7 family) so overlaid UI stays readable.
+Composition: wide 16:9 banner, mascot on the right third, generous open space on the left for headline overlay.
+Lighting/render: studio softbox reflections, subtle rim light, high dynamic range look, crisp edges, 4k detail, matte plastic materials.
+Style constraints: no text, no letters, no logos, no watermarks, no photorealistic humans; keep proportions and materials consistent with the chibi robot avatar design system.
+
+
+--- Prompt for illustration: Services band ---
+Create a matte-glossy, chibi 3D robot mascot scene illustration for the AIPEDIA brand, using the exact visual language of the AI Specialist avatars: rounded shapes, soft bevels, face as a black matte frosted glass display with cyan glow eyes, friendly competent mood.
+Scene: a small team of chibi robots collaborating on digital services: one at a code editor, one testing on a browser window, one sketching a workflow diagram, one holding a magnifying glass over a search results page.
+Palette: primary accent #0164e0 (hex) on dominant body panels and props, with neutral complements (charcoal gray, slate, white) on a light neutral background (#F5F5F7 family) so overlaid UI stays readable.
+Composition: wide 16:9 horizontal band, even rhythm across the width, mascot heads aligned near the upper half.
+Lighting/render: studio softbox reflections, subtle rim light, high dynamic range look, crisp edges, 4k detail, matte plastic materials.
+Style constraints: no text, no letters, no logos, no watermarks, no photorealistic humans; keep proportions and materials consistent with the chibi robot avatar design system.
+
+
+--- Prompt for illustration: Category art: text prompts ---
+Create a matte-glossy, chibi 3D robot mascot scene illustration for the AIPEDIA brand, using the exact visual language of the AI Specialist avatars: rounded shapes, soft bevels, face as a black matte frosted glass display with cyan glow eyes, friendly competent mood.
+Scene: a chibi robot holding a large chat-bubble card filled with abstract lines of text.
+Palette: primary accent #0164e0 (hex) on dominant body panels and props, with neutral complements (charcoal gray, slate, white) on a light neutral background (#F5F5F7 family) so overlaid UI stays readable.
+Composition: 16:9 card thumbnail, single mascot centered with the prop dominating the foreground.
+Lighting/render: studio softbox reflections, subtle rim light, high dynamic range look, crisp edges, 4k detail, matte plastic materials.
+Style constraints: no text, no letters, no logos, no watermarks, no photorealistic humans; keep proportions and materials consistent with the chibi robot avatar design system.
+
+
+--- Prompt for illustration: Category art: visual prompts ---
+Create a matte-glossy, chibi 3D robot mascot scene illustration for the AIPEDIA brand, using the exact visual language of the AI Specialist avatars: rounded shapes, soft bevels, face as a black matte frosted glass display with cyan glow eyes, friendly competent mood.
+Scene: a chibi robot painting a small canvas on an easel, abstract colorful brush strokes floating around.
+Palette: primary accent #e91e63 (hex) on dominant body panels and props, with neutral complements (charcoal gray, slate, white) on a light neutral background (#F5F5F7 family) so overlaid UI stays readable.
+Composition: 16:9 card thumbnail, single mascot centered with the prop dominating the foreground.
+Lighting/render: studio softbox reflections, subtle rim light, high dynamic range look, crisp edges, 4k detail, matte plastic materials.
+Style constraints: no text, no letters, no logos, no watermarks, no photorealistic humans; keep proportions and materials consistent with the chibi robot avatar design system.
+
+
+--- Prompt for illustration: Category art: AI skills & agents ---
+Create a matte-glossy, chibi 3D robot mascot scene illustration for the AIPEDIA brand, using the exact visual language of the AI Specialist avatars: rounded shapes, soft bevels, face as a black matte frosted glass display with cyan glow eyes, friendly competent mood.
+Scene: a chibi robot assembling glowing gear and puzzle pieces into an automation flow.
+Palette: primary accent #00c875 (hex) on dominant body panels and props, with neutral complements (charcoal gray, slate, white) on a light neutral background (#F5F5F7 family) so overlaid UI stays readable.
+Composition: 16:9 card thumbnail, single mascot centered with the prop dominating the foreground.
+Lighting/render: studio softbox reflections, subtle rim light, high dynamic range look, crisp edges, 4k detail, matte plastic materials.
+Style constraints: no text, no letters, no logos, no watermarks, no photorealistic humans; keep proportions and materials consistent with the chibi robot avatar design system.
+
+
+--- Prompt for illustration: Category art: tutorials & courses ---
+Create a matte-glossy, chibi 3D robot mascot scene illustration for the AIPEDIA brand, using the exact visual language of the AI Specialist avatars: rounded shapes, soft bevels, face as a black matte frosted glass display with cyan glow eyes, friendly competent mood.
+Scene: a chibi robot reading an open book with floating graduation cap and play-button icons.
+Palette: primary accent #f59e0b (hex) on dominant body panels and props, with neutral complements (charcoal gray, slate, white) on a light neutral background (#F5F5F7 family) so overlaid UI stays readable.
+Composition: 16:9 card thumbnail, single mascot centered with the prop dominating the foreground.
+Lighting/render: studio softbox reflections, subtle rim light, high dynamic range look, crisp edges, 4k detail, matte plastic materials.
+Style constraints: no text, no letters, no logos, no watermarks, no photorealistic humans; keep proportions and materials consistent with the chibi robot avatar design system.
+
+
+--- Prompt for illustration: Category art: content & social ---
+Create a matte-glossy, chibi 3D robot mascot scene illustration for the AIPEDIA brand, using the exact visual language of the AI Specialist avatars: rounded shapes, soft bevels, face as a black matte frosted glass display with cyan glow eyes, friendly competent mood.
+Scene: a chibi robot arranging content cards on a floating social media calendar.
+Palette: primary accent #8a6ef0 (hex) on dominant body panels and props, with neutral complements (charcoal gray, slate, white) on a light neutral background (#F5F5F7 family) so overlaid UI stays readable.
+Composition: 16:9 card thumbnail, single mascot centered with the prop dominating the foreground.
+Lighting/render: studio softbox reflections, subtle rim light, high dynamic range look, crisp edges, 4k detail, matte plastic materials.
+Style constraints: no text, no letters, no logos, no watermarks, no photorealistic humans; keep proportions and materials consistent with the chibi robot avatar design system.
+
+
+--- Prompt for illustration: Category art: presets & templates ---
+Create a matte-glossy, chibi 3D robot mascot scene illustration for the AIPEDIA brand, using the exact visual language of the AI Specialist avatars: rounded shapes, soft bevels, face as a black matte frosted glass display with cyan glow eyes, friendly competent mood.
+Scene: a chibi robot turning large slider knobs on a floating settings panel.
+Palette: primary accent #00acc1 (hex) on dominant body panels and props, with neutral complements (charcoal gray, slate, white) on a light neutral background (#F5F5F7 family) so overlaid UI stays readable.
+Composition: 16:9 card thumbnail, single mascot centered with the prop dominating the foreground.
+Lighting/render: studio softbox reflections, subtle rim light, high dynamic range look, crisp edges, 4k detail, matte plastic materials.
+Style constraints: no text, no letters, no logos, no watermarks, no photorealistic humans; keep proportions and materials consistent with the chibi robot avatar design system.
+
+
