@@ -30,3 +30,26 @@ export type {
   MembershipStatus,
   MembershipView,
 } from "./types";
+
+export type {
+  CatalogItem,
+  CatalogItemKind,
+  SingleCatalogItem,
+  BundleCatalogItem,
+  SpecialistCatalogItem,
+  PackCatalogItem,
+  ResourceCatalogItem,
+  ServiceCatalogItem,
+} from "./catalog-item";
+export {
+  getCatalogItems,
+  filterCatalogItems,
+  matchesCatalogFilter,
+  type CatalogFilter,
+} from "./catalog";
+export { parseAssistantPrice } from "./price";
+export {
+  CATALOG_CATEGORIES,
+  CATALOG_CATEGORY_LABELS,
+  type CatalogCategory,
+} from "./taxonomy";
