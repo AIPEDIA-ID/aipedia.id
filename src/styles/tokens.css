@@ -2529,9 +2529,9 @@ body.page-abm .closing-cta {
 
 .abm-timeline-title {
   font-size: clamp(1.45rem, 2.4vw, 1.85rem);
-  font-weight: 800;
+  font-weight: 800 !important;
   letter-spacing: -0.025em;
-  color: #f4f3ef;
+  color: #f4f3ef !important;
   margin-bottom: 10px;
 }
 
@@ -2706,11 +2706,11 @@ body.page-abm .closing-cta {
 
 .abm-detail-headline {
   font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  font-weight: 800;
+  font-size: clamp(1.25rem, 2vw, 1.5rem) !important;
+  font-weight: 800 !important;
   letter-spacing: -0.02em;
   line-height: 1.25;
-  color: #f4f3ef;
+  color: #f4f3ef !important;
   margin-bottom: 12px;
 }
 
