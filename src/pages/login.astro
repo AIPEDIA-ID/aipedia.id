@@ -52,7 +52,7 @@ const showMockTools = !isProductionRuntime();
       </div>
 
       {user && (
-        <div class="p-4 rounded-xl bg-[rgba(0,113,227,0.08)] border border-[rgba(0,113,227,0.2)] text-center space-y-2">
+        <div class="p-4 rounded-xl bg-[var(--color-tint-wash)] border border-[var(--color-tint-border)] text-center space-y-2">
           <p class="text-xs text-[var(--color-label)]">
             Saat ini Anda masuk sebagai <strong>{user.name}</strong> ({user.email})
           </p>

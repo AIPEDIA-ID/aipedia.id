@@ -20,6 +20,7 @@ DATA_JSON_PATH = os.path.join(AGENTS_DIR, "database", "assistants.json")
 
 # TARGET OUTPUTS
 WEB_JSON_PATH = os.path.join(PROJECT_ROOT, "src", "data", "characters.json")
+WEB_TS_PATH = os.path.join(PROJECT_ROOT, "src", "data", "assistants.ts")
 RAW_ICONS_DIR = os.path.join(AGENTS_DIR, "assets", "raw_icons")
 VENDOR_ICONS_DIR = os.path.join(AGENTS_DIR, "assets", "vendor_icons")
 PUBLIC_ICONS_DIR = os.path.join(PROJECT_ROOT, "public", "character")
@@ -218,6 +219,95 @@ def generate_web():
         
     print(f"✓ Generated Web Compiled Output (Filtered): {WEB_JSON_PATH}")
 
+def _ts_string(value):
+    """Escape a Python string as a TypeScript single-quoted string literal."""
+    return json.dumps(value, ensure_ascii=False).replace("'", "\\'")
+
+def generate_assistants_ts():
+    """Generates src/data/assistants.ts from the SSOT so the web TS module
+    can never drift from _docs/database/assistants.json (link and
+    conversationStarters included: checkout and payment pages need them)."""
+    db_data = load_database()
+    if not db_data: return
+
+    chars = db_data.get('characters', [])
+    categories = db_data.get('categories', {})
+
+    lines = []
+    lines.append("// GENERATED FILE - do not edit by hand.")
+    lines.append("// Source of truth: _docs/database/assistants.json")
+    lines.append("// Regenerate with: python3 ops/scripts/manager.py generate-assistants-ts")
+    lines.append("")
+    lines.append("export interface Assistant {")
+    lines.append("  id: string;")
+    lines.append("  name: string;")
+    lines.append("  role: string;")
+    lines.append("  themeColor: string;")
+    lines.append("  gender: \"Male\" | \"Female\";")
+    lines.append("  image: string;")
+    lines.append("  description: string;")
+    lines.append("  examplePrompt: string;")
+    lines.append("  category: \"marketing\" | \"business\";")
+    lines.append("  price: string;")
+    lines.append("  link?: string;")
+    lines.append("  conversationStarters: string[];")
+    lines.append("}")
+    lines.append("")
+    lines.append("export interface AssistantCategory {")
+    lines.append("  name: string;")
+    lines.append("  color: string;")
+    lines.append("  description: string;")
+    lines.append("}")
+    lines.append("")
+    lines.append("export const assistantCategories: Record<\"marketing\" | \"business\", AssistantCategory> = {")
+    lines.append("  marketing: {")
+    lines.append(f"    name: {_ts_string(categories.get('marketing', {}).get('name', 'Marketing'))},")
+    lines.append(f"    color: {_ts_string(categories.get('marketing', {}).get('color', '#0071e3'))},")
+    lines.append("    description: \"Ads, copywriting, konten sosial media, SEO, dan konversi penjualan.\",")
+    lines.append("  },")
+    lines.append("  business: {")
+    lines.append(f"    name: {_ts_string(categories.get('business', {}).get('name', 'Business & Operations'))},")
+    lines.append(f"    color: {_ts_string(categories.get('business', {}).get('color', '#F97300'))},")
+    lines.append("    description: \"Pajak, cashflow, SOP operasional, strategi bisnis, dan CS.\",")
+    lines.append("  },")
+    lines.append("};")
+    lines.append("")
+    lines.append("export const assistants: Assistant[] = [")
+    for char in chars:
+        lines.append("  {")
+        lines.append(f"    id: {_ts_string(char.get('id', ''))},")
+        lines.append(f"    name: {_ts_string(char.get('name', ''))},")
+        lines.append(f"    role: {_ts_string(char.get('role', ''))},")
+        lines.append(f"    themeColor: {_ts_string(char.get('themeColor', ''))},")
+        lines.append(f"    gender: {_ts_string(char.get('gender', 'Female'))},")
+        lines.append(f"    image: {_ts_string(char.get('image', ''))},")
+        lines.append(f"    description: {_ts_string(char.get('description', ''))},")
+        lines.append(f"    examplePrompt: {_ts_string(char.get('examplePrompt', ''))},")
+        lines.append(f"    category: {_ts_string(char.get('category', 'marketing'))},")
+        lines.append(f"    price: {_ts_string(char.get('price', ''))},")
+        if 'link' in char:
+            lines.append(f"    link: {_ts_string(char['link'])},")
+        lines.append("    conversationStarters: [")
+        for starter in char.get('conversationStarters', []):
+            lines.append(f"      {_ts_string(starter)},")
+        lines.append("    ],")
+        lines.append("  },")
+    lines.append("];")
+    lines.append("")
+    lines.append("export function getAssistant(id: string): Assistant | undefined {")
+    lines.append("  return assistants.find((a) => a.id === id);")
+    lines.append("}")
+    lines.append("")
+    lines.append("export function getAssistantsByCategory(category: \"marketing\" | \"business\"): Assistant[] {")
+    lines.append("  return assistants.filter((a) => a.category === category);")
+    lines.append("}")
+
+    os.makedirs(os.path.dirname(WEB_TS_PATH), exist_ok=True)
+    with open(WEB_TS_PATH, 'w', encoding='utf-8') as f:
+        f.write("\n".join(lines) + "\n")
+
+    print(f"✓ Generated TypeScript module from SSOT: {WEB_TS_PATH}")
+
 def generate_docs(only_ids=None):
     """Query B & C: Generates ASISTANT.md and products/prompts/custom_gpt_settings.md"""
     characters = load_characters()
@@ -280,6 +370,7 @@ def generate_docs(only_ids=None):
 
 def generate_all():
     generate_web()
+    generate_assistants_ts()
     generate_docs()
     generate_visual_prompts()
     print("✅ All artifacts generated successfully from SSOT!")
@@ -294,6 +385,7 @@ if __name__ == "__main__":
     gen_docs_parser = subparsers.add_parser('generate-docs', help='Generate ASISTANT.md and custom_gpt_settings.md from SSOT')
     gen_docs_parser.add_argument('--only', type=str, help='Comma-separated list of character IDs to include', default=None)
     subparsers.add_parser('generate-web', help='Generate characters.json for Astro Website')
+    subparsers.add_parser('generate-assistants-ts', help='Generate src/data/assistants.ts from SSOT')
     subparsers.add_parser('generate-all', help='Generate ALL outputs (web, docs, prompts)')
     
     args = parser.parse_args()
@@ -308,6 +400,8 @@ if __name__ == "__main__":
         generate_docs(args.only)
     elif args.command == 'generate-web':
         generate_web()
+    elif args.command == 'generate-assistants-ts':
+        generate_assistants_ts()
     elif args.command == 'generate-all':
         generate_all()
     else:

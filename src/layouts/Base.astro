@@ -9,6 +9,7 @@ import { getCurrentUser } from "../lib/data";
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
   showFooter?: boolean;
   wide?: boolean;
   user?: any;
@@ -18,6 +19,7 @@ interface Props {
 const {
   title = "AIPEDIA",
   description = "Belajar dan terapkan AI untuk bisnis Anda.",
+  ogImage = "/screenshots/hero.png",
   showFooter = true,
   wide = false,
   user: userProp,
