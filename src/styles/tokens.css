@@ -250,7 +250,7 @@
   --abm-canvas: #f0efec;
   --abm-canvas-blobs:
     radial-gradient(ellipse 620px 420px at 85% 120px, rgba(150, 113, 245, 0.4) 0%, transparent 70%),
-    radial-gradient(ellipse 560px 460px at 10% 620px, rgba(205, 241, 56, 0.75) 0%, transparent 68%),
+    radial-gradient(ellipse 560px 460px at 10% 620px, rgba(245, 158, 11, 0.55) 0%, transparent 68%),
     radial-gradient(ellipse 700px 520px at 92% 1500px, rgba(240, 140, 205, 0.42) 0%, transparent 70%),
     radial-gradient(ellipse 640px 480px at 8% 2400px, rgba(96, 124, 246, 0.55) 0%, transparent 72%),
     radial-gradient(ellipse 580px 440px at 88% 3300px, rgba(205, 241, 56, 0.55) 0%, transparent 70%),
@@ -2901,4 +2901,33 @@ body.page-abm .hero-block.block-dark .btn-secondary-dark:hover {
 
 body.page-abm .hero-block.block-dark .hero-proof-bar {
   border-top: 1px solid var(--color-feature-blue-border);
+}
+
+/* ─── Gold accent on the duotone fields (user decision, 2 Des 2026) ───
+   Lime stays the ABM accent elsewhere on the page; only accents that sit
+   on the blue duotone hero/closing band swap to the shared gold palette. */
+
+/* Hero + closing band CTA: gold pill, ink text for contrast on gold. */
+body.page-abm .hero-block.block-dark .btn-gold,
+body.page-abm .section-band-duotone .btn-gold {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  border-bottom-color: var(--color-gold);
+  color: var(--abm-ink);
+}
+
+body.page-abm .hero-block.block-dark .btn-gold:hover,
+body.page-abm .section-band-duotone .btn-gold:hover {
+  background: var(--color-gold-hover);
+  border-color: var(--color-gold-hover);
+  border-bottom-color: var(--color-gold-hover);
+  color: var(--abm-ink);
+}
+
+/* Hero highlighter: solid gold chip so the ink word stays readable over
+   the duotone field (light text over a gold band fails contrast). */
+body.page-abm .hero-block.block-dark .hl {
+  background: linear-gradient(0deg, var(--color-gold) 0%, var(--color-gold) 100%) no-repeat 0 78%;
+  background-size: 100% 100%;
+  color: var(--abm-ink);
 }
