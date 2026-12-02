@@ -12,7 +12,7 @@ export const products: Product[] = [
     badge: "Populer",
     includes: ["prompts/llm-prompt/bisnis-umkm", "prompts/llm-prompt/customer-service-wa"],
     visibility: "public",
-    thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80",
+    thumbnail: "/card-prompt-teks.webp",
     features: [
       "50+ Template Prompt Bisnis",
       "Script Customer Service WhatsApp",
@@ -30,7 +30,7 @@ export const products: Product[] = [
     badge: "Rekomendasi",
     includes: ["prompts/llm-prompt/copywriting-marketing", "prompts/llm-prompt/konten-media-sosial"],
     visibility: "public",
-    thumbnail: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=700&q=80",
+    thumbnail: "/card-konten.webp",
     features: [
       "Framework Hook 3 Detik Reels/TikTok",
       "Copy Iklan FB/IG Ads & Google Ads",
@@ -48,7 +48,7 @@ export const products: Product[] = [
     badge: "Trending",
     includes: ["prompts/visual-prompt/minimalist-tech-logo", "tutorial/how-to-use-visual"],
     visibility: "public",
-    thumbnail: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=700&q=80",
+    thumbnail: "/card-prompt-visual.webp",
     features: [
       "Parameter Kamera & Lighting Profesional",
       "Template Prompt Logo Minimalis",
@@ -66,7 +66,7 @@ export const products: Product[] = [
     badge: "Terlaris",
     includes: ["prompts/llm-prompt/bisnis-umkm", "prompts/llm-prompt/customer-service-wa"],
     visibility: "public",
-    thumbnail: "https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=700&q=80",
+    thumbnail: "/card-skill-agent.webp",
     features: [
       "40+ Template Deskripsi Produk Marketplace",
       "Skrip Respon Komplain Bintang 1-3",
@@ -84,7 +84,7 @@ export const products: Product[] = [
     badge: "Baru",
     includes: ["prompts/visual-prompt/minimalist-tech-logo", "tutorial/how-to-use-visual"],
     visibility: "public",
-    thumbnail: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80",
+    thumbnail: "/card-prompt-visual.webp",
     features: [
       "Parameter Lensa & Pencahayaan Studio",
       "Formula Foto Produk Makanan & Skincare",
@@ -102,7 +102,7 @@ export const products: Product[] = [
     badge: "Trending",
     includes: ["prompts/llm-prompt/konten-media-sosial", "prompts/llm-prompt/copywriting-marketing"],
     visibility: "public",
-    thumbnail: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=700&q=80",
+    thumbnail: "/card-konten.webp",
     features: [
       "120+ Hook 3 Detik Anti-Skip",
       "Kalender Konten 30 Hari Otomatis",
@@ -120,7 +120,7 @@ export const products: Product[] = [
     badge: "Hemat 30%",
     includes: ["prompts/llm-prompt/bisnis-umkm", "prompts/llm-prompt/produktivitas"],
     visibility: "public",
-    thumbnail: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80",
+    thumbnail: "/card-preset.webp",
     features: [
       "Draft Kontrak Kerja & NDA Freelancer",
       "Template SOP Karyawan & Job Description",
@@ -138,7 +138,7 @@ export const products: Product[] = [
     badge: "Rekomendasi",
     includes: ["prompts/llm-prompt/seo-article-master", "tutorial/keyword-research-guide"],
     visibility: "public",
-    thumbnail: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=700&q=80",
+    thumbnail: "/card-prompt-teks.webp",
     features: [
       "Outline Artikel SEO Pilar Long-Form",
       "Review Komparasi Produk Afiliasi",
@@ -156,7 +156,7 @@ export const products: Product[] = [
     badge: "Favorit",
     includes: ["prompts/llm-prompt/customer-service-wa", "prompts/llm-prompt/bisnis-umkm"],
     visibility: "public",
-    thumbnail: "https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=700&q=80",
+    thumbnail: "/card-prompt-teks.webp",
     features: [
       "25 Skrip Mengatasi Keberatan Harga",
       "Pola Follow-Up 3 Hari Tanpa Spam",
@@ -174,7 +174,7 @@ export const products: Product[] = [
     badge: "Exclusive",
     includes: ["prompts/llm-prompt/bisnis-umkm", "tutorial/keyword-research-guide"],
     visibility: "public",
-    thumbnail: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=700&q=80",
+    thumbnail: "/card-skill-agent.webp",
     features: [
       "Template Pitch Deck Investor Siap Presentasi",
       "Rencana Ekspansi Usaha & Valuasi Pasar",
@@ -193,7 +193,7 @@ export const bundles: Bundle[] = [
     originalPrice: 1999000,
     currency: "IDR",
     badge: "Nilai Terbaik",
-    thumbnail: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=80",
+    thumbnail: "/illustrations/hero.webp",
     features: [
       "100+ Materi & Terus Bertambah",
       "Akses Seluruh Modul & Resource Masa Depan",
@@ -221,7 +221,7 @@ export const bundles: Bundle[] = [
     originalPrice: 899000,
     currency: "IDR",
     badge: "Hemat 35%",
-    thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80",
+    thumbnail: "/card-konten.webp",
     features: [
       "Corong Penjualan Otomatis End-to-End",
       "40+ Script Closing Penjualan WhatsApp",
@@ -244,7 +244,7 @@ export const bundles: Bundle[] = [
     originalPrice: 699000,
     currency: "IDR",
     badge: "Paling Laris",
-    thumbnail: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=700&q=80",
+    thumbnail: "/card-prompt-teks.webp",
     features: [
       "Menggabungkan 4 Toolkit Esensial UMKM",
       "150+ Prompt Praktis Tanpa Teori Rumit",
@@ -267,7 +267,7 @@ export const bundles: Bundle[] = [
     originalPrice: 999000,
     currency: "IDR",
     badge: "Hemat 40%",
-    thumbnail: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=700&q=80",
+    thumbnail: "/card-prompt-visual.webp",
     features: [
       "Akses Seluruh Prompt Visual & Copywriting",
       "Template Desain Banner & Carousel",

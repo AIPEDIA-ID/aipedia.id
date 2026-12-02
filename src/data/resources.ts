@@ -12,7 +12,7 @@ export const resources: Resource[] = [
       "Mulai buat caption menarik dan ide konten promosi hanya dengan menyalin prompt ini ke ChatGPT.",
     tools: ["ChatGPT", "Google Gemini"],
     topics: ["pemasaran", "media-sosial", "umkm"],
-    thumbnail: "https://images.pexels.com/photos/5361088/pexels-photo-5361088.jpeg?auto=compress&cs=tinysrgb&h=300&w=400",
+    thumbnail: "/card-prompt-teks.webp",
     prompt_preview:
       "You are a marketing expert for a small Indonesian business. Create 5 engaging Instagram captions for a product called [PRODUCT NAME]. Use a friendly tone, include relevant hashtags, and add a clear call-to-action.",
   },
@@ -27,7 +27,7 @@ export const resources: Resource[] = [
       "Susun rangkaian email penjualan lengkap dengan subjek yang menarik dan isi yang membuat calon pembeli ingin membalas.",
     tools: ["ChatGPT", "Claude"],
     topics: ["penjualan", "email", "otomatisasi"],
-    thumbnail: "https://images.pexels.com/photos/15635241/pexels-photo-15635241.jpeg?auto=compress&cs=tinysrgb&h=300&w=400",
+    thumbnail: "/card-prompt-teks.webp",
     prompt_preview:
       "You are a sales copywriter. Write a 5-email sequence for [PRODUCT] targeting [AUDIENCE]. Email 1: introduction and pain point. Email 2: solution overview. Email 3: case study. Email 4: objection handling. Email 5: urgency and call-to-action. Keep each email under 200 words.",
     steps: [
@@ -53,7 +53,7 @@ export const resources: Resource[] = [
       "Buat banner promosi profesional dengan Midjourney menggunakan prompt yang sudah dioptimalkan untuk berbagai gaya visual.",
     tools: ["Midjourney", "DALL-E"],
     topics: ["desain", "banner", "promosi"],
-    thumbnail: "https://images.pexels.com/photos/17774503/pexels-photo-17774503.jpeg?auto=compress&cs=tinysrgb&h=300&w=400",
+    thumbnail: "/card-prompt-visual.webp",
     prompt_preview:
       "A vibrant promotional banner for an Indonesian food product, clean modern layout, soft natural lighting, appetizing food photography style, white background with subtle gradient, space for text overlay --ar 16:9 --v 6 --style raw",
     steps: [
@@ -79,7 +79,7 @@ export const resources: Resource[] = [
       "Buat asisten AI yang menjawab pertanyaan pelanggan tentang produk, harga, dan pengiriman tanpa perlu coding.",
     tools: ["Custom GPT", "Claude Projects", "OpenAI Assistants"],
     topics: ["customer-service", "otomatisasi", "umkm"],
-    thumbnail: "https://images.pexels.com/photos/8439093/pexels-photo-8439093.jpeg?auto=compress&cs=tinysrgb&h=300&w=400",
+    thumbnail: "/card-skill-agent.webp",
     prompt_preview:
       "You are a customer service assistant for [BUSINESS NAME], an Indonesian small business selling [PRODUCTS]. Answer customer questions about products, pricing, shipping, and returns. Be polite, concise, and helpful. If you don't know something, direct the customer to contact the owner via WhatsApp.",
     steps: [
@@ -106,7 +106,7 @@ export const resources: Resource[] = [
       "Unduh template proposal bisnis dan generate isinya dengan AI dalam hitungan menit.",
     tools: ["ChatGPT", "Google Docs"],
     topics: ["proposal", "bisnis", "template"],
-    thumbnail: "https://images.pexels.com/photos/7413916/pexels-photo-7413916.jpeg?auto=compress&cs=tinysrgb&h=300&w=400",
+    thumbnail: "/card-preset.webp",
     prompt_preview:
       "Generate a professional business proposal for [BUSINESS NAME] targeting [INVESTOR/CLIENT]. Include: executive summary, problem statement, solution, market analysis, revenue model, team, and financial projections. Format in clean markdown.",
   },
@@ -121,7 +121,7 @@ export const resources: Resource[] = [
       "200 prompt terorganisir per kategori yang siap dipakai untuk menghemat waktu kerja harian Anda.",
     tools: ["ChatGPT", "Claude", "Gemini"],
     topics: ["produktivitas", "prompt", "komunikasi"],
-    thumbnail: "https://images.pexels.com/photos/97080/pexels-photo-97080.jpeg?auto=compress&cs=tinysrgb&h=300&w=400",
+    thumbnail: "/card-preset.webp",
     body: "Daftar ini mencakup prompt untuk: menulis email, membuat ringkasan rapat, brainstorming ide konten, menyusun jadwal harian, menganalisis data, menulis laporan, membuat presentasi, dan banyak lagi. Setiap prompt dilengkapi dengan contoh input dan output yang diharapkan.",
   },
   {
@@ -135,7 +135,7 @@ export const resources: Resource[] = [
       "Belajar menggunakan ChatGPT dari daftar akun hingga menulis prompt pertama Anda dalam 15 menit.",
     tools: ["ChatGPT"],
     topics: ["pemula", "chatgpt", "dasar"],
-    thumbnail: "https://images.pexels.com/photos/5934556/pexels-photo-5934556.jpeg?auto=compress&cs=tinysrgb&h=300&w=400",
+    thumbnail: "/card-tutorial.webp",
     body: "Tutorial ini membahas: cara membuat akun ChatGPT, mengenal antarmuka, menulis prompt pertama, memahami batasan AI, dan tips mendapatkan hasil terbaik. Cocok untuk siapa saja yang baru mengenal AI.",
     steps: [
       "Buka chat.openai.com dan buat akun gratis",
@@ -155,7 +155,7 @@ export const resources: Resource[] = [
       "Hubungkan AI dengan Gmail, Google Sheets, dan Slack untuk otomatisasi alur kerja tanpa coding.",
     tools: ["Zapier", "OpenAI API", "Google Sheets"],
     topics: ["otomatisasi", "zapier", "produktivitas"],
-    thumbnail: "https://images.pexels.com/photos/8849295/pexels-photo-8849295.jpeg?auto=compress&cs=tinysrgb&h=300&w=400",
+    thumbnail: "/card-tutorial.webp",
     body: "Tutorial ini mencakup: membuat akun Zapier, menghubungkan OpenAI API, membuat zap pertama untuk auto-reply email, membuat zap untuk merangkum Slack, dan zap untuk mencatat data ke Google Sheets otomatis.",
     steps: [
       "Buat akun Zapier gratis dan dapatkan OpenAI API key",
@@ -180,7 +180,7 @@ export const resources: Resource[] = [
       "Gunakan AI untuk meneliti pasar, menentukan positioning, dan menyusun rencana peluncuran produk Anda.",
     tools: ["ChatGPT", "Claude", "Perplexity"],
     topics: ["strategi", "go-to-market", "founder"],
-    thumbnail: "https://images.pexels.com/photos/7413908/pexels-photo-7413908.jpeg?auto=compress&cs=tinysrgb&h=300&w=400",
+    thumbnail: "/card-preset.webp",
     prompt_preview:
       "You are a startup strategist. Help me create a go-to-market plan for [PRODUCT] targeting [MARKET] in Indonesia. Include: market sizing, competitive analysis, positioning statement, pricing strategy, channel strategy, and 90-day launch plan. Be specific to the Indonesian market context.",
     steps: [
@@ -207,7 +207,7 @@ export const resources: Resource[] = [
       "Susun 10 slide pitch deck yang siap ditampilkan ke investor dengan bantuan AI dari awal hingga akhir.",
     tools: ["ChatGPT", "Gamma", "Tome"],
     topics: ["pitch-deck", "investor", "presentasi"],
-    thumbnail: "https://images.pexels.com/photos/7413908/pexels-photo-7413908.jpeg?auto=compress&cs=tinysrgb&h=300&w=400",
+    thumbnail: "/card-preset.webp",
     prompt_preview:
       "Create a 10-slide pitch deck outline for [STARTUP NAME] seeking [AMOUNT] in seed funding. Slides: Problem, Solution, Market Size, Product, Traction, Business Model, Competition, Team, Financials, Ask. For each slide, provide a headline, 3 key points, and a visual suggestion.",
     steps: [
@@ -233,7 +233,7 @@ export const resources: Resource[] = [
       "Belajar AI dari nol: mengenal ChatGPT, menulis prompt efektif, otomatisasi tugas, dan menerapkan AI di pekerjaan harian.",
     tools: ["ChatGPT", "Claude", "Midjourney", "Zapier"],
     topics: ["pemula", "kursus", "produktivitas", "ai"],
-    thumbnail: "https://images.pexels.com/photos/8849295/pexels-photo-8849295.jpeg?auto=compress&cs=tinysrgb&h=300&w=400",
+    thumbnail: "/card-preset.webp",
     modules: [
       { title: "Modul 1: Mengenal AI dan ChatGPT", sequence: 1 },
       { title: "Modul 2: Menulis Prompt yang Efektif", sequence: 2 },
@@ -264,7 +264,7 @@ export const resources: Resource[] = [
       "Tulis artikel blog yang naik di Google dengan prompt yang menghasilkan struktur SEO lengkap.",
     tools: ["ChatGPT", "Claude", "Gemini"],
     topics: ["seo", "konten", "blog"],
-    thumbnail: "https://images.pexels.com/photos/15635241/pexels-photo-15635241.jpeg?auto=compress&cs=tinysrgb&h=300&w=400",
+    thumbnail: "/card-prompt-teks.webp",
     prompt_preview:
       "Write a 1500-word SEO-optimized blog post about [TOPIC] for [AUDIENCE]. Include: a compelling title with the main keyword, meta description under 160 characters, H2 and H3 headings, introduction with a hook, 3-5 main sections with actionable advice, and a conclusion with call-to-action. Use the keyword [KEYWORD] naturally throughout.",
   },
@@ -279,7 +279,7 @@ export const resources: Resource[] = [
       "Buat asisten AI yang membaca data bisnis Anda dan memberikan insight yang dapat ditindaklanjuti.",
     tools: ["ChatGPT Advanced Data Analysis", "Claude", "Google Sheets"],
     topics: ["analisis-data", "bisnis", "insight"],
-    thumbnail: "https://images.pexels.com/photos/97080/pexels-photo-97080.jpeg?auto=compress&cs=tinysrgb&h=300&w=400",
+    thumbnail: "/card-skill-agent.webp",
     prompt_preview:
       "You are a business analyst assistant. I will upload sales data in CSV format. Analyze the data and provide: 1) Top 5 best-selling products, 2) Monthly revenue trend, 3) Customer segmentation, 4) Recommendations for increasing sales. Present findings in clear tables and bullet points.",
     steps: [
@@ -305,7 +305,7 @@ export const resources: Resource[] = [
       "Mulai membuat gambar dengan AI menggunakan Midjourney dalam 20 menit, tanpa pengalaman desain.",
     tools: ["Midjourney", "Discord"],
     topics: ["midjourney", "desain", "pemula"],
-    thumbnail: "https://images.pexels.com/photos/17774503/pexels-photo-17774503.jpeg?auto=compress&cs=tinysrgb&h=300&w=400",
+    thumbnail: "/card-tutorial.webp",
     body: "Tutorial ini mencakup: cara mendaftar Midjourney, menghubungkan ke Discord, menulis prompt gambar pertama, memahami parameter dasar (--ar, --v, --style), dan tips memilih hasil terbaik dari 4 variasi yang diberikan.",
     steps: [
       "Daftar akun Midjourney di midjourney.com",
