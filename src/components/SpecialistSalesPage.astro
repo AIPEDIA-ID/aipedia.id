@@ -1,0 +1,971 @@
+---
+/**
+ * Shared long-form sales template for a single specialist. Content comes from
+ * the specialist SSOT (via adaptAssistant) plus optional per-specialist copy
+ * (src/data/specialist-pages.ts). Consumed by /spesialis/[slug] and the
+ * legacy /mita and /teja alias pages.
+ */
+import type { Assistant } from "../data/assistants";
+import type { SpecialistPageCopy } from "../data/specialist-pages";
+import { DEFAULT_FAQS } from "../data/specialist-pages";
+import ComparisonTable from "./ComparisonTable.astro";
+import PlatformGrid from "./PlatformGrid.astro";
+import FaqItem from "./FaqItem.astro";
+
+interface Props {
+  assistant: Assistant;
+  copy: SpecialistPageCopy;
+  formattedPrice: string; // e.g. "Rp86.000"
+  bundleFormattedPrice: string; // e.g. "Rp999.000" (bundle-all-access)
+}
+
+const { assistant, copy, formattedPrice, bundleFormattedPrice } = Astro.props;
+const pricePattern = formattedPrice; // display only; checkout derives the real amount from the SSOT
+const faqHeader = copy.faqHeader ?? `Pertanyaan Seputar ${assistant.name}`;
+const faqs = copy.faqs ?? DEFAULT_FAQS;
+---
+
+<main class="specialist-page">
+  <!-- Hero Section -->
+  <section class="hero-card" aria-labelledby="specialist-title">
+    <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>{copy.hero.eyebrow}</span>
+      </div>
+
+      <h1 id="specialist-title" class="hero-title">
+        {copy.hero.headline} <br />
+        <span class="highlight-text">{copy.hero.headlineAccent}</span>
+      </h1>
+
+      <p class="hero-desc">{copy.hero.description}</p>
+
+      <div class="feature-pills">
+        {copy.hero.pills.map((pill) => <span class="pill">✓ {pill}</span>)}
+      </div>
+
+      <div class="hero-actions">
+        <a
+          href="#pricing"
+          class="btn-primary"
+          data-checkout-slug={assistant.id}
+          data-checkout-title={`Spesialis AI: ${assistant.name} (${assistant.role})`}
+          data-checkout-price={pricePattern}
+        >
+          <span>{copy.hero.ctaLabel} →</span>
+        </a>
+        <a href="#capabilities" class="btn-secondary">
+          <span>{copy.hero.secondaryCtaLabel}</span>
+        </a>
+      </div>
+
+      <p class="disclaimer-text">{copy.hero.disclaimer}</p>
+    </div>
+
+    <!-- Hero Visual -->
+    <div class="hero-right">
+      <div class="avatar-glass-card">
+        <div class="avatar-ambient-glow" style={`background: radial-gradient(ellipse, ${assistant.themeColor}26 0%, transparent 70%);`}></div>
+        <img
+          src={assistant.image}
+          alt={`${assistant.name} - ${assistant.role}`}
+          class="avatar-large"
+          loading="eager"
+          width="280"
+          height="280"
+          onerror="this.style.display='none'"
+        />
+        <div class="avatar-tag">
+          <strong>{assistant.name}</strong>
+          <span>{copy.hero.avatarTagline}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem Section -->
+  {copy.problemsSection && (
+    <section class="problem-section" aria-labelledby="problem-title">
+      <div class="section-header">
+        <span class="section-kicker">{copy.problemsSection.kicker}</span>
+        <h2 id="problem-title" class="section-title">{copy.problemsSection.title}</h2>
+        <p class="section-subtitle">{copy.problemsSection.subtitle}</p>
+      </div>
+
+      <div class="problem-grid">
+        {copy.problemsSection.items.map((p) => (
+          <div class="problem-card">
+            <div class="problem-icon" style={`color: ${assistant.themeColor};`}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" set:html={p.icon} />
+            </div>
+            <h3>{p.title}</h3>
+            <p>{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Comparison Section -->
+  {copy.comparison && (
+    <ComparisonTable
+      title={copy.comparison.title}
+      subtitle={copy.comparison.subtitle}
+      genericTitle={copy.comparison.genericTitle ?? "ChatGPT Generic"}
+      specialistTitle={`${assistant.name} by AIPEDIA`}
+      specialistBadge={copy.comparison.specialistBadge}
+      items={copy.comparison.items}
+    />
+  )}
+
+  <!-- Capabilities Section -->
+  {copy.capabilitiesSection && (
+    <section class="capabilities-section" id="capabilities" aria-labelledby="cap-title">
+      <div class="section-header">
+        <span class="section-kicker">{copy.capabilitiesSection.kicker}</span>
+        <h2 id="cap-title" class="section-title">{copy.capabilitiesSection.title}</h2>
+        <p class="section-subtitle">{copy.capabilitiesSection.subtitle}</p>
+      </div>
+
+      <div class="cap-grid">
+        {copy.capabilitiesSection.items.map((cap, i) => (
+          <div class="cap-card">
+            <div class="cap-num">0{i + 1}</div>
+            <h3>{cap.title}</h3>
+            <p>{cap.desc}</p>
+
+            {cap.image && (
+              <details class="cap-accordion">
+                <summary class="cap-summary">
+                  <span>Lihat Contoh Bukti</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </summary>
+                <div class="cap-preview">
+                  <img src={cap.image} alt={cap.title} loading="lazy" />
+                </div>
+              </details>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Platform Compatibility -->
+  {copy.platformsSection && (
+    <PlatformGrid
+      title={copy.platformsSection.title}
+      subtitle={copy.platformsSection.subtitle}
+      platforms={copy.platformsSection.items}
+    />
+  )}
+
+  <!-- Pricing Section: single card checks out the specialist slug; bundle card checks out bundle-all-access -->
+  <section class="pricing-section" id="pricing" aria-labelledby="pricing-title">
+    <div class="pricing-header">
+      <span class="pricing-kicker">PILIHAN INVESTASI</span>
+      <h2 id="pricing-title" class="pricing-title">{copy.pricing.title}</h2>
+      <p class="pricing-subtitle">{copy.pricing.subtitle}</p>
+    </div>
+
+    <div class="pricing-cards-grid">
+      <div class="pricing-card standard-card">
+        <div class="card-header">
+          <h3 class="tier-name">{copy.pricing.singleName}</h3>
+          <p class="tier-desc">{copy.pricing.singleDescription}</p>
+        </div>
+
+        <div class="price-container">
+          <div class="price-val">{formattedPrice}</div>
+          <span class="price-type">Sekali bayar · Akses lifetime</span>
+        </div>
+
+        <ul class="features-list">
+          {copy.pricing.singleFeatures.map((f) => (
+            <li>
+              <div class="check-box standard-check">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href="#checkout"
+          class="btn-single"
+          data-checkout-slug={assistant.id}
+          data-checkout-title={`Spesialis AI: ${assistant.name} (${assistant.role})`}
+          data-checkout-price={pricePattern}
+        >
+          <span>{copy.pricing.singleCtaText} ({formattedPrice})</span>
+        </a>
+      </div>
+
+      <div class="pricing-card bundle-card">
+        <div class="bundle-badge">Paling Laku</div>
+
+        <div class="card-header">
+          <h3 class="tier-name">Bundle 17 Spesialis</h3>
+          <p class="tier-desc">{copy.pricing.bundleDescription}</p>
+        </div>
+
+        <div class="price-container">
+          <div class="price-val">{bundleFormattedPrice}</div>
+          <span class="price-type">Sekali bayar · Akses lifetime</span>
+        </div>
+
+        <ul class="features-list">
+          {copy.pricing.bundleFeatures.map((f) => (
+            <li>
+              <div class="check-box bundle-check">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href="#checkout"
+          class="btn-bundle"
+          data-checkout-slug="bundle-all-access"
+          data-checkout-title="Bundle 17 Spesialis"
+          data-checkout-price={bundleFormattedPrice}
+        >
+          <span>{copy.pricing.bundleCtaText} ({bundleFormattedPrice})</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="guarantee-box">
+      <p class="guarantee-text">
+        Garansi 7 Hari Uang Kembali. Jika output spesialis tidak sesuai klaim dan sudah dicoba minimal 1x, dana kami kembalikan 100%.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section" aria-labelledby="faq-title">
+    <div class="section-header">
+      <span class="section-kicker">TANYA JAWAB</span>
+      <h2 id="faq-title" class="section-title">{faqHeader}</h2>
+    </div>
+
+    <div class="faq-container">
+      {faqs.map((f) => <FaqItem q={f.q} a={f.a} />)}
+    </div>
+  </section>
+
+  <!-- Bottom Action Box -->
+  <section class="closing-box">
+    <div class="closing-inner">
+      <h2>{copy.closing.title}</h2>
+      <p>{copy.closing.subtitle}</p>
+      <a
+        href="#checkout"
+        class="btn-primary"
+        data-checkout-slug={assistant.id}
+        data-checkout-title={`Spesialis AI: ${assistant.name} (${assistant.role})`}
+        data-checkout-price={pricePattern}
+      >
+        <span>{copy.closing.ctaLabel} ({formattedPrice}) →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<style>
+  .specialist-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+  }
+
+  /* Hero Card */
+  .hero-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    align-items: center;
+    gap: 40px;
+    padding: clamp(28px, 5vw, 56px);
+    border-radius: 30px;
+    background: var(--glass-card-bg);
+    border: 1px solid var(--glass-card-border);
+    box-shadow: var(--glass-card-shadow);
+    margin-bottom: 52px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 860px) {
+    .hero-card {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .feature-pills,
+    .hero-actions {
+      justify-content: center;
+    }
+  }
+
+  .hero-ambient-glow {
+    position: absolute;
+    top: -60px;
+    left: 20%;
+    width: 380px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, var(--color-tint-wash) 0%, transparent 70%);
+    filter: blur(35px);
+    pointer-events: none;
+  }
+
+  .hero-left {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 15px;
+    border-radius: 999px;
+    background: var(--color-tint-wash-soft);
+    border: 1px solid var(--color-tint-hairline);
+    color: var(--color-tint);
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    margin-bottom: 18px;
+  }
+
+  .badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-tint);
+  }
+
+  .hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4.2vw, 2.9rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: var(--color-label);
+    margin: 0 0 16px;
+  }
+
+  .highlight-text {
+    background: var(--gradient-gold-type);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--color-secondary-label);
+    max-width: 560px;
+    margin: 0 0 20px;
+  }
+
+  .feature-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+
+  .pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-label);
+    background: var(--color-surface-secondary, #fff);
+    border: 1px solid var(--color-separator);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-feature-blue-ink, #fff);
+    background: var(--gradient-blue-action);
+    border: 1px solid var(--color-tint-border);
+    box-shadow: 0 4px 14px var(--color-tint-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: var(--gradient-blue-action-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--color-tint-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: none;
+    color: var(--color-label);
+    background: var(--gradient-neutral-control);
+    border: 1px solid var(--color-separator);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05), inset 0 1px 0 #fff;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-secondary:hover {
+    background: var(--gradient-neutral-control-hover);
+    transform: translateY(-2px);
+  }
+
+  .disclaimer-text {
+    font-size: 0.73rem;
+    color: var(--color-tertiary-label);
+    line-height: 1.5;
+  }
+
+  /* Hero Visual */
+  .hero-right {
+    position: relative;
+    z-index: 1;
+  }
+
+  .avatar-glass-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 22px 20px;
+    border-radius: 24px;
+    background: var(--glass-card-bg);
+    border: 1px solid var(--glass-card-border);
+    box-shadow: var(--glass-card-shadow);
+    overflow: hidden;
+  }
+
+  .avatar-ambient-glow {
+    position: absolute;
+    top: -30px;
+    width: 220px;
+    height: 160px;
+    border-radius: 50%;
+    filter: blur(30px);
+    pointer-events: none;
+  }
+
+  .avatar-large {
+    width: 240px;
+    height: 240px;
+    object-fit: contain;
+    border-radius: 24px;
+  }
+
+  .avatar-tag {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  .avatar-tag strong {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--color-label);
+  }
+
+  .avatar-tag span {
+    font-size: 0.72rem;
+    color: var(--color-tertiary-label);
+  }
+
+  /* Section header (shared) */
+  .section-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 36px;
+  }
+
+  .section-kicker {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    color: var(--color-tint);
+    background: var(--color-tint-wash-soft);
+    border: 1px solid var(--color-tint-hairline);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--color-label);
+    margin: 0 0 10px;
+  }
+
+  .section-subtitle {
+    font-size: 0.94rem;
+    color: var(--color-secondary-label);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Problem Section */
+  .problem-section {
+    margin-bottom: 64px;
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .problem-card {
+    padding: 26px 24px;
+    border-radius: 22px;
+    background: var(--glass-card-bg);
+    border: 1px solid var(--glass-card-border);
+    box-shadow: var(--glass-card-shadow);
+  }
+
+  .problem-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--color-tint-wash-soft);
+    border: 1px solid var(--color-tint-hairline);
+    margin-bottom: 16px;
+  }
+
+  .problem-card h3 {
+    font-size: 1rem;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+    color: var(--color-label);
+    margin: 0 0 8px;
+  }
+
+  .problem-card p {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--color-secondary-label);
+    margin: 0;
+  }
+
+  /* Capabilities Section */
+  .capabilities-section {
+    margin-bottom: 24px;
+  }
+
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .cap-card {
+    position: relative;
+    padding: 26px 24px;
+    border-radius: 22px;
+    background: var(--glass-card-bg);
+    border: 1px solid var(--glass-card-border);
+    box-shadow: var(--glass-card-shadow);
+  }
+
+  .cap-num {
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--color-tint);
+    margin-bottom: 12px;
+  }
+
+  .cap-card h3 {
+    font-size: 1rem;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+    color: var(--color-label);
+    margin: 0 0 8px;
+  }
+
+  .cap-card > p {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--color-secondary-label);
+    margin: 0 0 14px;
+  }
+
+  .cap-accordion summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 0.76rem;
+    font-weight: 650;
+    color: var(--color-tint);
+    list-style: none;
+  }
+
+  .cap-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cap-preview img {
+    width: 100%;
+    margin-top: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--glass-card-border-subtle);
+  }
+
+  /* Pricing Section */
+  .pricing-section {
+    margin: 64px 0 48px;
+  }
+
+  .pricing-header {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 40px;
+  }
+
+  .pricing-kicker {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    color: var(--color-gold-text);
+    background: var(--color-gold-surface);
+    border: 1px solid var(--color-gold-border);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .pricing-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--color-label);
+    margin: 0 0 10px;
+  }
+
+  .pricing-subtitle {
+    font-size: 0.94rem;
+    color: var(--color-secondary-label);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .pricing-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .pricing-cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pricing-card {
+    position: relative;
+    padding: 34px 30px;
+    border-radius: 26px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .standard-card {
+    background: var(--glass-card-bg);
+    border: 1px solid var(--glass-card-border);
+    box-shadow: var(--glass-card-shadow);
+  }
+
+  .bundle-card {
+    background: var(--glass-card-bg);
+    border: 1px solid var(--color-tint-border);
+    box-shadow: 0 12px 32px var(--color-tint-wash-strong), var(--glass-card-shadow);
+  }
+
+  .bundle-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 11px;
+    border-radius: 999px;
+    color: var(--color-gold-text);
+    background: var(--color-gold-surface);
+    border: 1px solid var(--color-gold-border);
+  }
+
+  .card-header {
+    margin-bottom: 22px;
+  }
+
+  .tier-name {
+    margin: 0 0 6px;
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--color-label);
+  }
+
+  .tier-desc {
+    margin: 0;
+    font-size: 0.83rem;
+    color: var(--color-secondary-label);
+    line-height: 1.45;
+  }
+
+  .price-container {
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--glass-card-border-subtle);
+  }
+
+  .price-val {
+    font-family: var(--font-heading);
+    font-size: 2.35rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--color-label);
+    line-height: 1.1;
+  }
+
+  .price-type {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.73rem;
+    color: var(--color-tertiary-label);
+  }
+
+  .features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    flex-grow: 1;
+  }
+
+  .features-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-secondary-label);
+  }
+
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .standard-check {
+    background: var(--color-tint-wash);
+    color: var(--color-tint);
+  }
+
+  .bundle-check {
+    background: var(--color-tint);
+    color: #fff;
+    box-shadow: 0 2px 6px var(--color-tint-glow);
+  }
+
+  .btn-single {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--gradient-neutral-control);
+    color: var(--color-label);
+    border: 1px solid var(--color-separator);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05), inset 0 1px 0 #fff;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+  }
+
+  .btn-single:hover {
+    background: var(--gradient-neutral-control-hover);
+    border-color: var(--color-tint-border);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  }
+
+  .btn-bundle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 750;
+    text-decoration: none;
+    color: var(--color-feature-blue-ink, #fff);
+    background: var(--gradient-blue-action);
+    border: 1px solid var(--color-tint-border);
+    box-shadow: 0 5px 16px var(--color-tint-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+  }
+
+  .btn-bundle:hover {
+    background: var(--gradient-blue-action-hover);
+    transform: translateY(-2px);
+  }
+
+  .guarantee-box {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 22px;
+    border-radius: 999px;
+    background: var(--color-tint-wash-soft);
+    border: 1px solid var(--color-tint-hairline);
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .guarantee-text {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--color-secondary-label);
+    line-height: 1.45;
+    font-weight: 550;
+    text-align: center;
+  }
+
+  /* FAQ Section */
+  .faq-section {
+    margin-bottom: 64px;
+  }
+
+  .faq-container {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Closing Box */
+  .closing-box {
+    position: relative;
+    padding: clamp(32px, 5vw, 56px);
+    border-radius: 30px;
+    background: var(--gradient-feature-blue);
+    box-shadow: var(--shadow-feature-blue);
+    overflow: hidden;
+  }
+
+  .closing-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .closing-inner h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--color-feature-blue-ink, #fff);
+    margin: 0 0 10px;
+  }
+
+  .closing-inner p {
+    font-size: 0.95rem;
+    color: var(--color-feature-blue-muted, rgba(255, 255, 255, 0.9));
+    line-height: 1.6;
+    margin: 0 0 26px;
+  }
+
+  .closing-inner .btn-primary {
+    background: #fff;
+    color: var(--color-tint);
+    border-color: transparent;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  }
+
+  .closing-inner .btn-primary:hover {
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  }
+</style>
