@@ -30,6 +30,10 @@ VISUAL_PROMPTS_TXT = os.path.join(SCRIPT_DIR, "character_image_prompts.txt")
 # ==========================================
 # PROMPT TEMPLATE
 # ==========================================
+# Style lock (OD-2 D5): the chibi 3D robot look is the kept brand style for ALL
+# new artwork (user decision, Dec 2026). The "3D Matte Clay" direction in
+# _docs/notes/image-assets.md is retired. Scene illustrations reuse the same
+# visual language through ILLUSTRATION_PROMPT.
 PROMPT_GENERATOR = """
 Create a matte-glossy, chibi 3D robot mascot named "{name}", infer gender expression as "{gender}" and persona from the name; keep it friendly, competent, and trustworthy for an AI Employee Specialist brand used in tools like "{role}".
 Primary theme color = {themeColor} (hex); apply as dominant body panels, trims, and accents with neutral complements (charcoal gray, slate, white) for contrast and accessibility.
@@ -41,6 +45,74 @@ Framing: centered, full-body, slight 3/4 angle, ample padding for cropping into 
 If the model cannot output native transparency, generate on solid white or green and prepare clean matting for downstream background removal (keep hard separation from background).
 Style constraints: no weapons, no text, no letters, no background scenes; focus on a reusable, modular mascot asset with consistent proportions for a design system.
 """
+
+# Scene illustrations (hero, catalog category art, services band) share the chibi
+# robot design system above; see ILLUSTRATION_SLOTS for the fixed set.
+ILLUSTRATION_PROMPT = """
+Create a matte-glossy, chibi 3D robot mascot scene illustration for the AIPEDIA brand, using the exact visual language of the AI Specialist avatars: rounded shapes, soft bevels, face as a black matte frosted glass display with cyan glow eyes, friendly competent mood.
+Scene: {scene}.
+Palette: primary accent {themeColor} (hex) on dominant body panels and props, with neutral complements (charcoal gray, slate, white) on a light neutral background (#F5F5F7 family) so overlaid UI stays readable.
+Composition: {composition}.
+Lighting/render: studio softbox reflections, subtle rim light, high dynamic range look, crisp edges, 4k detail, matte plastic materials.
+Style constraints: no text, no letters, no logos, no watermarks, no photorealistic humans; keep proportions and materials consistent with the chibi robot avatar design system.
+"""
+
+# Slot, scene, composition. The palette uses AIPEDIA blue (#0164e0, Mita's
+# themeColor) as the brand anchor; individual slots may override it.
+ILLUSTRATION_SLOTS = [
+    (
+        "Homepage hero",
+        "a chibi robot assistant presenting a floating product dashboard with prompt cards, analytics chart and a chat bubble",
+        "wide 16:9 banner, mascot on the right third, generous open space on the left for headline overlay",
+    ),
+    (
+        "Services band",
+        "a small team of chibi robots collaborating on digital services: one at a code editor, one testing on a browser window, one sketching a workflow diagram, one holding a magnifying glass over a search results page",
+        "wide 16:9 horizontal band, even rhythm across the width, mascot heads aligned near the upper half",
+    ),
+    (
+        "Category art: text prompts",
+        "a chibi robot holding a large chat-bubble card filled with abstract lines of text",
+        "16:9 card thumbnail, single mascot centered with the prop dominating the foreground",
+    ),
+    (
+        "Category art: visual prompts",
+        "a chibi robot painting a small canvas on an easel, abstract colorful brush strokes floating around",
+        "16:9 card thumbnail, single mascot centered with the prop dominating the foreground",
+    ),
+    (
+        "Category art: AI skills & agents",
+        "a chibi robot assembling glowing gear and puzzle pieces into an automation flow",
+        "16:9 card thumbnail, single mascot centered with the prop dominating the foreground",
+    ),
+    (
+        "Category art: tutorials & courses",
+        "a chibi robot reading an open book with floating graduation cap and play-button icons",
+        "16:9 card thumbnail, single mascot centered with the prop dominating the foreground",
+    ),
+    (
+        "Category art: content & social",
+        "a chibi robot arranging content cards on a floating social media calendar",
+        "16:9 card thumbnail, single mascot centered with the prop dominating the foreground",
+    ),
+    (
+        "Category art: presets & templates",
+        "a chibi robot turning large slider knobs on a floating settings panel",
+        "16:9 card thumbnail, single mascot centered with the prop dominating the foreground",
+    ),
+]
+
+# Brand anchor for scene illustrations (AIPEDIA blue); per-slot overrides by name.
+ILLUSTRATION_THEME_COLORS = {
+    "Homepage hero": "#0164e0",
+    "Services band": "#0164e0",
+    "Category art: text prompts": "#0164e0",
+    "Category art: visual prompts": "#e91e63",
+    "Category art: AI skills & agents": "#00c875",
+    "Category art: tutorials & courses": "#f59e0b",
+    "Category art: content & social": "#8a6ef0",
+    "Category art: presets & templates": "#00acc1",
+}
 
 def load_database():
     if not os.path.exists(DATA_JSON_PATH):
@@ -73,7 +145,18 @@ def generate_visual_prompts():
             outfile.write(f"--- Prompt for {char.get('name', '')} ---\n")
             outfile.write(prompt)
             outfile.write('\n\n\n')
-            
+
+        # Scene illustrations share the locked chibi robot style (OD-2 D5).
+        for slot_name, scene, composition in ILLUSTRATION_SLOTS:
+            prompt = ILLUSTRATION_PROMPT.format(
+                scene=scene,
+                composition=composition,
+                themeColor=ILLUSTRATION_THEME_COLORS.get(slot_name, '#0164e0'),
+            ).strip()
+            outfile.write(f"--- Prompt for illustration: {slot_name} ---\n")
+            outfile.write(prompt)
+            outfile.write('\n\n\n')
+
     print(f"✓ Visual prompts generated successfully in {VISUAL_PROMPTS_TXT}")
 
 def compress_icons(max_width=800, max_height=800, quality=85, target_size_kb=100):
@@ -102,6 +185,16 @@ def compress_icons(max_width=800, max_height=800, quality=85, target_size_kb=100
         try:
             with Image.open(source_path) as img:
                 original_size = os.path.getsize(source_path)
+                # Square-pad non-square masters (OD-2 D5): letterbox on transparent
+                # so downscaling never yields off-center non-square crops.
+                side = max(img.width, img.height)
+                if img.width != side or img.height != side:
+                    canvas = Image.new('RGBA', (side, side), (0, 0, 0, 0))
+                    canvas.paste(
+                        img.convert('RGBA'),
+                        ((side - img.width) // 2, (side - img.height) // 2),
+                    )
+                    img = canvas
                 if img.width > max_width or img.height > max_height:
                     img.thumbnail((max_width, max_height), Image.Resampling.LANCZOS)
                 
