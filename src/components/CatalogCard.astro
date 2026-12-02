@@ -1,0 +1,152 @@
+---
+import type { CatalogItem, CatalogItemKind } from "../lib/data";
+import { CATALOG_CATEGORY_LABELS } from "../lib/data";
+import Icon from "./Icon.astro";
+
+interface Props {
+  item: CatalogItem;
+}
+
+const { item } = Astro.props;
+
+/** Indonesian labels for each catalog kind (badge on the card). */
+const KIND_LABELS: Record<CatalogItemKind, string> = {
+  single: "Produk",
+  bundle: "Bundle",
+  specialist: "Spesialis",
+  pack: "Paket",
+  resource: "Resource",
+  service: "Layanan",
+};
+
+/** Format integer IDR for display; null renders as a non-price label. */
+function formatPrice(price: number | null): string {
+  return "Rp" + price.toLocaleString("id-ID");
+}
+
+function priceLabel(item: CatalogItem): string {
+  if (item.price !== null) return formatPrice(item.price);
+  if (item.kind === "resource") {
+    if (item.accessLevel === "free") return "Gratis";
+    if (item.accessLevel === "starter") return "Bundle Starter";
+    return "All-Access";
+  }
+  if (item.kind === "service") return "Konsultasi";
+  return "Lihat detail";
+}
+
+/** Fallback category art for resources without a thumbnail (same set the vault uses). */
+const RESOURCE_ART: Record<string, string> = {
+  prompt: "/card-prompt-teks.webp",
+  visual: "/card-prompt-visual.webp",
+  "asisten-ai": "/card-skill-agent.webp",
+  toolkit: "/card-preset.webp",
+  kursus: "/card-preset.webp",
+  tutorial: "/card-tutorial.webp",
+  layanan: "/card-preset.webp",
+};
+
+const thumbnail =
+  item.thumbnail ??
+  item.image ??
+  (item.kind === "resource" ? RESOURCE_ART[item.category] : undefined);
+
+const iconByKind: Partial<Record<CatalogItemKind, string>> = {
+  service: (item as { icon: string }).icon,
+};
+const kindIcon = iconByKind[item.kind];
+---
+
+<a href={item.href} class="catalog-card card group" data-catalog-card={item.kind}>
+  <div class="card-image relative overflow-hidden">
+    {
+      kindIcon ? (
+        <div class="catalog-card-icon" aria-hidden="true">
+          <Icon name={kindIcon} size={26} />
+        </div>
+      ) : (
+        <img
+          src={thumbnail}
+          alt={item.title}
+          loading="lazy"
+          width="1200"
+          height="675"
+        />
+      )
+    }
+    <span class="badge-glass-dark absolute top-3 left-3 px-2.5 py-1 text-xs font-semibold rounded-full">
+      {KIND_LABELS[item.kind]}
+    </span>
+    {
+      item.badge && (
+        <span class="catalog-card-badge absolute top-3 right-3 px-2.5 py-1 text-xs font-semibold rounded-full">
+          {item.badge}
+        </span>
+      )
+    }
+  </div>
+
+  <div class="card-body">
+    <h3 class="catalog-card-title">{item.title}</h3>
+    <p class="catalog-card-desc">{item.description}</p>
+
+    <div
+      class="catalog-card-footer mt-auto pt-3 border-t border-[var(--color-separator)] flex items-center justify-between gap-3"
+    >
+      <span class="catalog-card-price">{priceLabel(item)}</span>
+      <span class="catalog-card-category">{CATALOG_CATEGORY_LABELS[item.category]}</span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .catalog-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+  .catalog-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    color: var(--color-tint);
+    background: var(--color-tint-wash-soft);
+    border-bottom: 1px solid var(--color-separator);
+  }
+  .catalog-card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.014em;
+    color: var(--color-label);
+  }
+  .catalog-card-desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-secondary-label);
+  }
+  .catalog-card-footer {
+    font-size: 0.8125rem;
+  }
+  .catalog-card-price {
+    font-weight: 600;
+    color: var(--color-label);
+  }
+  .catalog-card-category {
+    color: var(--color-tertiary-label);
+  }
+  .catalog-card-badge {
+    color: var(--color-label);
+    background: var(--color-accent-gold);
+    opacity: 0.92;
+  }
+</style>
