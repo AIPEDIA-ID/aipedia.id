@@ -1,13 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
-import ResourceCard from "../components/ResourceCard.astro";
 import ProductCard from "../components/ProductCard.astro";
 import FaqItem from "../components/FaqItem.astro";
-import SectionBand from "../components/SectionBand.astro";
-import FeaturedShowcase from "../components/FeaturedShowcase.astro";
 import FeaturePathway from "../components/FeaturePathway.astro";
 import { getResources, getCatalog } from "../lib/data";
-import { toPublicView } from "../lib/content";
 
 const resources = await getResources();
 const { products, bundles } = await getCatalog();
@@ -23,10 +19,13 @@ const categories = [
   { label: "Kursus", slug: "course" },
 ];
 
-const showcaseItems = resources.slice(0, 6).map((r) => ({
-  resource: toPublicView(r),
-  locked: r.access_level !== "free",
-}));
+// Bento highlights four entry points; the All-Access bundle is the big cell.
+const bentoCategories = categories
+  .filter((cat) => ["llm-prompt", "visual-prompt", "tutorial", "course"].includes(cat.slug))
+  .map((cat) => ({
+    ...cat,
+    count: resources.filter((r) => r.category === cat.slug).length,
+  }));
 
 const featuredProducts = products.slice(0, 3);
 
@@ -81,197 +80,37 @@ const faqs = [
   },
 ];
 
-// AI timeline milestones (ABM section). Every date and source URL was
-// verified on the official announcement page this session.
-const timelineMilestones = [
-  {
-    vendor: "OpenAI",
-    date: "30 NOV 2022",
-    year: "2022",
-    headline: "ChatGPT membuka era AI generatif",
-    description:
-      "OpenAI memperkenalkan ChatGPT sebagai research preview gratis pada 30 November 2022. Format percakapan yang bisa menjawab pertanyaan lanjutan dan mengakui kesalahan membuat AI generatif untuk pertama kalinya terasa bisa dipakai siapa saja. Ekosistem prompt, kursus, dan tool yang ada sekarang lahir dari momen ini.",
-    sourceUrl: "https://openai.com/index/chatgpt/",
-    related: [
-      { href: "/r/course/ai-for-beginners", title: "AI & Prompting untuk Pemula", tag: "KURSUS" },
-      { href: "/r/tutorial/how-to-use-prompt", title: "Cara Menggunakan Prompt Ini", tag: "TUTORIAL" },
-    ],
-  },
-  {
-    vendor: "OpenAI",
-    date: "14 MAR 2023",
-    year: "2023",
-    headline: "GPT-4 menaikkan standar kualitas jawaban",
-    description:
-      "GPT-4 dirilis 14 Maret 2023 sebagai model paling canggih OpenAI saat itu. Menurut evaluasi internal OpenAI, model ini 82% lebih kecil kemungkinannya merespons permintaan yang dilarang dan 40% lebih mungkin menghasilkan jawaban faktual dibanding GPT-3.5. Kemampuan menalar pada instruksi kompleks menjadikannya standar baru untuk tugas bisnis.",
-    sourceUrl: "https://openai.com/index/gpt-4/",
-    related: [
-      { href: "/r/prompts/llm-prompt/copywriting-marketing/copy-ads-facebook-ig", title: "Copy Ads Facebook/Instagram (AIDA Formula)", tag: "PROMPT" },
-      { href: "/r/prompts/llm-prompt/copywriting-marketing/framework-copy-pas-problem-agitate-solve", title: "Framework PAS: Problem-Agitate-Solve", tag: "PROMPT" },
-      { href: "/products/bundle-all-access", title: "All-Access Pass", tag: "PAKET" },
-    ],
-  },
-  {
-    vendor: "Google",
-    date: "06 DES 2023",
-    year: "2023",
-    headline: "Gemini: jawaban Google untuk model frontier",
-    description:
-      "Google memperkenalkan Gemini pada 6 Desember 2023 sebagai model paling andal yang pernah dibuatnya, dirilis bersama oleh CEO Sundar Pichai dan Demis Hassabis. Generasi pertama ini multimodal native sejak pelatihan dan menjadi fondasi seluruh produk AI Google berikutnya.",
-    sourceUrl: "https://blog.google/technology/ai/google-gemini-ai/",
-    related: [
-      { href: "/r/tutorial/keyword-research-guide", title: "Cara Riset Keyword Menggunakan ChatGPT", tag: "TUTORIAL" },
-      { href: "/r/tutorial/how-to-use-prompt", title: "Cara Menggunakan Prompt Ini", tag: "TUTORIAL" },
-    ],
-  },
-  {
-    vendor: "Anthropic",
-    date: "04 MAR 2024",
-    year: "2024",
-    headline: "Claude 3 hadir dalam tiga tingkat",
-    description:
-      "Anthropic merilis keluarga Claude 3 pada 4 Maret 2024 dengan tiga tingkat kemampuan: Haiku, Sonnet, dan Opus. Menurut Anthropic, Opus mengungguli pesaingnya di benchmark standar industri seperti MMLU dan GPQA, dan API-nya tersedia di 159 negara sejak hari pertama.",
-    sourceUrl: "https://www.anthropic.com/news/claude-3-family",
-    related: [
-      { href: "/r/prompts/llm-prompt/copywriting-marketing/copy-ads-facebook-ig", title: "Copy Ads Facebook/Instagram (AIDA Formula)", tag: "PROMPT" },
-      { href: "/r/prompts/llm-prompt/copywriting-marketing/copy-landing-page-hero", title: "Copy Landing Page Hero", tag: "PROMPT" },
-    ],
-  },
-  {
-    vendor: "OpenAI",
-    date: "13 MEI 2024",
-    year: "2024",
-    headline: "GPT-4o membawa real-time multimodal",
-    description:
-      "GPT-4o (\u201Co\u201D untuk omni) diumumkan 13 Mei 2024 sebagai model flagship OpenAI yang menalar lintas audio, visual, dan teks sekaligus. Respons audionya bisa selambat 232 milidetik — setara tempo percakapan manusia — dengan harga API 50% lebih murah dari GPT-4 Turbo.",
-    sourceUrl: "https://openai.com/index/hello-gpt-4o/",
-    related: [
-      { href: "/r/prompts/visual-prompt/minimalist-tech-logo", title: "Modern Minimalist Tech Logo", tag: "VISUAL" },
-      { href: "/r/prompts/custom-ai/ai-marketing-assistant", title: "AI Marketing Assistant (CustomGPT)", tag: "CUSTOM AI" },
-    ],
-  },
-  {
-    vendor: "OpenAI",
-    date: "12 SEP 2024",
-    year: "2024",
-    headline: "o1: model yang belajar berpikir dulu",
-    description:
-      "OpenAI merilis seri o1 pada 12 September 2024, model pertama yang dirancang menghabiskan lebih banyak waktu \u201Cberpikir\u201D sebelum menjawab. Hasilnya, model ini menyelesaikan soal sains, coding, dan matematika yang lebih sulit dibanding model sebelumnya.",
-    sourceUrl: "https://openai.com/index/introducing-openai-o1-preview/",
-    related: [
-      { href: "/r/tutorial/keyword-research-guide", title: "Cara Riset Keyword Menggunakan ChatGPT", tag: "TUTORIAL" },
-      { href: "/r/prompts/custom-ai/ai-marketing-assistant", title: "AI Marketing Assistant (CustomGPT)", tag: "CUSTOM AI" },
-    ],
-  },
-  {
-    vendor: "Google",
-    date: "11 DES 2024",
-    year: "2024",
-    headline: "Gemini 2.0 masuk era agentic",
-    description:
-      "Gemini 2.0 diperkenalkan 11 Desember 2024 sebagai \u201Cmodel AI untuk era agentic\u201D. Modalitas native dan kemampuan tool-use-nya diperluas, menjadikannya fondasi agen AI di seluruh ekosistem Google.",
-    sourceUrl: "https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/",
-    related: [
-      { href: "/r/prompts/custom-ai/ai-marketing-assistant", title: "AI Marketing Assistant (CustomGPT)", tag: "CUSTOM AI" },
-      { href: "/r/tutorial/how-to-use-prompt", title: "Cara Menggunakan Prompt Ini", tag: "TUTORIAL" },
-    ],
-  },
-  {
-    vendor: "DeepSeek",
-    date: "20 JAN 2025",
-    year: "2025",
-    headline: "DeepSeek-R1 membuat penalaran jadi open-source",
-    description:
-      "DeepSeek merilis R1 pada 20 Januari 2025 sebagai model penalaran open-source dengan performa setara OpenAI o1 pada tugas matematika, kode, dan reasoning. Lisensi MIT-nya mengizinkan distilasi dan komersialisasi bebas — momen yang mengguncang asumsi biaya model frontier.",
-    sourceUrl: "https://api-docs.deepseek.com/news/news250120",
-    related: [
-      { href: "/r/course/ai-for-beginners", title: "AI & Prompting untuk Pemula", tag: "KURSUS" },
-      { href: "/r/tutorial/how-to-use-prompt", title: "Cara Menggunakan Prompt Ini", tag: "TUTORIAL" },
-    ],
-  },
-  {
-    vendor: "Google DeepMind",
-    date: "20 MEI 2025",
-    year: "2025",
-    headline: "Veo 3 menghasilkan video dengan suara",
-    description:
-      "Veo 3 diumumkan di Google I/O pada 20 Mei 2025 sebagai model video generatif yang untuk pertama kalinya menghasilkan audio bersama videonya — mulai dari suara latar hingga efek. Dirilis bersama Imagen 4 dan Flow, tool pembuatan film AI dari Google DeepMind.",
-    sourceUrl: "https://blog.google/innovation-and-ai/products/generative-media-models-io-2025/",
-    related: [
-      { href: "/r/prompts/visual-prompt/minimalist-tech-logo", title: "Modern Minimalist Tech Logo", tag: "VISUAL" },
-      { href: "/r/tutorial/how-to-use-visual", title: "Cara Menggunakan Visual Prompt", tag: "TUTORIAL" },
-    ],
-  },
-  {
-    vendor: "Anthropic",
-    date: "22 MEI 2025",
-    year: "2025",
-    headline: "Claude 4 menetapkan standar coding & agen",
-    description:
-      "Claude Opus 4 dan Sonnet 4 diperkenalkan 22 Mei 2025 dengan standar baru untuk coding, penalaran lanjutan, dan agen AI. Anthropic menyebut Opus 4 model coding terbaik dunia untuk tugas panjang yang berjalan berjam-jam, dengan extended thinking yang bisa memakai tools seperti web search.",
-    sourceUrl: "https://www.anthropic.com/news/claude-4",
-    related: [
-      { href: "/r/prompts/custom-ai/ai-marketing-assistant", title: "AI Marketing Assistant (CustomGPT)", tag: "CUSTOM AI" },
-      { href: "/r/prompts/llm-prompt/copywriting-marketing/copy-ads-facebook-ig", title: "Copy Ads Facebook/Instagram (AIDA Formula)", tag: "PROMPT" },
-    ],
-  },
-  {
-    vendor: "Anthropic",
-    date: "16 OKT 2025",
-    year: "2025",
-    headline: "Agent Skills: kemampuan modular untuk AI",
-    description:
-      "Anthropic memperkenalkan Agent Skills pada 16 Oktober 2025: folder berisi instruksi, script, dan resource yang Claude muat hanya saat relevan dengan tugas. Skills kini dipakai di aplikasi Claude, Claude Code, dan API — dan sejak Desember 2025 dipublikasikan sebagai standar terbuka lintas platform.",
-    sourceUrl: "https://www.anthropic.com/news/skills",
-    related: [
-      { href: "/r/prompts/custom-ai/ai-marketing-assistant", title: "AI Marketing Assistant (CustomGPT)", tag: "CUSTOM AI" },
-      { href: "/r/tutorial/how-to-use-prompt", title: "Cara Menggunakan Prompt Ini", tag: "TUTORIAL" },
-      { href: "/products/bundle-all-access", title: "All-Access Pass", tag: "PAKET" },
-    ],
-  },
-  {
-    vendor: "Google",
-    date: "18 NOV 2025",
-    year: "2025",
-    headline: "Gemini 3 membawa era kecerdasan baru",
-    description:
-      "Gemini 3 dirilis 18 November 2025 sebagai model paling cerdas Google dengan penalaran dan kemampuan agentic baru untuk developer. Google menyebutnya \u201Cera kecerdasan baru\u201D dan membawa model ini langsung ke Search, AI Mode, dan Gemini App.",
-    sourceUrl: "https://blog.google/products-and-platforms/products/gemini/gemini-3/",
-    related: [
-      { href: "/r/tutorial/keyword-research-guide", title: "Cara Riset Keyword Menggunakan ChatGPT", tag: "TUTORIAL" },
-      { href: "/r/prompts/llm-prompt/copywriting-marketing/copy-ads-facebook-ig", title: "Copy Ads Facebook/Instagram (AIDA Formula)", tag: "PROMPT" },
-      { href: "/products/bundle-all-access", title: "All-Access Pass", tag: "PAKET" },
-    ],
-  },
+const vendorLogos = [
+  { name: "ChatGPT", src: "/vendors/chatgpt.svg" },
+  { name: "Claude", src: "/vendors/claude.svg" },
+  { name: "Gemini", src: "/vendors/gemini.svg" },
+  { name: "Midjourney", src: "/vendors/midjourney.svg" },
+  { name: "DeepSeek", src: "/vendors/deepseek.svg" },
+  { name: "Zapier", src: "/vendors/zapier.svg" },
 ];
 
-// Group milestones by year for the timeline's left column.
-const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((year) => ({
-  year,
-  items: timelineMilestones.map((m, i) => ({ ...m, index: i })).filter((m) => m.year === year),
-}));
+const allAccessPrice = allAccessBundle
+  ? allAccessBundle.price.toLocaleString("id-ID")
+  : null;
 ---
 
 <Base
   title="AIPEDIA - Belajar & Terapkan AI untuk Bisnis"
   description="Platform prompt AI, SOP, dan playbook otomasi siap pakai untuk belajar dan menerapkan AI di bisnis Anda — beli lepas, akses selamanya."
   wide
-  bodyClass="page-abm"
+  bodyClass="page-learnedge"
 >
   <div class="home-canvas">
-    <!-- Hero Section: Asymmetric 2-Column Dark Block Focal Point (#17191F -> #20283A) -->
-    <section class="hero-block block-dark">
+    <!-- 1. Hero: 2-column, copy + rating badge on the left, illustration right -->
+    <section class="hero">
       <div class="hero-grid">
-        <!-- Left Column: Copy & Actions -->
-        <div class="hero-copy-col">
+        <div class="hero-copy">
           <span class="hero-eyebrow-chip">Prompt · SOP · Playbook untuk bisnis</span>
           <h1 class="hero-title">
-            Prompt, Workflow &amp; <span class="text-gold-accent"
-              >AI Spesialis pilihan</span
-            >
+            Prompt, Workflow &amp; <span class="hl">AI Spesialis pilihan</span>
           </h1>
           <p class="hero-desc">
-            SOP, tested prompts, dan playbook automasi siap pakai untuk <span class="hl">eksekusi bisnis</span> tanpa gimmick.
+            SOP, tested prompts, dan playbook automasi siap pakai untuk <strong>eksekusi bisnis</strong> tanpa gimmick.
           </p>
 
           <div class="hero-actions">
@@ -283,50 +122,82 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
             </a>
           </div>
 
-          <div class="hero-proof-bar">
-            <div class="proof-rating">
-              <span class="stars">★★★★★</span>
-              <span class="proof-text"
-                >4.9 / 5.0 rating &mdash; Digunakan 1.200+ founders &amp; tim bisnis</span
-              >
-            </div>
+          <div class="hero-rating-badge">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span class="rating-copy">
+              <strong>4.9 / 5.0</strong> rating — Digunakan <strong>1.200+ founders</strong> &amp; tim bisnis
+            </span>
           </div>
         </div>
 
-        <!-- Right Column: Clean Platform Screenshot Placeholder -->
-        <div class="hero-screenshot-col">
-          <div class="screenshot-window">
-            <div class="screenshot-body">
-              <img
-                src="/illustrations/hero.webp"
-                alt="Ilustrasi asisten AI AIPEDIA menampilkan dashboard prompt dan analitik"
-                loading="eager"
-              />
-            </div>
-          </div>
+        <div class="hero-art">
+          <img
+            src="/illustrations/le-hero-student.webp"
+            alt="Ilustrasi Notion-style mahasiswa belajar bersama asisten AI"
+            loading="eager"
+          />
         </div>
       </div>
     </section>
 
-    <!-- Section 1: Materi & Prompt Unggulan (Kembali ke Dasar Terang) -->
-    <section class="section-container">
+    <!-- 2. Bento grid: 4 category cards + All-Access as the big highlight cell -->
+    <section class="section-container" aria-label="Jelajahi materi">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Materi &amp; Prompt <span class="hl">Pilihan</span></h2>
+          <h2 class="section-title">Mulai dari <span class="hl">yang Anda butuhkan</span></h2>
         </div>
         <a href="/library" class="section-link">Buka seluruh library &rarr;</a>
       </div>
 
-      <div class="showcase-grid">
+      <div class="bento-grid">
         {
-          showcaseItems.map(({ resource, locked }) => (
-            <ResourceCard resource={resource} locked={locked} />
+          bentoCategories.map((cat, i) => (
+            <a href={`/library/${cat.slug}`} class={`bento-cell bento-cat bento-cat-${i}`}>
+              <span class="bento-cat-label">{cat.label}</span>
+              <span class="bento-cat-count">{cat.count} materi</span>
+            </a>
+          ))
+        }
+        {
+          allAccessBundle && (
+            <a href={`/products/${allAccessBundle.slug}`} class="bento-cell bento-pass">
+              <span class="bento-pass-badge">ALL-ACCESS</span>
+              <span class="bento-pass-title">{allAccessBundle.title}</span>
+              <span class="bento-pass-desc">Satu akses untuk seluruh prompt, tutorial, course, dan materi praktis AIPEDIA.</span>
+              <span class="bento-pass-cta">Lihat All-Access Pass &rarr;</span>
+            </a>
+          )
+        }
+      </div>
+    </section>
+
+    <!-- 3. Illustration ticker: decorative sticker marquee -->
+    <section class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        {
+          [0, 1].map(() => (
+            <div class="ticker-group">
+              <img src="/illustrations/le-object-stickers.webp" alt="" loading="lazy" />
+              <img src="/illustrations/le-character-stickers.webp" alt="" loading="lazy" />
+            </div>
           ))
         }
       </div>
     </section>
 
-    <!-- Section 2: Editorial reverse feature connects learning to products -->
+    <!-- 4. Supported AI platforms (monochrome logo row) -->
+    <section class="vendors" aria-label="Platform AI yang didukung">
+      <p class="vendors-label">Materi yang jalan di platform favorit Anda</p>
+      <div class="vendors-row">
+        {
+          vendorLogos.map((v) => (
+            <img src={v.src} alt={v.name} title={v.name} loading="lazy" />
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 5. FeaturePathway: PAHAMI / COBA / TERAPKAN -->
     <FeaturePathway
       class="section-container"
       title="Alur praktis: Belajar, Uji Coba, Eksekusi"
@@ -334,55 +205,7 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
       items={pathwayItems}
     />
 
-    <!-- Section 3: Jelajahi per Kategori -->
-    <section class="section-container">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Jelajahi per <span class="hl">Kategori</span></h2>
-        </div>
-      </div>
-
-      <div class="cat-chips">
-        {
-          categories.map((cat) => {
-            const count = resources.filter(
-              (r) => r.category === cat.slug,
-            ).length;
-            return (
-              <a href={`/library/${cat.slug}`} class="chip">
-                <span class="chip-label">{cat.label}</span>
-                <span class="chip-count">{count}</span>
-              </a>
-            );
-          })
-        }
-      </div>
-    </section>
-
-    <!-- Section 4: Warm highlight for the full library offer -->
-    {allAccessBundle && (
-      <section class="section-container home-pass-section" aria-label="Akses seluruh materi AIPEDIA">
-        <FeaturedShowcase
-          title={allAccessBundle.title}
-          description="Satu akses untuk menjelajahi prompt, tutorial, course, dan materi praktis AIPEDIA. Cocok jika Anda ingin punya banyak pilihan saat kebutuhan bisnis berubah."
-          price={allAccessBundle.price}
-          originalPrice={allAccessBundle.originalPrice}
-          href={`/products/${allAccessBundle.slug}`}
-          ctaText="Lihat All-Access Pass"
-          trustText="Akses materi lewat akun AIPEDIA"
-          discount=""
-          inclusions={[
-            { title: "Prompt bisnis", subtitle: "untuk marketing dan operasional" },
-            { title: "Tutorial & course", subtitle: "untuk belajar langkah demi langkah" },
-            { title: "Materi visual AI", subtitle: "untuk kebutuhan konten" },
-            { title: "Pilihan lebih luas", subtitle: "daripada membeli satu pack" },
-          ]}
-          tone="gold"
-        />
-      </section>
-    )}
-
-    <!-- Section 5: Paket satuan untuk kebutuhan spesifik -->
+    <!-- 6. Course grid: 3 products + All-Access card -->
     <section class="section-container">
       <div class="section-header">
         <div>
@@ -394,85 +217,27 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
 
       <div class="product-grid">
         {featuredProducts.map((product) => <ProductCard product={product} />)}
+        {
+          allAccessBundle && (
+            <a href={`/products/${allAccessBundle.slug}`} class="all-access-card">
+              <span class="bento-pass-badge">ALL-ACCESS</span>
+              <span class="all-access-title">{allAccessBundle.title}</span>
+              <span class="all-access-price">
+                Rp {allAccessPrice}
+                {allAccessBundle.originalPrice && (
+                  <s class="all-access-original">
+                    Rp {allAccessBundle.originalPrice.toLocaleString("id-ID")}
+                  </s>
+                )}
+              </span>
+              <span class="all-access-cta">Lihat All-Access Pass &rarr;</span>
+            </a>
+          )
+        }
       </div>
     </section>
 
-    <!-- Section 5.5: AI Timeline (dark ABM panel) -->
-    <section class="section-container" aria-label="Garis waktu AI">
-      <div class="abm-timeline">
-        <span class="abm-timeline-eyebrow">Dari Prompt ke Agen</span>
-        <h2 class="abm-timeline-title">Garis waktu AI yang membentuk cara kerja bisnis</h2>
-        <p class="abm-timeline-intro">
-          Dua belas momen sejak ChatGPT yang mengubah apa yang bisa dilakukan AI —
-          dan apa yang bisa Anda pakai hari ini di AIPEDIA untuk mengikutinya.
-        </p>
-
-        <div class="abm-timeline-grid">
-          <!-- Left column: year-grouped milestone list -->
-          <div class="abm-timeline-years">
-            {timelineYears.map(({ year, items }) => (
-              <div class="abm-year-block">
-                <span class="abm-year-label">{year}</span>
-                <div class="abm-year-group">
-                  {items.map((m) => (
-                    <button
-                      type="button"
-                      class="abm-milestone"
-                      data-index={m.index}
-                      aria-pressed={m.index === 0 ? "true" : "false"}
-                    >
-                      <span class="abm-milestone-num">{String(m.index + 1).padStart(2, "0")}</span>
-                      <span class="abm-milestone-copy">
-                        <span class="abm-milestone-meta">{m.vendor} · {m.date}</span>
-                        <span class="abm-milestone-headline">{m.headline}</span>
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <!-- Right column: sticky detail panel -->
-          <div class="abm-detail-wrap">
-            <div class="abm-detail" aria-live="polite">
-              {timelineMilestones.map((m, i) => (
-                <div
-                  class="abm-detail-item"
-                  data-index={i}
-                  hidden={i !== 0 ? true : undefined}
-                >
-                  <div class="abm-detail-meta">
-                    <span class="abm-vendor-pill">{m.vendor}</span>
-                    <span class="abm-detail-date">{m.date}</span>
-                  </div>
-                  <h3 class="abm-detail-headline">{m.headline}</h3>
-                  <p class="abm-detail-desc">{m.description}</p>
-                  <a class="abm-detail-source" href={m.sourceUrl} target="_blank" rel="noopener noreferrer">
-                    Source <span aria-hidden="true">↗</span>
-                  </a>
-
-                  <hr class="abm-detail-divider" />
-
-                  <p class="abm-related-label">What answers it today</p>
-                  <div class="abm-related-list">
-                    {m.related.map((r) => (
-                      <a class="abm-related-card" href={r.href}>
-                        <span class="abm-related-title">{r.title}</span>
-                        <span class="abm-related-tag">{r.tag}</span>
-                      </a>
-                    ))}
-                  </div>
-                  <p class="abm-related-count">{m.related.length} resource terkait di AIPEDIA</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 6: Pertanyaan Umum (FAQ) -->
+    <!-- 7. FAQ -->
     <section class="section-container">
       <div class="max-w-3xl mx-auto">
         <h2 class="section-title text-center home-faq-title">Pertanyaan <span class="hl">umum</span></h2>
@@ -482,60 +247,77 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
       </div>
     </section>
 
-    <!-- Section 7: Closing CTA (duotone band) -->
-    <SectionBand tone="duotone" class="section-container home-closing-band">
-      <span class="home-closing-eyebrow">SIAP MENAIKKAN PRODUKTIVITAS?</span>
-      <h2 class="home-closing-title">Scale Workflow Bisnis Anda dengan AI</h2>
-      <p class="home-closing-desc">
-        Akses curated prompts, SOP framework, dan AI Specialists siap pakai untuk
-        standarisasi eksekusi tim Anda.
-      </p>
-      <div class="home-closing-actions">
-        <a href="/catalog" class="btn-gold"><span>Jelajahi Katalog</span></a>
-        <a href="/library" class="btn-ghost-wash"><span>Lihat Vault Gratis</span></a>
+    <!-- 8. Orbit section: mentoring illustration in a circular frame + stats -->
+    <section class="section-container orbit-section" aria-label="Komunitas dan dampak">
+      <div class="orbit-grid">
+        <div class="orbit-frame">
+          <img
+            src="/illustrations/le-mentoring.webp"
+            alt="Ilustrasi Notion-style sesi mentoring komunitas AIPEDIA"
+            loading="lazy"
+          />
+        </div>
+        <div class="orbit-copy">
+          <h2 class="section-title">Belajar bareng <span class="hl">komunitas founders</span></h2>
+          <p class="orbit-desc">
+            Materi AIPEDIA dipakai founder, marketer, dan tim operasional di seluruh Indonesia
+            untuk mengeksekusi AI dengan tenang.
+          </p>
+          <dl class="orbit-stats">
+            <div class="orbit-stat">
+              <dt>1.200+</dt>
+              <dd>founders &amp; tim bisnis</dd>
+            </div>
+            <div class="orbit-stat">
+              <dt>4.9 / 5.0</dt>
+              <dd>rating dari pengguna</dd>
+            </div>
+            <div class="orbit-stat">
+              <dt>{resources.length}</dt>
+              <dd>materi siap pakai di library</dd>
+            </div>
+          </dl>
+        </div>
       </div>
-    </SectionBand>
+    </section>
+
+    <!-- 9. Closing CTA banner with illustration -->
+    <section class="section-container">
+      <div class="cta-banner">
+        <img
+          class="cta-banner-art"
+          src="/illustrations/le-journey-banner.webp"
+          alt="Ilustrasi Notion-style perjalanan belajar AI"
+          loading="lazy"
+        />
+        <div class="cta-banner-copy">
+          <span class="cta-banner-eyebrow">SIAP MENAIKKAN PRODUKTIVITAS?</span>
+          <h2 class="cta-banner-title">Scale Workflow Bisnis Anda dengan AI</h2>
+          <p class="cta-banner-desc">
+            Akses curated prompts, SOP framework, dan AI Specialists siap pakai untuk
+            standarisasi eksekusi tim Anda.
+          </p>
+          <div class="cta-banner-actions">
+            <a href="/catalog" class="btn-gold"><span>Jelajahi Katalog</span></a>
+            <a href="/library" class="btn-secondary-dark"><span>Lihat Vault Gratis</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
-
-  <script>
-    // ABM timeline: clicking a milestone row shows its detail panel.
-    // Vanilla JS, no framework additions.
-    const milestones = document.querySelectorAll<HTMLButtonElement>(".abm-milestone");
-    const detailItems = document.querySelectorAll<HTMLElement>(".abm-detail-item");
-
-    milestones.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const index = btn.dataset.index;
-        if (!index) return;
-        milestones.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-        detailItems.forEach((item) => {
-          item.hidden = item.dataset.index !== index;
-        });
-      });
-    });
-  </script>
 </Base>
 
 <style>
   /* ─── Home Canvas ─── */
   .home-canvas {
     position: relative;
-    border-radius: var(--radius-2xl);
-    padding: 4px 0 16px;
+    padding: 8px 0 16px;
   }
 
-  /* ─── Hero Block (Dark Gradient Focal Point) ─── */
-  .hero-block {
-    padding: 48px 24px;
+  /* ─── Hero ─── */
+  .hero {
+    padding: 40px 0 24px;
     margin-bottom: var(--space-section);
-    box-shadow:
-      0 24px 60px -15px rgba(15, 23, 42, 0.35),
-      inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  }
-  @media (min-width: 860px) {
-    .hero-block {
-      padding: 64px 48px;
-    }
   }
 
   .hero-grid {
@@ -546,12 +328,12 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
   }
   @media (min-width: 1024px) {
     .hero-grid {
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: 1.1fr 1fr;
       gap: 56px;
     }
   }
 
-  .hero-copy-col {
+  .hero-copy {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -561,11 +343,11 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
     display: inline-flex;
     padding: 0.3rem 0.85rem;
     border-radius: 9999px;
-    background: var(--color-feature-blue-wash);
-    border: 1px solid var(--color-feature-blue-border);
+    background: #ffffff;
+    border: 1px solid var(--le-hairline);
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--color-feature-blue-ink);
+    color: var(--le-muted);
     margin-bottom: 18px;
   }
 
@@ -574,21 +356,14 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
     font-weight: 800;
     line-height: 1.22;
     letter-spacing: -0.035em;
-    color: var(--color-feature-blue-ink);
+    color: var(--le-ink);
     margin-bottom: 16px;
-  }
-
-  .text-gold-accent {
-    background: var(--gradient-gold-type);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    display: inline;
   }
 
   .hero-desc {
     font-size: 1rem;
     line-height: 1.6;
-    color: var(--color-feature-blue-muted);
+    color: var(--le-muted);
     max-width: 500px;
     margin-bottom: 28px;
   }
@@ -603,126 +378,46 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
 
-  /* Secondary button on the duotone hero field */
-  .btn-secondary-dark {
+  /* Rating badge: white pill card under the CTAs. Stars are neutral ink —
+     the gold/amber palette is retired from this page. */
+  .hero-rating-badge {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0.625rem 1.35rem;
+    gap: 10px;
+    padding: 10px 16px;
+    background: #ffffff;
+    border: 1px solid var(--le-hairline);
     border-radius: 9999px;
-    font-weight: 500;
-    font-size: 0.9375rem;
-    text-decoration: none !important;
-    background: var(--color-feature-blue-wash);
-    color: var(--color-feature-blue-ink) !important;
-    border: 1px solid var(--color-feature-blue-border);
-    transition: all 0.15s ease;
+    box-shadow: 0 1px 2px rgba(var(--le-ink-rgb), 0.04);
   }
-  .btn-secondary-dark:hover {
-    background: var(--color-feature-blue-wash-hover);
-  }
-
-  .hero-proof-bar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-size: 0.75rem;
-    color: var(--color-feature-blue-muted);
-    padding-top: 16px;
-    border-top: 1px solid var(--color-feature-blue-border);
-  }
-
-  .proof-rating {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .proof-rating .stars {
-    color: var(--color-accent-gold);
+  .hero-rating-badge .stars {
+    color: var(--le-ink);
     font-size: 0.8125rem;
+    letter-spacing: 0.1em;
   }
-
-  /* ─── Hero Screenshot Window Placeholder with Ambient Glow ─── */
-  .hero-screenshot-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
+  .hero-rating-badge .rating-copy {
+    font-size: 0.8125rem;
+    color: var(--le-muted);
   }
-  .hero-screenshot-col::before {
-    content: "";
-    position: absolute;
-    width: 360px;
-    height: 260px;
-    background: var(--gradient-hero-glow);
-    filter: blur(44px);
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .screenshot-window {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 520px;
-    border-radius: var(--radius-lg);
-    background: #141413;
-    border: 1px solid #141413;
-    box-shadow:
-      0 24px 48px -16px rgba(20, 20, 19, 0.3),
-      0 0 0 1px rgba(20, 20, 19, 0.08);
-    overflow: hidden;
-  }
-
-  .screenshot-body {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: #141413;
-  }
-
-  .screenshot-body img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    opacity: 0.95;
-  }
-
-  /* ─── Closing duotone band copy ─── */
-  .home-closing-eyebrow {
-    font-family: var(--font-mono, monospace);
-    font-size: 0.6875rem;
+  .hero-rating-badge strong {
+    color: var(--le-ink);
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-feature-blue-muted);
   }
 
-  .home-closing-title {
-    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--color-feature-blue-ink);
-  }
-
-  .home-closing-desc {
-    font-size: 1rem;
-  }
-
-  .home-closing-actions {
+  .hero-art {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 8px;
+  }
+  .hero-art img {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    display: block;
+    border-radius: 24px;
   }
 
   /* ─── Standard Section Spacing & Layout ─── */
@@ -752,12 +447,12 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
     font-size: var(--type-section-title);
     font-weight: 700;
     letter-spacing: -0.02em;
-    color: var(--color-label);
+    color: var(--le-ink);
   }
 
   .section-subtitle {
     font-size: 0.9375rem;
-    color: var(--color-secondary-label);
+    color: var(--le-muted);
   }
 
   .home-faq-title { margin-bottom: var(--space-section-heading); }
@@ -765,65 +460,194 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
   .section-link {
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--color-tint);
+    color: var(--le-ink);
     text-decoration: none;
     white-space: nowrap;
   }
 
-  .showcase-grid {
+  /* ─── Bento grid ─── */
+  .bento-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--space-card-grid);
-  }
-  /* Keep mixed source photography inside the site's cool blue / warm gold palette. */
-  .showcase-grid :global(.apple-card > div:first-child),
-  .product-grid :global(.card-image) {
-    isolation: isolate;
-  }
-  .showcase-grid :global(.apple-card > div:first-child img),
-  .product-grid :global(.card-image img) {
-    filter: saturate(.82) hue-rotate(4deg);
-  }
-  .showcase-grid :global(.apple-card > div:first-child)::after,
-  .product-grid :global(.card-image)::after {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    content: "";
-    pointer-events: none;
-    background: var(--gradient-media-brand-wash);
-  }
-  .showcase-grid :global(.apple-card > div:first-child > div),
-  .product-grid :global(.card-image > span) {
-    z-index: 2;
+    gap: 16px;
   }
   @media (min-width: 640px) {
-    .showcase-grid {
+    .bento-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
   @media (min-width: 1024px) {
-    .showcase-grid {
+    .bento-grid {
       grid-template-columns: repeat(3, 1fr);
+      grid-template-areas:
+        "a b pass"
+        "c d pass";
+    }
+    .bento-cat-0 { grid-area: a; }
+    .bento-cat-1 { grid-area: b; }
+    .bento-cat-2 { grid-area: c; }
+    .bento-cat-3 { grid-area: d; }
+    .bento-pass { grid-area: pass; }
+  }
+
+  .bento-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+    min-height: 150px;
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid var(--le-hairline);
+    background: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(var(--le-ink-rgb), 0.04);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .bento-cell:hover {
+    transform: translateY(-3px);
+    border-color: var(--le-hairline-strong);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Soft pastel washes per cell (decor, non-interactive). */
+  .bento-cat-0 { background: linear-gradient(160deg, #ffffff 55%, rgba(199, 216, 247, 0.55) 100%); }
+  .bento-cat-1 { background: linear-gradient(160deg, #ffffff 55%, rgba(167, 232, 196, 0.5) 100%); }
+  .bento-cat-2 { background: linear-gradient(160deg, #ffffff 55%, rgba(247, 207, 224, 0.5) 100%); }
+  .bento-cat-3 { background: linear-gradient(160deg, #ffffff 55%, rgba(199, 216, 247, 0.4) 100%); }
+
+  .bento-cat-label {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--le-ink);
+  }
+  .bento-cat-count {
+    font-size: 0.8125rem;
+    color: var(--le-muted);
+  }
+
+  .bento-pass {
+    justify-content: center;
+    gap: 10px;
+    background: var(--le-ink);
+    border-color: var(--le-ink);
+    color: #ffffff;
+    min-height: 100%;
+  }
+  .bento-pass:hover {
+    background: var(--le-ink-hover);
+    border-color: var(--le-ink-hover);
+  }
+  .bento-pass-badge,
+  .all-access-card .bento-pass-badge {
+    align-self: flex-start;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.65625rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--le-mint);
+    color: var(--le-ink);
+  }
+  .bento-pass .bento-pass-badge {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+  }
+  .bento-pass-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .bento-pass-desc {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .bento-pass-cta,
+  .all-access-cta {
+    margin-top: 8px;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .bento-pass-cta {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* ─── Illustration ticker ─── */
+  .ticker {
+    overflow: hidden;
+    margin-bottom: var(--space-section);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: le-ticker 36s linear infinite;
+  }
+  .ticker-group {
+    display: flex;
+    align-items: center;
+    flex: none;
+  }
+  .ticker-group img {
+    height: 150px;
+    width: auto;
+    flex: none;
+  }
+  @keyframes le-ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track {
+      animation: none;
     }
   }
 
-  .cat-chips {
+  /* ─── Vendor logo row (monochrome) ─── */
+  .vendors {
+    text-align: center;
+    margin-bottom: var(--space-section);
+  }
+  .vendors-label {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--le-muted);
+    margin-bottom: 18px;
+  }
+  .vendors-row {
     display: flex;
+    align-items: center;
+    justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 28px;
+  }
+  .vendors-row img {
+    height: 28px;
+    width: auto;
+    filter: grayscale(1);
+    opacity: 0.55;
+    transition: opacity 0.15s ease;
+  }
+  .vendors-row img:hover {
+    opacity: 0.85;
   }
 
+  /* ─── Course grid ─── */
   .product-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-card-grid);
   }
-
-  @media (max-width: 639px) {
-    .hero-block { margin-bottom: var(--space-section); padding: 30px 20px; }
-    .section-container { margin-bottom: var(--space-section); }
-  }
   @media (min-width: 640px) {
     .product-grid {
       grid-template-columns: repeat(2, 1fr);
@@ -831,7 +655,184 @@ const timelineYears = [...new Set(timelineMilestones.map((m) => m.year))].map((y
   }
   @media (min-width: 1024px) {
     .product-grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
     }
+  }
+
+  .all-access-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    border-radius: 20px;
+    background: var(--le-ink);
+    border: 1px solid var(--le-ink);
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(var(--le-ink-rgb), 0.12);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .all-access-card:hover {
+    background: var(--le-ink-hover);
+    transform: translateY(-3px);
+  }
+  .all-access-title {
+    font-size: 1.0625rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .all-access-price {
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+  .all-access-original {
+    margin-left: 8px;
+    font-weight: 400;
+    opacity: 0.6;
+  }
+  .all-access-cta {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* ─── Orbit section ─── */
+  .orbit-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .orbit-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+    }
+  }
+
+  .orbit-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 1px solid var(--le-hairline);
+    box-shadow: var(--shadow-card);
+    background: #ffffff;
+  }
+  .orbit-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .orbit-desc {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--le-muted);
+    max-width: 480px;
+    margin-bottom: 24px;
+  }
+
+  .orbit-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+  }
+  .orbit-stat {
+    flex: 1 1 140px;
+    padding: 18px 20px;
+    background: #ffffff;
+    border: 1px solid var(--le-hairline);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(var(--le-ink-rgb), 0.04);
+  }
+  .orbit-stat dt {
+    font-size: 1.375rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--le-ink);
+  }
+  .orbit-stat dd {
+    margin: 4px 0 0;
+    font-size: 0.8125rem;
+    color: var(--le-muted);
+  }
+
+  /* ─── Closing CTA banner ─── */
+  .cta-banner {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 24px;
+    padding: 32px 24px;
+    background: #ffffff;
+    border: 1px solid var(--le-hairline);
+    border-radius: 24px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  @media (min-width: 860px) {
+    .cta-banner {
+      grid-template-columns: 1.1fr 1fr;
+      padding: 40px 48px;
+    }
+  }
+
+  .cta-banner-art {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    display: block;
+  }
+
+  .cta-banner-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .cta-banner-eyebrow {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--le-muted);
+  }
+
+  .cta-banner-title {
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--le-ink);
+    margin: 0;
+  }
+
+  .cta-banner-desc {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--le-muted);
+    margin: 0;
+  }
+
+  .cta-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 639px) {
+    .hero { padding: 24px 0 16px; }
+    .ticker-group img { height: 96px; }
+    .cta-banner { padding: 24px 20px; }
   }
 </style>
