@@ -265,6 +265,29 @@
   --abm-accent: #a4c40c;
   --abm-accent-strong: #cdf138;
   --abm-accent-hover: #c0e51e;
+
+  /* LearnEdge × Notion Landing Variant (homepage only, applied via
+     body.page-learnedge). Warm off-white canvas with pastel mint/pink/blue
+     washes, ink-black pill CTAs. Like --abm-*, deliberately kept out of the
+     shared surface so only the homepage picks it up. */
+  --le-canvas: #faf6ef;
+  --le-canvas-blobs:
+    radial-gradient(ellipse 640px 460px at 88% 140px, rgba(167, 232, 196, 0.5) 0%, transparent 70%),
+    radial-gradient(ellipse 560px 440px at 8% 640px, rgba(247, 207, 224, 0.55) 0%, transparent 68%),
+    radial-gradient(ellipse 700px 520px at 90% 1550px, rgba(199, 216, 247, 0.55) 0%, transparent 72%),
+    radial-gradient(ellipse 620px 460px at 6% 2450px, rgba(167, 232, 196, 0.45) 0%, transparent 70%),
+    radial-gradient(ellipse 580px 440px at 90% 3350px, rgba(247, 207, 224, 0.45) 0%, transparent 70%),
+    radial-gradient(ellipse 660px 500px at 8% 4250px, rgba(199, 216, 247, 0.4) 0%, transparent 72%);
+  --le-ink: #141413;
+  --le-ink-rgb: 20, 20, 19;
+  --le-ink-hover: #2e2c29;
+  --le-muted: #57534e;
+  --le-hairline: #eae3d8;
+  --le-hairline-strong: #d9d1c3;
+  --le-surface-hover: #f5f0e6;
+  --le-mint: #a7e8c4;
+  --le-pink: #f7cfe0;
+  --le-blue: #c7d8f7;
   --color-focus-ring: 0 0 0 3px rgba(0, 113, 227, 0.25);
 
   /* Safe Area Insets */
@@ -2931,3 +2954,242 @@ body.page-abm .hero-block.block-dark .hl {
   background-size: 100% 100%;
   color: var(--abm-ink);
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   LEARNEDGE × NOTION LANDING THEME (landing-page scoped)
+   Applied only under body.page-learnedge (set by src/pages/index.astro).
+   Deliberately does NOT touch :root or the page-abm block above — mita.astro
+   / teja.astro, the rest of the site, and the ABM variant keep their themes.
+   Rule of this variant: every interactive element is ink or neutral —
+   no red, orange-red, or amber anywhere a button or link-as-button renders.
+   ═══════════════════════════════════════════════════════════════════ */
+
+body.page-learnedge {
+  /* Pastel gradient wash — pixel-anchored radial blobs (token-driven decor),
+     fixed so the wash holds through the full page scroll. */
+  background-color: var(--le-canvas);
+  background-image: var(--le-canvas-blobs);
+  background-size: 100% 100%;
+  background-attachment: fixed;
+  color: var(--le-ink);
+}
+
+/* ─── LearnEdge shared component overrides (landing scope only) ─── */
+
+/* Rounded lifted cards: white surface, warm hairline, soft hover shadow. */
+body.page-learnedge .card,
+body.page-learnedge .apple-card,
+body.page-learnedge .news-hero,
+body.page-learnedge .featured-card,
+body.page-learnedge .news-card,
+body.page-learnedge .article-body,
+body.page-learnedge .article-cover,
+body.page-learnedge .related-card,
+body.page-learnedge .footer-newsletter,
+body.page-learnedge .specialist-card,
+body.page-learnedge .pricing-card,
+body.page-learnedge .product-card,
+body.page-learnedge .feed-card,
+body.page-learnedge .auth-card,
+body.page-learnedge .value-card,
+body.page-learnedge .feature-card,
+body.page-learnedge .pathway-card,
+body.page-learnedge .tool-card,
+body.page-learnedge .faq-item,
+body.page-learnedge .resource-item,
+body.page-learnedge .feature-pathway {
+  background: #ffffff;
+  background-image: none;
+  border: 1px solid var(--le-hairline);
+  border-bottom: 1px solid var(--le-hairline);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+body.page-learnedge .card:hover,
+body.page-learnedge .apple-card:hover,
+body.page-learnedge .product-card:hover,
+body.page-learnedge .specialist-card:hover,
+body.page-learnedge .pricing-card:hover,
+body.page-learnedge .news-card:hover,
+body.page-learnedge .featured-card:hover,
+body.page-learnedge .pathway-card:hover,
+body.page-learnedge .tool-card:hover {
+  transform: translateY(-3px);
+  border-bottom-color: var(--le-hairline-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Kill the indigo "accent lip" stripes; LearnEdge cards stay plain white. */
+body.page-learnedge .apple-card::before,
+body.page-learnedge .product-card::before,
+body.page-learnedge .pathway-card::before {
+  height: 3px;
+  background: var(--le-mint);
+}
+
+/* Ink-black pill CTAs. Every CTA path on the homepage — including the old
+   gold buttons — collapses into the same ink pill with white text and a
+   visible hover state. */
+body.page-learnedge .btn-primary,
+body.page-learnedge .btn-primary-dark,
+body.page-learnedge .btn-primary-action,
+body.page-learnedge .btn-nav-login,
+body.page-learnedge .btn-primary-sm,
+body.page-learnedge .btn-gold {
+  background: var(--le-ink);
+  border: 1px solid var(--le-ink);
+  border-bottom: 1px solid var(--le-ink);
+  color: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(var(--le-ink-rgb), 0.12);
+}
+
+body.page-learnedge .btn-primary:hover,
+body.page-learnedge .btn-primary-dark:hover,
+body.page-learnedge .btn-primary-action:hover,
+body.page-learnedge .btn-nav-login:hover,
+body.page-learnedge .btn-primary-sm:hover,
+body.page-learnedge .btn-gold:hover {
+  background: var(--le-ink-hover);
+  border-color: var(--le-ink-hover);
+  border-bottom-color: var(--le-ink-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(var(--le-ink-rgb), 0.2);
+}
+
+body.page-learnedge .btn-primary:active,
+body.page-learnedge .btn-gold:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(var(--le-ink-rgb), 0.14);
+}
+
+/* Secondary/outline pills: white with a thin warm-grey border. */
+body.page-learnedge .btn-secondary,
+body.page-learnedge .btn-secondary-dark,
+body.page-learnedge .btn-secondary-action,
+body.page-learnedge .btn-secondary-sm {
+  background: #ffffff;
+  border: 1px solid var(--le-hairline);
+  border-bottom: 1px solid var(--le-hairline);
+  color: var(--le-ink);
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(var(--le-ink-rgb), 0.04);
+}
+
+body.page-learnedge .btn-secondary:hover,
+body.page-learnedge .btn-secondary-dark:hover,
+body.page-learnedge .btn-secondary-action:hover,
+body.page-learnedge .btn-secondary-sm:hover {
+  background: var(--le-surface-hover);
+  border-color: var(--le-hairline-strong);
+  border-bottom-color: var(--le-hairline-strong);
+  color: var(--le-ink);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(var(--le-ink-rgb), 0.08);
+}
+
+/* Badges: neutral mono pills — the gold badge family flattens to white so
+   no amber survives on the page. */
+body.page-learnedge .badge-gold,
+body.page-learnedge .badge-pro {
+  background: #ffffff;
+  border: 1px solid var(--le-hairline);
+  border-bottom: 1px solid var(--le-hairline);
+  color: var(--le-muted);
+}
+
+/* Heading highlighter: mint marker behind key words (decor, non-interactive). */
+body.page-learnedge .hl {
+  background: linear-gradient(0deg, var(--le-mint) 0%, var(--le-mint) 100%) no-repeat 0 78%;
+  background-size: 100% 46%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.12em;
+  color: inherit;
+}
+
+/* Gold gradient type flattens to ink (must beat the old global rule). */
+body.page-learnedge .text-gold-accent,
+body.page-learnedge .hero-gradient {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: var(--le-ink);
+  color: var(--le-ink);
+  padding: 0;
+}
+
+/* Rating stars: neutral dark — no gold/amber. */
+body.page-learnedge .proof-rating .stars {
+  color: var(--le-ink);
+}
+
+/* Section links: white pill with ink text. */
+body.page-learnedge .section-link {
+  background: #ffffff;
+  border: 1px solid var(--le-hairline);
+  border-bottom: 1px solid var(--le-hairline);
+  color: var(--le-ink);
+  border-radius: 999px;
+  padding: 8px 16px;
+  box-shadow: 0 1px 2px rgba(var(--le-ink-rgb), 0.04);
+}
+
+body.page-learnedge .section-link:hover {
+  border-color: var(--le-ink);
+  border-bottom-color: var(--le-ink);
+}
+
+/* Section header hairline under the title row. */
+body.page-learnedge .section-header {
+  border-bottom: 1px solid var(--le-hairline);
+}
+
+/* FeaturedShowcase gold panel keeps LearnEdge geometry if ever rendered —
+   its gold surface is replaced by white + hairline. */
+body.page-learnedge .featured-showcase-gold {
+  background: #ffffff;
+  border: 1px solid var(--le-hairline);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(var(--le-ink-rgb), 0.04);
+}
+
+/* ─── Chrome re-themed through scope only ───
+   Navbar: redefine the glass-header tokens on the wrapper so the island
+   becomes a soft warm-white pill. Global token values stay untouched. */
+body.page-learnedge .app-navbar-wrapper {
+  --glass-header-bg: rgba(255, 253, 249, 0.88);
+  --glass-header-blur: blur(16px) saturate(160%);
+  --glass-header-border: rgba(234, 227, 216, 0.9);
+  --glass-header-border-subtle: rgba(234, 227, 216, 0.6);
+  --glass-header-shadow: 0 4px 20px rgba(20, 20, 19, 0.06);
+}
+
+/* Footer: dark surface via local token redefinition + base fill. The shared
+   Footer component reads these vars, so only this page goes dark. */
+body.page-learnedge .app-footer {
+  --color-label: #f5f5f7;
+  --color-secondary-label: rgba(245, 245, 247, 0.72);
+  --color-tertiary-label: rgba(245, 245, 247, 0.55);
+  --color-separator: rgba(255, 255, 255, 0.14);
+  --gradient-footer-surface: none;
+  background: var(--le-ink);
+  background-image: none;
+  color: #f5f5f7;
+}
+
+body.page-learnedge .app-footer .footer-newsletter {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+body.page-learnedge .app-footer .footer-link-list a:hover {
+  color: #ffffff;
+}
+
+body.page-learnedge .app-footer .highlight-link {
+  color: #ffffff !important;
+}
+
