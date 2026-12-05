@@ -3036,7 +3036,9 @@ body.page-learnedge .btn-primary-dark,
 body.page-learnedge .btn-primary-action,
 body.page-learnedge .btn-nav-login,
 body.page-learnedge .btn-primary-sm,
-body.page-learnedge .btn-gold {
+body.page-learnedge .btn-gold,
+body.page-learnedge .btn-gold-sm,
+body.page-learnedge .btn-gold-full {
   background: var(--le-ink);
   border: 1px solid var(--le-ink);
   border-bottom: 1px solid var(--le-ink);
@@ -3050,7 +3052,9 @@ body.page-learnedge .btn-primary-dark:hover,
 body.page-learnedge .btn-primary-action:hover,
 body.page-learnedge .btn-nav-login:hover,
 body.page-learnedge .btn-primary-sm:hover,
-body.page-learnedge .btn-gold:hover {
+body.page-learnedge .btn-gold:hover,
+body.page-learnedge .btn-gold-sm:hover,
+body.page-learnedge .btn-gold-full:hover {
   background: var(--le-ink-hover);
   border-color: var(--le-ink-hover);
   border-bottom-color: var(--le-ink-hover);
@@ -3191,5 +3195,75 @@ body.page-learnedge .app-footer .footer-link-list a:hover {
 
 body.page-learnedge .app-footer .highlight-link {
   color: #ffffff !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   OD-5: LEARNEDGE ACROSS ALL PUBLIC PAGES (non-homepage rollout)
+   Extends the landing theme to the 16 Base pages + 5 SalesLayout pages.
+   Homepage non-regression: surface overrides above apply everywhere
+   `page-learnedge` is set (TabBar change on the homepage is intended);
+   the legacy blue/gold VARIABLE remap below is keyed on the extra
+   `le-legacy-remap` class, which only the non-homepage pages carry, so
+   the homepage keeps consuming the original variable values.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* TabBar joins the warm canvas. The component's scoped rule consumes
+   --glass-header-* (and its scoped selector would beat a plain
+   background override), so re-theme through the variables it reads. */
+body.page-learnedge .tab-bar {
+  --glass-header-bg: rgba(255, 253, 249, 0.92);
+  --glass-header-blur: blur(16px) saturate(160%);
+  --glass-header-border: rgba(234, 227, 216, 0.9);
+  box-shadow: 0 -2px 10px rgba(var(--le-ink-rgb), 0.04);
+}
+
+/* Legacy blue/gold tokens re-mapped to the LearnEdge palette for every
+   non-homepage page in scope. Page-scoped styles (`.x[data-astro-cid]`)
+   keep winning the cascade, but they consume these variables — so
+   re-pointing them here re-themes those selectors without editing each
+   page. Values are consumed by var(); nothing global changes. */
+body.page-learnedge.le-legacy-remap {
+  /* Electric blue family → ink accents + warm pastel washes. */
+  --color-tint: var(--le-ink);
+  --color-tint-hover: var(--le-ink-hover);
+  --color-tint-pressed: var(--le-ink);
+  --color-tint-light: var(--le-surface-hover);
+  --color-tint-rgb: var(--le-ink-rgb);
+  --color-tint-wash-soft: rgba(var(--le-ink-rgb), 0.035);
+  --color-tint-wash: rgba(var(--le-ink-rgb), 0.05);
+  --color-tint-wash-strong: rgba(var(--le-ink-rgb), 0.08);
+  --color-tint-hairline: var(--le-hairline);
+  --color-tint-border: var(--le-hairline-strong);
+  --color-tint-glow: rgba(var(--le-ink-rgb), 0.1);
+
+  /* Amber gold family → ink/neutral. Kills every var-driven amber
+     surface (kickers, badges, gradients) on the scoped pages. */
+  --color-accent-gold: var(--le-ink);
+  --color-gold: var(--le-ink);
+  --color-gold-hover: var(--le-ink-hover);
+  --color-gold-pressed: var(--le-ink);
+  --color-gold-surface: #ffffff;
+  --color-gold-border: var(--le-hairline);
+  --color-gold-text: var(--le-muted);
+
+  /* Action gradients → solid ink pills (consumed by scoped button rules). */
+  --gradient-blue-action: var(--le-ink);
+  --gradient-blue-action-hover: var(--le-ink-hover);
+  --gradient-blue-action-pressed: var(--le-ink);
+  --gradient-gold-type: var(--le-ink);
+  --color-feature-blue-ink: #ffffff;
+
+  /* Focus rings follow the ink accent. */
+  --color-focus-ring: 0 0 0 3px rgba(var(--le-ink-rgb), 0.18);
+}
+
+/* Footer newsletter focus ring: the shared Footer's scoped rule hardcodes
+   an amber glow; re-point it to ink on the pages in scope only (homepage
+   footer keeps its current look). Scoped selector `.newsletter-input-group
+   [data-astro-cid]` is 0,2,0 — this wins at 0,3,1. */
+body.page-learnedge.le-legacy-remap .app-footer .newsletter-input-group:focus-within {
+  border-color: var(--le-ink);
+  box-shadow: 0 0 0 3px rgba(var(--le-ink-rgb), 0.12);
 }
 

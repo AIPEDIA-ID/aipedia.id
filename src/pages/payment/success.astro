@@ -112,6 +112,7 @@ const current = statusConfig[status] || statusConfig.paid;
 ---
 
 <Base
+  bodyClass="page-learnedge le-legacy-remap"
   title={`${current.title} - AIPEDIA`}
   description={`Pembayaran ${current.title} berhasil. Akses materi Anda terbuka otomatis di dashboard AIPEDIA.`}
 >
@@ -199,7 +200,7 @@ const current = statusConfig[status] || statusConfig.paid;
     {
       status === "pending" && (
         <div class="next-step-box step-box-pending card mt-6 text-left p-4">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-[#b4820a] dark:text-[#f59e0b]">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--le-muted)]">
             Petunjuk Pembayaran:
           </h2>
           <p class="text-sm text-[var(--color-secondary-label)] mt-1.5 leading-relaxed">

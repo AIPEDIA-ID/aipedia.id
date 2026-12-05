@@ -21,7 +21,9 @@ const otherArticles = newsArticles
   .slice(0, 2);
 ---
 
-<Base title={`${article.title} - AIPEDIA`} description={article.excerpt}>
+<Base title={`${article.title} - AIPEDIA`} description={article.excerpt}
+  bodyClass="page-learnedge le-legacy-remap"
+>
   <div class="article-container">
     <!-- Back Navigation -->
     <a href="/news" class="back-link">
@@ -118,7 +120,7 @@ const otherArticles = newsArticles
             type="email"
             placeholder="Ketik email Anda..."
             required
-            class="px-4 py-2 text-sm bg-white border border-[#bcc0ca] rounded-full focus:outline-none focus:ring-2 focus:ring-[#f59e0b] flex-1"
+            class="px-4 py-2 text-sm bg-white border border-[#bcc0ca] rounded-full focus:outline-none focus:ring-2 focus:ring-[var(--le-ink)] flex-1"
           />
           <button type="submit" class="btn-gold btn-gold-sm">
             <span>Daftar</span>
