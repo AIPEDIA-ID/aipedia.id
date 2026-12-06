@@ -15,7 +15,9 @@ const formattedPrice = `Rp${price.toLocaleString("id-ID")}`;
 const bundleFormattedPrice = `Rp999.000`; // bundle-all-access, matches resources/catalog.yaml
 ---
 
-<SalesLayout title={copy.metaTitle} description={copy.metaDescription}>
+<SalesLayout title={copy.metaTitle} description={copy.metaDescription}
+  bodyClass="page-learnedge le-legacy-remap"
+>
   <SpecialistSalesPage
     assistant={assistant}
     copy={copy}

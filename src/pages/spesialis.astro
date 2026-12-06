@@ -36,6 +36,7 @@ const faqs = [
 ---
 
 <SalesLayout
+  bodyClass="page-learnedge le-legacy-remap"
   title="17+ AI Spesialis Bisnis Indonesia — AIPEDIA"
   description="Bantu bisnis Anda dengan 17 AI spesialis: Ads, Copywriting, Keuangan, Pajak, E-Commerce, hingga SOP Operasional. Kerja 24 jam, bayar sekali."
 >
@@ -274,9 +275,9 @@ const faqs = [
     padding: clamp(40px, 6vw, 68px) 20px clamp(42px, 6vw, 62px);
     border-radius: 30px;
     background:
-      radial-gradient(circle at 10% 20%, rgba(0, 113, 227, 0.08), transparent 45%),
-      radial-gradient(circle at 90% 80%, rgba(242, 201, 76, 0.12), transparent 45%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(247, 249, 252, 0.82) 100%);
+      radial-gradient(circle at 10% 20%, rgba(199, 216, 247, 0.35), transparent 45%),
+      radial-gradient(circle at 90% 80%, rgba(167, 232, 196, 0.28), transparent 45%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(250, 246, 239, 0.82) 100%);
     border: 1px solid rgba(0, 0, 0, 0.07);
     box-shadow:
       0 20px 48px rgba(17, 24, 39, 0.04),
@@ -295,7 +296,7 @@ const faqs = [
     width: 480px;
     height: 240px;
     border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(0, 113, 227, 0.12) 0%, rgba(242, 201, 76, 0.08) 60%, transparent 70%);
+    background: radial-gradient(ellipse, rgba(199, 216, 247, 0.3) 0%, rgba(247, 207, 224, 0.2) 60%, transparent 70%);
     filter: blur(40px);
     pointer-events: none;
   }
@@ -317,9 +318,9 @@ const faqs = [
     gap: 8px;
     padding: 6px 15px;
     border-radius: 999px;
-    background: rgba(0, 113, 227, 0.08);
-    border: 1px solid rgba(0, 113, 227, 0.18);
-    color: #0062c4;
+    background: rgba(var(--le-ink-rgb), 0.04);
+    border: 1px solid var(--le-hairline);
+    color: var(--le-muted);
     font-size: 0.72rem;
     font-weight: 750;
     letter-spacing: 0.06em;
@@ -333,7 +334,7 @@ const faqs = [
     height: 7px;
     border-radius: 50%;
     background: var(--color-tint);
-    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.25);
+    box-shadow: 0 0 0 3px rgba(var(--le-ink-rgb), 0.12);
     animation: pulse 2.2s infinite;
   }
 
@@ -354,9 +355,12 @@ const faqs = [
   }
 
   .hero-gradient {
-    background: linear-gradient(135deg, var(--color-tint) 0%, #005bb5 55%, #e53935 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    /* LearnEdge: the old blue→red text gradient flattens to ink. */
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: var(--le-ink);
+    color: var(--le-ink);
   }
 
   .hero-desc {
@@ -409,18 +413,19 @@ const faqs = [
     font-size: 0.92rem;
     font-weight: 750;
     text-decoration: none;
-    background: linear-gradient(180deg, var(--color-tint) 0%, var(--color-tint-hover) 44%, #005bb5 100%);
-    color: var(--color-surface);
+    background: var(--le-ink);
+    color: #ffffff;
     box-shadow:
-      0 4px 16px rgba(0, 113, 227, 0.35),
+      0 4px 16px rgba(var(--le-ink-rgb), 0.2),
       inset 0 1px 0.5px rgba(255, 255, 255, 0.5);
     transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s, opacity 0.2s;
   }
 
   .btn-primary-action:hover {
+    background: var(--le-ink-hover);
     transform: translateY(-2px);
     box-shadow:
-      0 8px 22px rgba(0, 113, 227, 0.45),
+      0 8px 22px rgba(var(--le-ink-rgb), 0.3),
       inset 0 1px 0.5px var(--color-surface);
   }
 
@@ -527,9 +532,9 @@ const faqs = [
     font-size: 0.68rem;
     font-weight: 750;
     letter-spacing: 0.08em;
-    color: var(--color-gold-text, #78350f);
-    background: rgba(245, 158, 11, 0.12);
-    border: 1px solid rgba(245, 158, 11, 0.25);
+    color: var(--le-muted);
+    background: rgba(var(--le-ink-rgb), 0.04);
+    border: 1px solid var(--le-hairline);
     padding: 4px 12px;
     border-radius: 999px;
     margin-bottom: 10px;
@@ -608,7 +613,7 @@ const faqs = [
     width: 46px;
     height: 46px;
     border-radius: 13px;
-    background: rgba(0, 113, 227, 0.09);
+    background: rgba(var(--le-ink-rgb), 0.05);
     color: var(--color-tint);
     display: flex;
     align-items: center;
@@ -673,8 +678,8 @@ const faqs = [
     border-radius: 28px;
     text-align: center;
     background:
-      radial-gradient(circle at 10% 90%, rgba(0, 113, 227, 0.22), transparent 45%),
-      radial-gradient(circle at 90% 10%, rgba(242, 201, 76, 0.18), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(167, 232, 196, 0.25), transparent 45%),
+      radial-gradient(circle at 90% 10%, rgba(247, 207, 224, 0.2), transparent 45%),
       linear-gradient(135deg, var(--color-label) 0%, var(--color-label) 100%);
     color: var(--color-surface);
     box-shadow: 0 24px 54px rgba(15, 23, 42, 0.18);

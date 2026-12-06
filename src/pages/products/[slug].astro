@@ -55,6 +55,7 @@ const discount = discountPct(product.price, product.originalPrice);
 ---
 
 <Base
+  bodyClass="page-learnedge le-legacy-remap"
   title={`${product.title} - AIPEDIA`}
   description={product.description}
   wide
@@ -455,7 +456,7 @@ const discount = discountPct(product.price, product.originalPrice);
   .sticky-buy-box :global(.action-block),
   .sticky-buy-box :global(.perks-checklist) { border-color: var(--color-dark-border) !important; }
   .sticky-buy-box :global(.perks-checklist ul) { color: #c7ced9; }
-  .discount-badge { padding: 3px 8px; border: 1px solid rgba(242,201,76,.3); border-radius: 999px; color: #2b1a00; background: linear-gradient(180deg,#ffe580,#f2c94c); font-size: .7rem; font-weight: 750; }
+  .discount-badge { padding: 3px 8px; border: 1px solid var(--le-ink); border-radius: 999px; color: #ffffff; background: var(--le-ink); font-size: .7rem; font-weight: 750; }
   @media (min-width: 900px) {
     .sticky-buy-box {
       position: sticky;

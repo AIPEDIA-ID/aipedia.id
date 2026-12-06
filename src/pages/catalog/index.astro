@@ -18,15 +18,17 @@ const { products, bundles } = await getCatalog();
 const featuredBundle =
   bundles.find((b) => b.slug === "bundle-all-access") || bundles[0];
 
-// Category art strip under the header; art matches the kept chibi-robot style.
-const categoryArt = [
-  { label: "LLM Prompt", slug: "llm-prompt", img: "/card-prompt-teks.webp" },
-  { label: "Visual Prompt", slug: "visual-prompt", img: "/card-prompt-visual.webp" },
-  { label: "Custom AI", slug: "custom-ai", img: "/card-skill-agent.webp" },
-  { label: "Tutorial", slug: "tutorial", img: "/card-tutorial.webp" },
-  { label: "Resource", slug: "resource", img: "/card-preset.webp" },
-  { label: "Founder Space", slug: "founder-space", img: "/card-preset.webp" },
-  { label: "Kursus", slug: "course", img: "/card-tutorial.webp" },
+// Category strip under the header: Notion-style pastel tiles, pure CSS —
+// the old chibi-robot illustrations stay untouched (their files are shared
+// with data-driven thumbnails on the homepage and app).
+const categoryTiles = [
+  { label: "LLM Prompt", slug: "llm-prompt", tint: "mint" },
+  { label: "Visual Prompt", slug: "visual-prompt", tint: "pink" },
+  { label: "Custom AI", slug: "custom-ai", tint: "blue" },
+  { label: "Tutorial", slug: "tutorial", tint: "mint" },
+  { label: "Resource", slug: "resource", tint: "pink" },
+  { label: "Founder Space", slug: "founder-space", tint: "blue" },
+  { label: "Kursus", slug: "course", tint: "mint" },
 ];
 
 // The unified multi-kind surface: every CatalogItem kind renders in one grid.
@@ -58,6 +60,7 @@ const totalPages = Math.max(1, Math.ceil(gridItems.length / PAGE_SIZE));
 ---
 
 <Base
+  bodyClass="page-learnedge le-legacy-remap"
   title="Katalog AI - AIPEDIA"
   description="Jelajahi katalog toolkit AI AIPEDIA: paket prompt, kursus, dan All-Access Pass siap pakai untuk bisnis, creator, dan UMKM."
   wide
@@ -73,19 +76,16 @@ const totalPages = Math.max(1, Math.ceil(gridItems.length / PAGE_SIZE));
     </div>
   </header>
 
-  <!-- Category Art Strip -->
+  <!-- Category Strip: Notion-style pastel tiles (pure CSS, no image assets) -->
   <nav class="catalog-category-art" aria-label="Kategori materi">
     {
-      categoryArt.map((cat) => (
-        <a href={`/library/${cat.slug}`} class="category-art-item">
-          <img
-            src={cat.img}
-            alt=""
-            width="120"
-            height="67"
-            loading="lazy"
-          />
-          <span>{cat.label}</span>
+      categoryTiles.map((cat) => (
+        <a
+          href={`/library/${cat.slug}`}
+          class={`category-tile category-tile-${cat.tint}`}
+        >
+          <span class="category-tile-dot" aria-hidden="true" />
+          {cat.label}
         </a>
       ))
     }
@@ -220,32 +220,40 @@ const totalPages = Math.max(1, Math.ceil(gridItems.length / PAGE_SIZE));
     gap: var(--space-3);
     margin-bottom: var(--space-4);
   }
-  .category-art-item {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
+  .category-tile {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--le-ink);
     text-decoration: none;
-    color: inherit;
+    border: 1px solid var(--le-hairline);
+    border-radius: 14px;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
   }
-  .category-art-item img {
-    width: 120px;
-    height: 67px;
-    object-fit: cover;
-    border: 1px solid var(--color-separator);
-    border-radius: var(--radius-md);
-    background: var(--color-card);
-    transition: transform 0.2s, box-shadow 0.2s;
+  .category-tile-mint {
+    background: rgba(167, 232, 196, 0.35);
   }
-  .category-art-item:hover img {
+  .category-tile-pink {
+    background: rgba(247, 207, 224, 0.4);
+  }
+  .category-tile-blue {
+    background: rgba(199, 216, 247, 0.4);
+  }
+  .category-tile-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--le-ink);
+    opacity: 0.75;
+  }
+  .category-tile:hover {
     transform: translateY(-2px);
-    box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.04),
-      0 4px 12px rgba(0, 0, 0, 0.03);
-  }
-  .category-art-item span {
-    color: var(--color-secondary-label);
-    font-size: var(--type-meta);
+    border-color: var(--le-hairline-strong);
+    box-shadow: 0 4px 12px rgba(var(--le-ink-rgb), 0.08);
   }
   .catalog-featured {
     margin-bottom: var(--space-section);
@@ -298,9 +306,9 @@ const totalPages = Math.max(1, Math.ceil(gridItems.length / PAGE_SIZE));
     border-color: var(--color-tint-border);
   }
   .catalog-chip.active {
-    color: var(--color-tint);
-    background: var(--color-tint-wash);
-    border-color: var(--color-tint-border);
+    color: #ffffff;
+    background: var(--le-ink);
+    border-color: var(--le-ink);
     font-weight: 600;
   }
 </style>
