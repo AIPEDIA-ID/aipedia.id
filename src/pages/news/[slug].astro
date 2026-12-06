@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AppArtwork from "../../components/AppArtwork.astro";
 import Card from "../../components/Card.astro";
 import { newsArticles } from "../../data/news";
 
@@ -71,7 +72,7 @@ const otherArticles = newsArticles
 
     <!-- Hero Image -->
     <div class="article-cover card">
-      <img src={article.thumbnail} alt={article.title} />
+      <AppArtwork src={article.thumbnail} alt={article.title} />
     </div>
 
     <!-- Article Body Content -->
@@ -143,7 +144,7 @@ const otherArticles = newsArticles
                 class="related-card card p-4 flex gap-3.5 no-underline text-inherit group"
               >
                 <div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-[var(--color-background)]">
-                  <img
+                  <AppArtwork
                     src={rel.thumbnail}
                     alt={rel.title}
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform"

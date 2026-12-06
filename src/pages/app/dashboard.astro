@@ -35,7 +35,7 @@ const categories = [
   activeNav="dashboard"
   user={user}
 >
-  <div class="w-full space-y-8">
+  <div class="workspace-content">
     <!-- Clean Workspace Header -->
     <header
       class="workspace-header flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2"
@@ -52,7 +52,7 @@ const categories = [
         </p>
       </div>
 
-      <div class="flex items-center gap-3 shrink-0">
+      <div class="workspace-actions">
         {membership && membershipStatusView ? (
           <a
             href="/app/account"
@@ -74,10 +74,10 @@ const categories = [
         ) : (
           <a
             href="/app/account#membership"
-            class="px-3 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#ffe580] to-[#f2c94c] text-[#3d2700] border border-[#f2c94c]/40 shadow-xs hover:opacity-90 transition-opacity"
+            class="btn-secondary-sm membership-upgrade"
             data-membership-chip="none"
           >
-            👑 Buka All-Access
+            Buka All-Access
           </a>
         )}
         <div
@@ -108,7 +108,7 @@ const categories = [
           class="macos-search-field w-full pl-11 pr-24 py-3 text-sm rounded-xl focus:outline-none placeholder:text-[var(--color-tertiary-label)]"
         />
         <div
-          class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 text-xs text-[var(--color-tertiary-label)] font-mono"
+          class="workspace-search-shortcut absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 text-xs text-[var(--color-tertiary-label)] font-mono"
         >
           <span
             class="px-2 py-0.5 rounded-md bg-[var(--color-fill)] border border-[var(--color-separator)]"

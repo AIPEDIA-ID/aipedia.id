@@ -15,7 +15,10 @@ const handler: APIRoute = async ({ cookies, url, redirect }) => {
   }
 
   createMockSession(cookies);
-  const target = url.searchParams.get('redirect') || '/dashboard';
+  const requested = url.searchParams.get('redirect') || '/app/dashboard';
+  const target = requested.startsWith('/') && !requested.startsWith('//') && !/[\\\u0000-\u0020\u007f]/.test(requested)
+    ? requested
+    : '/app/dashboard';
   return redirect(target, 302);
 };
 

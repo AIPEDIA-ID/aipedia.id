@@ -9,6 +9,7 @@ import {
 import { isMockBypassActive } from "../src/lib/data/server";
 import { GET as meHandler } from "../src/pages/api/auth/me";
 import { GET as mockToggleHandler } from "../src/pages/api/auth/mock-toggle";
+import { GET as mockLoginGet, POST as mockLoginPost } from "../src/pages/api/auth/mock-login";
 import { AUTH_CONFIG, isProductionRuntime } from "../src/config/auth";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
@@ -171,6 +172,55 @@ describe("Authentication & Session Logic (src/lib/auth)", () => {
       expect(data.user?.email).toBe("demo@aipedia.id");
       expect(data.grants.length).toBeGreaterThan(0);
     });
+  });
+});
+
+describe("Development login", () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+    vi.mocked(isProductionRuntime).mockReturnValue(false);
+  });
+
+  it("creates a demo session and redirects to the member dashboard", async () => {
+    const cookies = createMockCookies();
+    const response = await mockLoginPost(createRouteContext(cookies, "http://localhost/api/auth/mock-login"));
+
+    expect(response.status).toBe(302);
+    expect(response.headers.get("Location")).toBe("/app/dashboard");
+    expect(cookies.get(SESSION_COOKIE_NAME)?.value).toBe("mock_session_demo");
+  });
+
+  it("preserves a local redirect path and query", async () => {
+    const response = await mockLoginPost(createRouteContext(
+      createMockCookies(),
+      "http://localhost/api/auth/mock-login?redirect=%2Fapp%2Flibrary%3Fcategory%3Dcourse",
+    ));
+
+    expect(response.headers.get("Location")).toBe("/app/library?category=course");
+  });
+
+  it.each([
+    "https://example.com",
+    "//example.com",
+    "/\\\\example.com",
+    "/\n/example.com",
+    "javascript:alert(1)",
+  ])("rejects unsafe redirect %j", async (target) => {
+    const response = await mockLoginPost(createRouteContext(
+      createMockCookies(),
+      `http://localhost/api/auth/mock-login?redirect=${encodeURIComponent(target)}`,
+    ));
+
+    expect(response.headers.get("Location")).toBe("/app/dashboard");
+  });
+
+  it.each([mockLoginGet, mockLoginPost])("does not create a session in production", async (handler) => {
+    vi.mocked(isProductionRuntime).mockReturnValue(true);
+    const cookies = createMockCookies();
+    const response = await handler(createRouteContext(cookies, "http://localhost/api/auth/mock-login"));
+
+    expect(response.status).toBe(404);
+    expect(cookies.set).not.toHaveBeenCalled();
   });
 });
 

@@ -48,7 +48,7 @@ function isMobileTabActive(key: string): boolean {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
-  <body class="bg-[var(--color-background)] text-[var(--color-label)] antialiased font-sans">
+  <body class="page-learnedge le-legacy-remap workspace-page antialiased font-sans">
     <div class="dashboard-shell flex h-screen overflow-hidden">
       <!-- Desktop Sidebar (macOS style inset card) -->
       <aside id="dashboard-desktop-sidebar" class="dashboard-desktop-sidebar hidden md:flex shrink-0 p-3 h-full">
@@ -67,8 +67,8 @@ function isMobileTabActive(key: string): boolean {
       <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
         <!-- Mobile Header Bar (Apple Floating Island Glass) -->
         <header class="mobile-dashboard-header md:hidden p-3 shrink-0">
-          <div class="mobile-nav-island flex items-center justify-between px-4 py-2.5 rounded-full">
-            <div class="flex items-center gap-2.5">
+          <div class="mobile-nav-island workspace-topbar">
+            <div class="workspace-brand-group">
               <button
                 id="mobile-menu-btn"
                 type="button"
@@ -88,7 +88,8 @@ function isMobileTabActive(key: string): boolean {
 
             <a
               href={user ? "/app/account" : "/login"}
-              class="btn-secondary-sm py-1 px-3 text-xs"
+              class="workspace-user-link btn-secondary-sm"
+              aria-label={user ? `Akun ${user.name}` : "Masuk ke akun"}
             >
               <Icon name="user" size={13} />
               <span>{user ? user.name.split(" ")[0] : "Akun"}</span>

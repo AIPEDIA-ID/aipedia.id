@@ -1,6 +1,7 @@
 ---
 export const prerender = false;
 import Base from "../../layouts/Base.astro";
+import AppArtwork from "../../components/AppArtwork.astro";
 import Card from "../../components/Card.astro";
 import PlaceholderButton from "../../components/PlaceholderButton.astro";
 import {
@@ -81,7 +82,7 @@ const discount = discountPct(product.price, product.originalPrice);
         {
           product.thumbnail && (
             <div class="detail-image-box">
-              <img src={product.thumbnail} alt={product.title} />
+              <AppArtwork src={product.thumbnail} alt={product.title} />
               {product.badge && (
                 <span class="product-image-badge">{product.badge}</span>
               )}

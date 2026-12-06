@@ -1,0 +1,39 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "./Icon.astro";
+
+interface Props extends HTMLAttributes<"img"> {
+  src?: string | null;
+}
+
+const { src, alt = "", class: className, ...attributes } = Astro.props;
+const legacy = !src || /^\/(card-[^/]+\.webp|character\/|illustrations\/hero\.webp)/.test(src);
+const specialistIcons: Record<string, string> = {
+  mita: "preset", wita: "file-text", gita: "image", wilo: "preset",
+  fina: "briefcase", wanda: "users", teja: "file-text", sona: "newspaper",
+  loka: "grid", dany: "layers", beny: "compass", selo: "search",
+  hima: "compass", cisa: "users", viko: "video", lila: "video", prima: "library",
+};
+const specialistId = src?.match(/^\/character\/([^/.]+)\./)?.[1];
+const category = specialistId ? specialistIcons[specialistId] || "briefcase"
+  : src?.includes("visual") ? "image"
+  : src?.includes("tutorial") ? "book"
+  : src?.includes("konten") ? "newspaper"
+  : src?.includes("skill") || src?.includes("character/") ? "briefcase"
+  : src?.includes("preset") || src?.includes("hero") ? "layers"
+  : "file-text";
+const tone = category === "image" || category === "newspaper" ? "pink"
+  : category === "briefcase" || category === "layers" ? "blue" : "mint";
+---
+
+{legacy ? (
+  <div class:list={["app-artwork", className]} data-tone={tone} role={alt ? "img" : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : "true"}>
+    <div class="app-artwork-sheet">
+      <span class="app-artwork-symbol"><Icon name={category} size={40} strokeWidth={1.5} /></span>
+      <span class="app-artwork-line"></span>
+      <span class="app-artwork-line app-artwork-line-short"></span>
+    </div>
+  </div>
+) : (
+  <img src={src} alt={alt} class={className} {...attributes} />
+)}

@@ -1,6 +1,7 @@
 ---
 import ToolBadge from "../ToolBadge.astro";
 import Icon from "../Icon.astro";
+import AppArtwork from "../AppArtwork.astro";
 
 interface Props {
   resource: any;
@@ -34,10 +35,10 @@ const isPaid = isPro || data.access_level === "starter";
   <div
     class="relative bg-[var(--color-fill)] border-b border-[var(--border)] flex items-center justify-center aspect-video overflow-hidden"
   >
-    <img
+    <AppArtwork
       src={data.thumbnail || imgMap[category] || "/card-preset.webp"}
       alt={data.title}
-      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+      class="w-full h-full object-cover transition-transform duration-300"
       loading="lazy"
     />
 
@@ -62,7 +63,7 @@ const isPaid = isPro || data.access_level === "starter";
     </div>
   </div>
 
-  <div class="p-4 flex flex-col flex-1 gap-2">
+  <div class="resource-card-body flex flex-col flex-1 gap-2">
     <h3
       class="text-base font-semibold text-[var(--color-label)] leading-snug group-hover:text-[var(--color-tint)] transition-colors"
     >

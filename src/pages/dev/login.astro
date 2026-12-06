@@ -1,0 +1,39 @@
+---
+export const prerender = false;
+import Base from "../../layouts/Base.astro";
+import { isProductionRuntime } from "../../config/auth";
+import { getCurrentUser } from "../../lib/data";
+
+if (!import.meta.env.DEV || isProductionRuntime()) {
+  return new Response("Not found", { status: 404 });
+}
+
+Astro.response.headers.set("Cache-Control", "no-store");
+Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
+const user = await getCurrentUser(Astro.cookies);
+---
+
+<Base title="Development Login - AIPEDIA" bodyClass="page-learnedge le-legacy-remap" showFooter={false} user={user}>
+  <section class="dev-login" aria-labelledby="dev-login-title">
+    <div class="dev-login-card card">
+      <header>
+        <p class="dev-login-label">Development only</p>
+        <h1 id="dev-login-title">Development login</h1>
+        <p>Use the demo account to review member pages without Google OAuth or a database. This page is unavailable in production.</p>
+      </header>
+      <p class="dev-login-status" role="status">
+        {user ? `Signed in as ${user.name} (${user.email}).` : "Currently signed out."}
+      </p>
+      <form method="post" action="/api/auth/mock-login?redirect=/app/dashboard">
+        <button type="submit" class="btn-primary">Sign in to demo dashboard</button>
+      </form>
+      <nav class="dev-login-links" aria-label="Development destinations">
+        <a href="/app/dashboard">Dashboard</a>
+        <a href="/app/library">Resource library</a>
+        <a href="/app/my-library">My library</a>
+        <a href="/app/account">Account</a>
+      </nav>
+      <a href="/login" class="dev-login-return">Back to regular login</a>
+    </div>
+  </section>
+</Base>

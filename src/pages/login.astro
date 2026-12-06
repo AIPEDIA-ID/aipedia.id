@@ -8,7 +8,7 @@ const user = await getCurrentUser(Astro.cookies);
 const bypassActive = isMockBypassActive(Astro.cookies);
 const errorParam = Astro.url.searchParams.get("error");
 // Demo affordances (bypass banner, one-click demo login) exist only outside production.
-const showMockTools = !isProductionRuntime();
+const showMockTools = import.meta.env.DEV && !isProductionRuntime();
 ---
 
 <Base
@@ -75,10 +75,10 @@ const showMockTools = !isProductionRuntime();
       {showMockTools && (
         <!-- 1-Click Instant Demo Login (dev/preview only) -->
         <a
-          href="/api/auth/mock-login"
+          href="/dev/login"
           class="w-full py-2.5 px-4 rounded-full bg-[var(--le-ink)] hover:bg-[var(--le-ink-hover)] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-all"
         >
-          <span>⚡ Masuk Cepat (Akun Demo)</span>
+          <span>Login Development</span>
         </a>
       )}
 

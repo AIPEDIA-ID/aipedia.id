@@ -3,6 +3,7 @@ import SalesLayout from "../layouts/SalesLayout.astro";
 import Card from "../components/Card.astro";
 import SectionBand from "../components/SectionBand.astro";
 import Icon from "../components/Icon.astro";
+import FaqItem from "../components/FaqItem.astro";
 import { getCatalog, getResources } from "../lib/data";
 
 const { bundles } = await getCatalog();
@@ -71,7 +72,7 @@ function formatPrice(price: number): string {
 >
   {
     proBundle && (
-      <main class="sales-page">
+      <main class="sales-page page-stack">
         <section class="offer" aria-labelledby="offer-title">
           <div class="offer-copy">
             <span class="eyebrow">
@@ -171,14 +172,11 @@ function formatPrice(price: number): string {
             </h2>
           </div>
           <div class="use-case-grid">
-            {useCases.map(({ title, fallback, resource }, index) => (
+            {useCases.map(({ title, fallback, resource }) => (
               <a
                 class="use-case"
                 href={resource ? `/r/${resource.id}` : "/library"}
               >
-                <span class={`use-case-number tone-${index + 1}`}>
-                  0{index + 1}
-                </span>
                 <strong>{title}</strong>
                 <span class="use-case-example">
                   {resource?.title || fallback}
@@ -219,36 +217,18 @@ function formatPrice(price: number): string {
             <h2 id="faq-title">Pertanyaan yang sering ditanyakan</h2>
           </div>
           <div class="faq-list">
-            <details>
-              <>
-                <summary>Apakah materi bisa langsung dipakai?</summary>
-                <p>
-                  Materi dirancang sebagai titik awal. Sesuaikan detail prompt
-                  dengan produk, pelanggan, dan konteks usahamu sebelum
-                  digunakan di AI tool.
-                </p>
-              </>
-            </details>
-            <details>
-              <>
-                <summary>Apakah pembayaran berlangganan?</summary>
-                <p>
-                  Tidak. Pro Bundle dibayar satu kali. Tidak ada tagihan bulanan
-                  untuk akses materi AIPEDIA.
-                </p>
-              </>
-            </details>
-            <details>
-              <>
-                <summary>
-                  Apakah sudah termasuk langganan ChatGPT atau tools AI lain?
-                </summary>
-                <p>
-                  Belum. Bundle ini berisi materi AIPEDIA. Langganan ChatGPT,
-                  Claude, Midjourney, atau layanan AI lain dibayar terpisah.
-                </p>
-              </>
-            </details>
+            <FaqItem
+              q="Apakah materi bisa langsung dipakai?"
+              a="Materi dirancang sebagai titik awal. Sesuaikan detail prompt dengan produk, pelanggan, dan konteks usahamu sebelum digunakan di AI tool."
+            />
+            <FaqItem
+              q="Apakah pembayaran berlangganan?"
+              a="Tidak. Pro Bundle dibayar satu kali. Tidak ada tagihan bulanan untuk akses materi AIPEDIA."
+            />
+            <FaqItem
+              q="Apakah sudah termasuk langganan ChatGPT atau tools AI lain?"
+              a="Belum. Bundle ini berisi materi AIPEDIA. Langganan ChatGPT, Claude, Midjourney, atau layanan AI lain dibayar terpisah."
+            />
           </div>
           <a class="btn-gold faq-cta" href="#checkout">
             <span>Lihat harga & dapatkan akses</span>
@@ -514,7 +494,7 @@ function formatPrice(price: number): string {
   }
   #pro-checkout-form button {
     width: 100%;
-    min-height: 46px;
+    min-height: var(--ui-control-height);
     justify-content: center;
     margin-top: 2px;
   }
@@ -689,41 +669,6 @@ function formatPrice(price: number): string {
   }
   .faq-list {
     max-width: 760px;
-    border-top: 1px solid var(--color-separator);
-  }
-  .faq-list details {
-    border-bottom: 1px solid var(--color-separator);
-  }
-  .faq-list summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 15px 2px;
-    color: var(--color-label);
-    cursor: pointer;
-    font-size: 0.9375rem;
-    font-weight: 650;
-    list-style: none;
-  }
-  .faq-list summary::-webkit-details-marker {
-    display: none;
-  }
-  .faq-list summary::after {
-    content: "+";
-    color: #777d87;
-    font-size: 1.1rem;
-    font-weight: 400;
-  }
-  .faq-list details[open] summary::after {
-    content: "−";
-  }
-  .faq-list details p {
-    max-width: 680px;
-    padding: 0 24px 15px 2px;
-    color: var(--color-secondary-label);
-    font-size: 0.875rem;
-    line-height: 1.6;
   }
   .faq-cta {
     margin-top: 20px;
