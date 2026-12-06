@@ -1,5 +1,5 @@
 ---
-import "../styles/tokens.css";
+import "../styles/index.css";
 import Header from "../components/Header.astro";
 import TabBar from "../components/TabBar.astro";
 import CheckoutHandler from "../components/CheckoutHandler.astro";
@@ -57,25 +57,6 @@ const currentPath = Astro.url.pathname;
     {showFooter && <Footer />}
     <TabBar currentPath={currentPath} user={user} />
     <CheckoutHandler defaultEmail={user?.email} />
-
-    <style>
-      .app-main {
-        max-width: 1024px;
-        margin: 0 auto;
-        padding: 16px;
-        padding-bottom: calc(72px + var(--safe-bottom));
-        min-height: 60vh;
-      }
-      .app-main.wide {
-        max-width: 1120px;
-      }
-      @media (min-width: 768px) {
-        .app-main {
-          padding: 32px 32px 40px;
-          padding-bottom: 40px;
-        }
-      }
-    </style>
 
     <script>
       // Demo form submission interceptor

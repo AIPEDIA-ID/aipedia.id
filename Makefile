@@ -37,7 +37,7 @@ web-dev: ## Start local Astro development server on http://localhost:4321
 web-build: ## Build production application bundle with Cloudflare Worker adapter
 	yarn build
 
-web-preview: ## Preview the production build locally
+web-preview: ## Run Astro preview (unsupported by the current Cloudflare adapter)
 	yarn preview
 
 web-clean: ## Remove build artifacts, Astro cache, and Vite caches
@@ -48,7 +48,7 @@ web-install: ## Install project dependencies via Yarn
 
 ##@ 🧪 Testing Suite (test-*)
 .PHONY: test test-run test-watch test-file
-test: test-run ## Run all 34 unit tests (default testing shortcut)
+test: test-run ## Run the full unit test suite (default testing shortcut)
 
 test-run: ## Run all unit tests (access, auth, checkout, webhook)
 	yarn test

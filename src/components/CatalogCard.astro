@@ -2,6 +2,7 @@
 import type { CatalogItem, CatalogItemKind } from "../lib/data";
 import { CATALOG_CATEGORY_LABELS } from "../lib/data";
 import Icon from "./Icon.astro";
+import AppArtwork from "./AppArtwork.astro";
 
 interface Props {
   item: CatalogItem;
@@ -65,7 +66,7 @@ const kindIcon = iconByKind[item.kind];
           <Icon name={kindIcon} size={26} />
         </div>
       ) : (
-        <img
+        <AppArtwork
           src={thumbnail}
           alt={item.title}
           loading="lazy"

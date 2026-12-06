@@ -1,5 +1,5 @@
 ---
-import "../styles/tokens.css";
+import "../styles/index.css";
 import BrandLogo from "../components/BrandLogo.astro";
 import CheckoutHandler from "../components/CheckoutHandler.astro";
 import HeadMeta from "../components/HeadMeta.astro";
@@ -42,9 +42,9 @@ const { title, description, ogImage = "/screenshots/hero.png", bodyClass = "" } 
 <style>
   /* Warm LearnEdge canvas with pastel washes + polkadot grid; the amber and
      blue blobs of the old theme become mint/pink/blue pastels. */
-  body { background-color: var(--le-canvas); background-image: radial-gradient(circle at 88% 10%,rgba(167,232,196,.14),transparent 33%),radial-gradient(circle at 8% 52%,rgba(199,216,247,.12),transparent 38%),radial-gradient(rgba(0,0,0,.026) 1px,transparent 1px); background-size: 100% 100%,100% 100%,24px 24px; background-attachment: fixed; color: var(--le-ink); }
+  body { background: var(--le-canvas); color: var(--le-ink); }
   .sales-header-wrap { position: relative; z-index: 2; display: flex; justify-content: center; padding: 12px 16px 8px; }
-  .sales-header { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 860px; height: 52px; padding: 0 12px 0 18px; border: 1px solid var(--le-hairline); border-radius: 999px; background: rgba(255,253,249,.88); box-shadow: 0 8px 24px rgba(20,20,19,.06),inset 0 1px #fff; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+  .sales-header { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: var(--layout-width-wide); height: 52px; padding: 0 12px 0 18px; border: 1px solid var(--le-hairline); border-radius: 999px; background: rgba(255,253,249,.88); box-shadow: 0 8px 24px rgba(20,20,19,.06),inset 0 1px #fff; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
   .sales-header > a:last-child { padding: 8px 14px; border: 1px solid var(--le-ink); border-bottom: 1px solid var(--le-ink); border-radius: 999px; color: #fff; background: var(--le-ink); box-shadow: 0 1px 2px rgba(var(--le-ink-rgb),0.12); font-size: .75rem; font-weight: 600; text-decoration: none; transition: background .15s ease, transform .15s ease; }
   .sales-header > a:last-child:hover { background: var(--le-ink-hover); border-color: var(--le-ink-hover); transform: translateY(-1px); }
   .sales-header > a:last-child span { margin-left: 3px; }

@@ -82,7 +82,7 @@ const initials = user
               class="dropdown-item"
               role="menuitem"
             >
-              <Icon name="layers" size={15} class="text-[#ff9500]" />
+              <Icon name="layers" size={15} class="text-[var(--color-secondary-label)]" />
               <span class="font-semibold">Koleksi Saya</span>
             </a>
             <a
@@ -160,22 +160,45 @@ const initials = user
 <script>
   function initUserMenu() {
     document.querySelectorAll<HTMLElement>("[data-user-menu]").forEach((menu) => {
+      if (menu.dataset.ready) return;
+      menu.dataset.ready = "true";
       const trigger = menu.querySelector<HTMLButtonElement>("[data-user-toggle]");
       const panel = menu.querySelector<HTMLElement>("[data-user-dropdown]");
 
-      function toggleMenu(e: Event) {
-        e.stopPropagation();
-        const isOpen = menu.classList.contains("open");
-        menu.classList.toggle("open");
-        trigger?.setAttribute("aria-expanded", String(!isOpen));
+      const items = () => [...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')];
+
+      function openMenu(last = false) {
+        menu.classList.add("open");
+        trigger?.setAttribute("aria-expanded", "true");
+        (last ? items().at(-1) : items()[0])?.focus();
       }
 
-      function closeMenu() {
+      function closeMenu(restoreFocus = false) {
+        const wasOpen = menu.classList.contains("open");
         menu.classList.remove("open");
         trigger?.setAttribute("aria-expanded", "false");
+        if (wasOpen && restoreFocus) trigger?.focus();
       }
 
-      trigger?.addEventListener("click", toggleMenu);
+      trigger?.addEventListener("click", () => menu.classList.contains("open") ? closeMenu() : openMenu());
+      trigger?.addEventListener("keydown", (event) => {
+        if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+        event.preventDefault();
+        openMenu(event.key === "ArrowUp");
+      });
+      panel?.addEventListener("keydown", (event) => {
+        const links = items();
+        const index = links.indexOf(document.activeElement as HTMLElement);
+        const target = event.key === "Home" ? 0 : event.key === "End" ? links.length - 1
+          : event.key === "ArrowDown" ? (index + 1) % links.length
+          : event.key === "ArrowUp" ? (index - 1 + links.length) % links.length : -1;
+        if (target < 0) return;
+        event.preventDefault();
+        links[target]?.focus();
+      });
+      menu.addEventListener("focusout", (event) => {
+        if (!menu.contains(event.relatedTarget as Node)) closeMenu();
+      });
 
       document.addEventListener("click", (e) => {
         if (!menu.contains(e.target as Node)) {
@@ -185,7 +208,7 @@ const initials = user
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
-          closeMenu();
+          closeMenu(true);
         }
       });
     });

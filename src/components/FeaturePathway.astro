@@ -1,4 +1,6 @@
 ---
+import AppArtwork from "./AppArtwork.astro";
+
 interface PathwayItem {
   step: string;
   title: string;
@@ -44,7 +46,7 @@ const {
     {items.map((item) => (
       <a class="pathway-card" href={item.href}>
         <div class="pathway-card-image">
-          <img src={item.image} alt="" loading="lazy" />
+          <AppArtwork src={item.image} alt="" loading="lazy" />
           {item.accessLabel && <span>{item.accessLabel}</span>}
         </div>
         <div class="pathway-card-copy">

@@ -13,7 +13,7 @@ import { services } from "../data/services";
   description="Layanan AI workflow, software development, software QA, web, dan SEO dari AIPEDIA."
   wide
 >
-  <div class="services-page">
+  <div class="services-page page-stack">
     <section class="services-intro page-intro">
       <span>LAYANAN</span>
       <h1>Butuh bantuan membangun solusi digital?</h1>
@@ -28,15 +28,6 @@ import { services } from "../data/services";
         eyebrow="LAYANAN"
         title="Mulai dari kebutuhan yang paling penting"
       />
-      <div class="services-illustration">
-        <img
-          src="/illustrations/services-band.webp"
-          alt="Ilustrasi tim asisten AI AIPEDIA mengerjakan layanan development, QA, web, dan SEO"
-          loading="lazy"
-          width="1200"
-          height="669"
-        />
-      </div>
       <div class="services-grid">
         {
           services.map((service) => (

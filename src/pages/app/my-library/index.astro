@@ -44,7 +44,7 @@ const ownedProducts = allCatalogItems.filter((item) => {
   activeNav="my-library"
   user={user}
 >
-  <div class="w-full space-y-8">
+  <div class="workspace-content">
     <!-- Ownership Hub Header -->
     <header class="ownership-header flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[var(--color-separator)]">
       <div>
@@ -53,8 +53,8 @@ const ownedProducts = allCatalogItems.filter((item) => {
             Ownership Hub
           </span>
           {hasAllAccess && (
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-[#ffe580] to-[#f2c94c] text-[#3d2700] border border-[#f2c94c]/40 shadow-xs">
-              👑 ALL-ACCESS PASS
+            <span class="workspace-badge">
+              All-Access
             </span>
           )}
         </div>
@@ -66,7 +66,7 @@ const ownedProducts = allCatalogItems.filter((item) => {
         </p>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="workspace-actions">
         <a href="/catalog" class="btn-secondary-sm text-xs py-1.5 px-3">
           <Icon name="grid" size={13} />
           <span>Buka Toko</span>
@@ -84,10 +84,10 @@ const ownedProducts = allCatalogItems.filter((item) => {
         <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1.5 max-w-xl">
             <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest text-[var(--color-accent-gold)]">
-              Membership Seumur Hidup Aktif
+              Akses koleksi aktif
             </span>
             <h2 class="text-lg sm:text-xl font-bold text-white">
-              Status VIP: Seluruh 100+ Materi & Kursus Terbuka Penuh
+              Materi dan kursus dalam koleksi siap dipakai
             </h2>
             <p class="text-xs sm:text-sm text-[#aeb7c5]">
               Anda memiliki hak akses tanpa batas ke seluruh direktori prompt, script SOP, file aset, dan video pembelajaran masa depan.

@@ -31,19 +31,19 @@ const featuredProducts = products.slice(0, 3);
 
 const pathwayItems = [
   {
-    step: "01 / PAHAMI",
+    step: "Pahami",
     title: "Kenali cara kerja AI",
     resource: resources.find((resource) => resource.id === "course/ai-for-beginners"),
     image: "/card-tutorial.webp",
   },
   {
-    step: "02 / COBA",
+    step: "Coba",
     title: "Mulai dari prompt yang jelas",
     resource: resources.find((resource) => resource.id === "tutorial/how-to-use-prompt"),
     image: "/card-prompt-teks.webp",
   },
   {
-    step: "03 / TERAPKAN",
+    step: "Terapkan",
     title: "Pakai untuk pemasaran",
     resource: resources.find((resource) => resource.id === "prompts/llm-prompt/copywriting-marketing/copy-ads-facebook-ig"),
     image: "/card-konten.webp",
@@ -98,9 +98,9 @@ const allAccessPrice = allAccessBundle
   title="AIPEDIA - Belajar & Terapkan AI untuk Bisnis"
   description="Platform prompt AI, SOP, dan playbook otomasi siap pakai untuk belajar dan menerapkan AI di bisnis Anda — beli lepas, akses selamanya."
   wide
-  bodyClass="page-learnedge"
+  bodyClass="page-learnedge le-legacy-remap"
 >
-  <div class="home-canvas">
+  <div class="home-canvas page-stack">
     <!-- 1. Hero: 2-column, copy + rating badge on the left, illustration right -->
     <section class="hero">
       <div class="hero-grid">
@@ -172,18 +172,6 @@ const allAccessPrice = allAccessBundle
     </section>
 
     <!-- 3. Illustration ticker: decorative sticker marquee -->
-    <section class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        {
-          [0, 1].map(() => (
-            <div class="ticker-group">
-              <img src="/illustrations/le-object-stickers.webp" alt="" loading="lazy" />
-              <img src="/illustrations/le-character-stickers.webp" alt="" loading="lazy" />
-            </div>
-          ))
-        }
-      </div>
-    </section>
 
     <!-- 4. Supported AI platforms (monochrome logo row) -->
     <section class="vendors" aria-label="Platform AI yang didukung">
@@ -201,7 +189,7 @@ const allAccessPrice = allAccessBundle
     <FeaturePathway
       class="section-container"
       title="Alur praktis: Belajar, Uji Coba, Eksekusi"
-      descripttion="Framework bertahap: pahami fundamental, uji coba prompt di sandbox, lalu scale eksekusi dengan toolkit profesional."
+      description="Framework bertahap: pahami fundamental, uji coba prompt di sandbox, lalu scale eksekusi dengan toolkit profesional."
       items={pathwayItems}
     />
 
@@ -284,12 +272,6 @@ const allAccessPrice = allAccessBundle
     <!-- 9. Closing CTA banner with illustration -->
     <section class="section-container">
       <div class="cta-banner">
-        <img
-          class="cta-banner-art"
-          src="/illustrations/le-journey-banner.webp"
-          alt="Ilustrasi Notion-style perjalanan belajar AI"
-          loading="lazy"
-        />
         <div class="cta-banner-copy">
           <span class="cta-banner-eyebrow">SIAP MENAIKKAN PRODUKTIVITAS?</span>
           <h2 class="cta-banner-title">Scale Workflow Bisnis Anda dengan AI</h2>
@@ -323,13 +305,13 @@ const allAccessPrice = allAccessBundle
   .hero-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: var(--space-layout-gap);
     align-items: center;
   }
   @media (min-width: 1024px) {
     .hero-grid {
       grid-template-columns: 1.1fr 1fr;
-      gap: 56px;
+      gap: var(--space-layout-gap);
     }
   }
 
@@ -341,10 +323,8 @@ const allAccessPrice = allAccessBundle
 
   .hero-eyebrow-chip {
     display: inline-flex;
-    padding: 0.3rem 0.85rem;
-    border-radius: 9999px;
-    background: #ffffff;
-    border: 1px solid var(--le-hairline);
+    padding: 0;
+    background: none;
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--le-muted);
@@ -352,7 +332,7 @@ const allAccessPrice = allAccessBundle
   }
 
   .hero-title {
-    font-size: clamp(2rem, 3.6vw, 2.85rem);
+    font-size: var(--le-hero-title);
     font-weight: 800;
     line-height: 1.22;
     letter-spacing: -0.035em;
@@ -387,11 +367,8 @@ const allAccessPrice = allAccessBundle
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 10px 16px;
-    background: #ffffff;
-    border: 1px solid var(--le-hairline);
-    border-radius: 9999px;
-    box-shadow: 0 1px 2px rgba(var(--le-ink-rgb), 0.04);
+    padding: 0;
+    flex-wrap: wrap;
   }
   .hero-rating-badge .stars {
     color: var(--le-ink);
@@ -417,7 +394,7 @@ const allAccessPrice = allAccessBundle
     max-width: 560px;
     height: auto;
     display: block;
-    border-radius: 24px;
+    border-radius: var(--le-card-radius);
   }
 
   /* ─── Standard Section Spacing & Layout ─── */
@@ -497,7 +474,7 @@ const allAccessPrice = allAccessBundle
     gap: 6px;
     min-height: 150px;
     padding: 24px;
-    border-radius: 20px;
+    border-radius: var(--le-card-radius);
     border: 1px solid var(--le-hairline);
     background: #ffffff;
     text-decoration: none;
@@ -505,16 +482,16 @@ const allAccessPrice = allAccessBundle
     transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
   }
   .bento-cell:hover {
-    transform: translateY(-3px);
+    transform: none;
     border-color: var(--le-hairline-strong);
-    box-shadow: var(--shadow-card-hover);
+    box-shadow: var(--le-card-shadow);
   }
 
   /* Soft pastel washes per cell (decor, non-interactive). */
-  .bento-cat-0 { background: linear-gradient(160deg, #ffffff 55%, rgba(199, 216, 247, 0.55) 100%); }
-  .bento-cat-1 { background: linear-gradient(160deg, #ffffff 55%, rgba(167, 232, 196, 0.5) 100%); }
-  .bento-cat-2 { background: linear-gradient(160deg, #ffffff 55%, rgba(247, 207, 224, 0.5) 100%); }
-  .bento-cat-3 { background: linear-gradient(160deg, #ffffff 55%, rgba(199, 216, 247, 0.4) 100%); }
+  .bento-cat-0 { background: var(--artwork-blue); }
+  .bento-cat-1 { background: var(--artwork-mint); }
+  .bento-cat-2 { background: var(--artwork-pink); }
+  .bento-cat-3 { background: var(--artwork-blue); }
 
   .bento-cat-label {
     font-size: 1.0625rem;
@@ -579,36 +556,6 @@ const allAccessPrice = allAccessBundle
   }
 
   /* ─── Illustration ticker ─── */
-  .ticker {
-    overflow: hidden;
-    margin-bottom: var(--space-section);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  }
-  .ticker-track {
-    display: flex;
-    width: max-content;
-    animation: le-ticker 36s linear infinite;
-  }
-  .ticker-group {
-    display: flex;
-    align-items: center;
-    flex: none;
-  }
-  .ticker-group img {
-    height: 150px;
-    width: auto;
-    flex: none;
-  }
-  @keyframes le-ticker {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ticker-track {
-      animation: none;
-    }
-  }
 
   /* ─── Vendor logo row (monochrome) ─── */
   .vendors {
@@ -664,7 +611,7 @@ const allAccessPrice = allAccessBundle
     flex-direction: column;
     gap: 10px;
     padding: 24px;
-    border-radius: 20px;
+    border-radius: var(--le-card-radius);
     background: var(--le-ink);
     border: 1px solid var(--le-ink);
     color: #ffffff;
@@ -674,7 +621,7 @@ const allAccessPrice = allAccessBundle
   }
   .all-access-card:hover {
     background: var(--le-ink-hover);
-    transform: translateY(-3px);
+    transform: none;
   }
   .all-access-title {
     font-size: 1.0625rem;
@@ -700,13 +647,13 @@ const allAccessPrice = allAccessBundle
   .orbit-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: var(--space-layout-gap);
     align-items: center;
   }
   @media (min-width: 1024px) {
     .orbit-grid {
       grid-template-columns: 1fr 1fr;
-      gap: 56px;
+      gap: var(--space-layout-gap);
     }
   }
 
@@ -717,11 +664,9 @@ const allAccessPrice = allAccessBundle
     aspect-ratio: 1;
     max-width: 420px;
     margin: 0 auto;
-    border-radius: 9999px;
+    border-radius: var(--le-card-radius);
     overflow: hidden;
-    border: 1px solid var(--le-hairline);
-    box-shadow: var(--shadow-card);
-    background: #ffffff;
+    background: var(--card);
   }
   .orbit-frame img {
     width: 100%;
@@ -773,22 +718,15 @@ const allAccessPrice = allAccessBundle
     padding: 32px 24px;
     background: #ffffff;
     border: 1px solid var(--le-hairline);
-    border-radius: 24px;
+    border-radius: var(--le-card-radius);
     box-shadow: var(--shadow-card);
     overflow: hidden;
   }
   @media (min-width: 860px) {
     .cta-banner {
-      grid-template-columns: 1.1fr 1fr;
-      padding: 40px 48px;
+      grid-template-columns: 1fr;
+      padding: var(--space-feature-panel);
     }
-  }
-
-  .cta-banner-art {
-    width: 100%;
-    height: auto;
-    border-radius: 16px;
-    display: block;
   }
 
   .cta-banner-copy {
@@ -832,7 +770,6 @@ const allAccessPrice = allAccessBundle
 
   @media (max-width: 639px) {
     .hero { padding: 24px 0 16px; }
-    .ticker-group img { height: 96px; }
     .cta-banner { padding: 24px 20px; }
   }
 </style>

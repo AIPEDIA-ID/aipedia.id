@@ -16,13 +16,13 @@ const { activeNav = "", mobile = false, user = null } = Astro.props;
 ---
 
 <aside
-  class="sidebar-container flex flex-col h-full w-[260px] select-none text-[var(--color-label)]"
+  class="sidebar-container flex flex-col h-full w-[var(--sidebar-width)] select-none text-[var(--color-label)]"
 >
   <!-- Brand Logo & Header Controls -->
   <div class="sidebar-header flex items-center justify-between px-4 py-4 shrink-0 transition-all">
-    <a href="/" class="brand-logo-link flex items-center gap-2 group select-none no-underline" aria-label="AIPEDIA Beranda">
+    <div class="brand-logo-link flex items-center gap-2 group select-none no-underline">
       <BrandLogo size="md" />
-    </a>
+    </div>
 
     <div class="flex items-center gap-1 shrink-0">
       {

@@ -79,7 +79,8 @@ Whenever adding, updating, or debugging an AI Specialist (pricing, name, tier, t
 
 ### Root Files
 - `AGENTS.md` — Core behavioral rules for agents (Architecture separation & language convention). Keep lean.
-- `.agents/` — Agent tooling, skills (`apple-hig`, `liquid-glass`), rules (`language.md`), and this `INDEX.md`.
+- `.agents/` — Existing agent tooling, reference skills (`apple-hig`, `liquid-glass`), rules (`language.md`), and this `INDEX.md`.
+- `.devin/skills/ui-style-guide/` — UI update skill pointing to the canonical guide in `_docs/STYLE_GUIDE.md`.
 - `astro.config.mjs` — Astro build configuration (Vite plugins, Tailwind integration).
 - `tailwind.config.mjs` — Tailwind CSS token mappings and theme extensions.
 - `package.json` — Dependencies (Astro, Tailwind, Vitest, Lucide, Supabase).
@@ -113,8 +114,10 @@ Whenever adding, updating, or debugging an AI Specialist (pricing, name, tier, t
 
 ### `src/` — Web Application (Mandatory English Code)
 - `src/styles/`
-  - `tokens.css` — **SSOT for Apple HIG Design System**: tactile buttons, cards, chips, badges, dropdowns, pagination, scrollbars, and semantic CSS variables.
-  - `global.css` — Base typography, CSS resets, and Tailwind directives.
+  - `tokens.css` — Design values, Tailwind mappings, and scoped theme aliases.
+  - `index.css` — Single global CSS entry point imported by shared layouts.
+  - `ui.css` — Active shared presentation, layout patterns, and reduced-motion policy.
+  - `legacy.css` — Frozen compatibility styles; not a source for new design patterns.
 - `src/pages/`
   - `index.astro` — Public homepage (Hero conversion, live workflow demo, bundle showcase, testimonials).
   - `catalog/` & `catalog.astro` — Filterable product catalog with pagination.
@@ -127,7 +130,8 @@ Whenever adding, updating, or debugging an AI Specialist (pricing, name, tier, t
 - `src/components/`
   - `nav/` — `Navbar.astro`, `NavLinks.astro`, `UserMenu.astro`.
   - `sidebar/` — `SidebarNav.astro`, `SidebarPromo.astro`, `SidebarUser.astro`.
-  - `cards/` — `CourseCard.astro`, `StandardCard.astro`, `PromptImageCard.astro`, `SpecialistCard.astro`, `ProductCard.astro`.
+  - `cards/` — `CourseCard.astro`, `StandardCard.astro`, `PromptImageCard.astro`.
+  - `CatalogCard.astro`, `ProductCard.astro`, `SpecialistCard.astro`, `FolderCard.astro` — Domain-specific shared cards.
   - `Pagination.astro` — Centralized tactile pagination component.
   - `ToolBadge.astro` — Platform integration pill badge with SVG vendor icons.
   - `PlatformGrid.astro` — Supported vendor/tool logo grid.
@@ -140,7 +144,7 @@ Whenever adding, updating, or debugging an AI Specialist (pricing, name, tier, t
   - `resources.ts` — Free and premium resource library database.
   - `news.ts` — AI industry updates and editorial articles.
 - `src/layouts/`
-  - `Base.astro` — Root HTML shell with SEO meta tags, fonts, and dark mode base.
+  - `Base.astro` — Public HTML shell with SEO metadata, shared theme, and centralized content gutters.
   - `DashboardLayout.astro` — App workspace layout with collapsible sidebar and topbar.
   - `SalesLayout.astro` — Focused, distraction-free landing page layout for single-product sales.
 - `src/lib/`
@@ -157,33 +161,19 @@ Whenever adding, updating, or debugging an AI Specialist (pricing, name, tier, t
 
 ---
 
-## 5. Design System SSOT (`src/styles/tokens.css`)
+## 5. UI System & Update Playbook
 
-All interface components adhere to **Apple Human Interface Guidelines (HIG)** with **Tactile / Liquid Glass** aesthetics.
+Read the [canonical UI style guide](../_docs/STYLE_GUIDE.md) before changing public, sales, or member interfaces. It contains the component map, ownership rules, update prompt, and verification checklist; keep that specification centralized.
 
-### Key CSS Token Classes
-- **Tactile Buttons:**
-  - `.btn-tactile-primary` — Apple-style embossed blue button with top highlight reflection and bottom bevel shadow.
-  - `.btn-tactile-secondary` — Frosted neutral glass button with tactile pressed state.
-  - `.btn-tactile-gold` — High-impact gold accent for checkout/PRO tiers.
-- **Tactile Cards:**
-  - `.card-tactile` — Surface card with subtle border `rgba(255,255,255,0.08)`, frosted background, and elevation hover.
-- **Capsule Chips & Pills:**
-  - `.chip-tactile` — Mac OS Finder-style tactile pill for categories and filters.
-  - `.pagination-btn`, `.pagination-page-pill` — Standardized pagination buttons.
-- **Inputs & Search:**
-  - `.input-recessed` — Sunken/recessed inner shadow input field.
-- **Section Spacing Standards (Homepage & Landings):**
-  - Section vertical margin: `--space-section: clamp(3rem, 5vw, 4.25rem)`.
-  - Section heading margin bottom: `--space-section-heading: 1.25rem`.
-  - Grid card gap: `--space-card-grid: 1.25rem`.
-  - Always clean up last section margin: `.section-container:last-child { margin-bottom: 0; }`.
+Design values and scoped aliases live in `src/styles/tokens.css`. Layouts load `src/styles/index.css`, which preserves the order of Tailwind, tokens, compatibility styles, and active shared presentation. The `ui-style-guide` skill lives in `.devin/skills/ui-style-guide/SKILL.md`.
+
+The current direction is neutral and LearnEdge-inspired, not glossy/tactile Liquid Glass. Historical class names and compatibility comments do not define new UI patterns. Do not copy legacy decoration or create another page-specific palette.
 
 ---
 
 ## 6. CLI Commands & Automation Cheatsheet
 
-A top-level [`Makefile`](file:///Users/aji/Projects/aipedia.id/Makefile) acts as the **single official entrypoint** for all actions, organized by domain namespaces:
+A top-level [`Makefile`](../Makefile) acts as the **single official entrypoint** for all actions, organized by domain namespaces:
 
 ```bash
 # 📖 General
@@ -192,11 +182,11 @@ make help                    # Display command matrix and descriptions
 # 🌐 Web App (web-*)
 make web-dev                 # Start Astro dev server on http://localhost:4321
 make web-build               # Build Cloudflare Worker production bundle
-make web-preview             # Preview production build locally
+make web-preview             # Unsupported by the current Cloudflare adapter
 make web-clean               # Clean dist/, .astro/, and Vite caches
 
 # 🧪 Testing (test-*)
-make test                    # Run all 34 Vitest unit tests (alias: make test-run)
+make test                    # Run the full Vitest suite (alias: make test-run)
 make test-watch              # Run tests in interactive watch mode
 make test-file FILE=<path>   # Run single test (e.g. make test-file FILE=test/checkout.test.ts)
 

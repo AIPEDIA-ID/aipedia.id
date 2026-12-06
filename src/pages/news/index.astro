@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AppArtwork from "../../components/AppArtwork.astro";
 import SegmentedControl from "../../components/SegmentedControl.astro";
 import Icon from "../../components/Icon.astro";
 import { newsArticles } from "../../data/news";
@@ -37,7 +38,7 @@ const otherArticles = newsArticles.slice(1);
       <article class="featured-card card overflow-hidden group">
         <a href={`/news/${featuredArticle.slug}`} class="featured-link">
           <div class="featured-media">
-            <img
+            <AppArtwork
               src={featuredArticle.thumbnail}
               alt={featuredArticle.title}
               loading="eager"
@@ -109,7 +110,7 @@ const otherArticles = newsArticles.slice(1);
         <article class="news-card card group">
           <a href={`/news/${article.slug}`} class="news-card-link">
             <div class="news-card-image">
-              <img src={article.thumbnail} alt={article.title} loading="lazy" />
+              <AppArtwork src={article.thumbnail} alt={article.title} loading="lazy" />
               {article.badge && (
                 <span class="news-card-badge badge-gold">{article.badge}</span>
               )}

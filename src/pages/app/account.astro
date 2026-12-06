@@ -51,10 +51,10 @@ function formatPrice(price: number): string {
   user={user}
 >
   {user ? (
-    <div class="max-w-4xl mx-auto space-y-8">
+    <div class="workspace-content account-content">
       {showMockTools && (
         <!-- Dev / Mock Access Control Banner -->
-        <div class="flex items-center justify-between p-3.5 rounded-xl border border-[var(--color-separator)] bg-[var(--color-fill)] text-xs">
+        <div class="account-dev-tools">
           <div class="flex items-center gap-2">
             <span class={`inline-block w-2.5 h-2.5 rounded-full ${bypassActive ? 'bg-[#34c759]' : 'bg-[#ff9500]'}`}></span>
             <span class="font-medium text-[var(--color-label)]">
@@ -79,12 +79,12 @@ function formatPrice(price: number): string {
 
       <!-- Profile Card (Apple Liquid Glass Inset) -->
       <div id="profile" class="apple-card p-6 flex items-center gap-5">
-        <div class="w-16 h-16 rounded-full bg-gradient-to-b from-[#0077ed] to-[#005fb8] border border-[#0052a3] flex items-center justify-center text-white text-xl font-bold shrink-0 shadow-sm">
+        <div class="profile-avatar w-16 h-16 rounded-full flex items-center justify-center text-xl font-semibold shrink-0">
           {user.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase()}
         </div>
         <div class="flex-1 min-w-0">
-          <h2 class="text-lg font-bold text-[var(--color-label)] truncate">{user.name}</h2>
-          <p class="text-sm text-[var(--color-secondary-label)] truncate">{user.email}</p>
+          <h2 class="text-lg font-bold text-[var(--color-label)]">{user.name}</h2>
+          <p class="profile-email text-sm text-[var(--color-secondary-label)]">{user.email}</p>
         </div>
         <a href="/catalog" class="btn-secondary-sm text-xs py-2 px-3">
           <span>Katalog Toko &rarr;</span>

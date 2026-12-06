@@ -1,14 +1,13 @@
 ---
 export const prerender = false;
 import Base from "../layouts/Base.astro";
-import { getCurrentUser, isMockBypassActive } from "../lib/data";
+import { getCurrentUser } from "../lib/data";
 import { isProductionRuntime } from "../config/auth";
 
 const user = await getCurrentUser(Astro.cookies);
-const bypassActive = isMockBypassActive(Astro.cookies);
 const errorParam = Astro.url.searchParams.get("error");
 // Demo affordances (bypass banner, one-click demo login) exist only outside production.
-const showMockTools = !isProductionRuntime();
+const showMockTools = import.meta.env.DEV && !isProductionRuntime();
 ---
 
 <Base
@@ -22,28 +21,6 @@ const showMockTools = !isProductionRuntime();
       {errorParam === "google_not_configured" && (
         <div class="p-3.5 rounded-xl border border-[rgba(239,68,68,0.3)] bg-[rgba(239,68,68,0.1)] text-xs text-[#f87171] leading-relaxed">
           Google OAuth belum dikonfigurasi di file <code>.env</code> server. Tambahkan <strong>GOOGLE_CLIENT_ID</strong> dan <strong>GOOGLE_CLIENT_SECRET</strong>, lalu coba lagi.
-        </div>
-      )}
-      {showMockTools && (
-        <!-- Mock Bypass Quick Switcher Banner -->
-        <div class="p-3.5 rounded-xl border border-[var(--color-separator)] bg-[var(--color-fill)] text-xs flex flex-col gap-2">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 font-medium text-[var(--color-label)]">
-              <span class={`w-2 h-2 rounded-full ${bypassActive ? 'bg-[#34c759]' : 'bg-[#ff9500]'}`}></span>
-              <span>Akses Bebas: <strong>{bypassActive ? 'AKTIF' : 'NONAKTIF'}</strong></span>
-            </div>
-            <a
-              href={`/api/auth/mock-toggle?enable=${bypassActive ? 'false' : 'true'}`}
-              class="text-[var(--color-tint)] font-semibold hover:underline"
-            >
-              {bypassActive ? 'Matikan' : 'Aktifkan'}
-            </a>
-          </div>
-          <p class="text-[var(--color-secondary-label)] text-[11px] leading-relaxed">
-            {bypassActive 
-              ? 'Anda bisa membuka semua materi tanpa login. Matikan untuk menguji pembatasan akses.' 
-              : 'Halaman materi & akun memerlukan login. Klik "Aktifkan" untuk membuka semua tanpa login.'}
-          </p>
         </div>
       )}
 
@@ -75,10 +52,10 @@ const showMockTools = !isProductionRuntime();
       {showMockTools && (
         <!-- 1-Click Instant Demo Login (dev/preview only) -->
         <a
-          href="/api/auth/mock-login"
+          href="/dev/login"
           class="w-full py-2.5 px-4 rounded-full bg-[var(--le-ink)] hover:bg-[var(--le-ink-hover)] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-all"
         >
-          <span>⚡ Masuk Cepat (Akun Demo)</span>
+          <span>Login Development</span>
         </a>
       )}
 

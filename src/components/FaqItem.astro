@@ -41,7 +41,7 @@ const { q, a, open = false, class: className = "" } = Astro.props;
     border-color: var(--card-border-hover);
   }
   .faq-chevron {
-    transition: transform 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+    transition: transform var(--motion-disclosure) var(--ease-standard);
   }
   .faq-item[open] .faq-chevron {
     transform: rotate(90deg);

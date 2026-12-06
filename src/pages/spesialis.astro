@@ -40,9 +40,9 @@ const faqs = [
   title="17+ AI Spesialis Bisnis Indonesia — AIPEDIA"
   description="Bantu bisnis Anda dengan 17 AI spesialis: Ads, Copywriting, Keuangan, Pajak, E-Commerce, hingga SOP Operasional. Kerja 24 jam, bayar sekali."
 >
-  <main class="spesialis-page">
+  <main class="spesialis-page page-stack">
     <!-- Hero Section -->
-    <section class="hero-section" aria-labelledby="hero-title">
+    <section class="hero-section specialist-hero" aria-labelledby="hero-title">
       <div class="hero-ambient-glow"></div>
       <div class="hero-glass-shine"></div>
 
@@ -76,21 +76,23 @@ const faqs = [
       </div>
 
       <!-- Quick Avatars Strip -->
-      <div class="specialist-strip">
-        <div class="strip-avatars">
-          {assistants.slice(0, 8).map((a) => (
-            <img
-              src={a.image}
-              alt={a.name}
-              class="strip-img"
-              title={`${a.name} — ${a.role}`}
-              loading="lazy"
-              onerror="this.style.display='none'"
-            />
+      <div class="specialist-parade" data-specialist-parade>
+        <div class="specialist-parade-rows" aria-hidden="true">
+          {[0, 6, 12].map((offset, row) => (
+            <div class="specialist-parade-row" data-direction={row === 1 ? "left" : "right"}>
+              <div class="specialist-parade-track">
+                {[0, 1].map(() => (
+                  <div class="specialist-parade-set">
+                    {[...assistants.slice(offset), ...assistants.slice(0, offset)].map((assistant) => (
+                      <img src={assistant.image} alt="" width="72" height="72" loading="lazy" decoding="async" />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
           ))}
-          <span class="strip-more">+9</span>
         </div>
-        <span class="strip-caption">17 spesialis siap mendampingi operasional & marketing harian bisnismu</span>
+        <button type="button" class="specialist-motion-toggle" aria-pressed="false">Jeda animasi</button>
       </div>
     </section>
 
@@ -220,7 +222,7 @@ const faqs = [
     </section>
 
     <!-- Closing Banner -->
-    <section class="closing-banner">
+    <section class="closing-banner inverse-surface">
       <div class="closing-ambient-glow"></div>
       <div class="closing-inner">
         <h2>Siap Punya 17 Asisten AI yang Bekerja untuk Bisnismu?</h2>
@@ -234,6 +236,15 @@ const faqs = [
 </SalesLayout>
 
 <script>
+  const parade = document.querySelector<HTMLElement>("[data-specialist-parade]");
+  const motionToggle = parade?.querySelector<HTMLButtonElement>(".specialist-motion-toggle");
+  motionToggle?.addEventListener("click", () => {
+    const paused = parade?.dataset.paused !== "true";
+    if (parade) parade.dataset.paused = String(paused);
+    motionToggle.setAttribute("aria-pressed", String(paused));
+    motionToggle.textContent = paused ? "Lanjutkan animasi" : "Jeda animasi";
+  });
+
   // Filter buttons interaction
   document.addEventListener("DOMContentLoaded", () => {
     const filterBtns = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
@@ -451,6 +462,55 @@ const faqs = [
     border-color: rgba(0, 0, 0, 0.2);
   }
 
+  .specialist-parade { min-width: 0; margin-top: var(--space-5); }
+  .specialist-parade-rows { display: grid; gap: var(--space-2); }
+  .specialist-parade-row { overflow: hidden; }
+  .specialist-parade-track {
+    display: flex;
+    width: max-content;
+    animation: specialist-parade-drift var(--motion-specialist-parade-alt) linear infinite;
+  }
+  .specialist-parade-row[data-direction="right"] .specialist-parade-track {
+    animation-direction: reverse;
+    animation-duration: var(--motion-specialist-parade);
+  }
+  .specialist-parade-set {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-4);
+    padding-inline-end: var(--space-4);
+  }
+  .specialist-parade-set img {
+    width: var(--specialist-robot-size);
+    height: var(--specialist-robot-size);
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .specialist-parade-rows:hover .specialist-parade-track,
+  .specialist-parade[data-paused="true"] .specialist-parade-track { animation-play-state: paused; }
+  .specialist-motion-toggle {
+    display: block;
+    min-height: var(--ui-control-height);
+    margin-inline-start: auto;
+    padding: var(--space-1);
+    border: 0;
+    background: none;
+    color: var(--le-muted);
+    font-size: var(--type-caption);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  @keyframes specialist-parade-drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .specialist-parade-track { animation: none; }
+    .specialist-motion-toggle { display: none; }
+  }
+
   /* Specialist Avatars Strip */
   .specialist-strip {
     position: relative;
@@ -551,34 +611,30 @@ const faqs = [
 
   .filter-bar {
     display: flex;
-    gap: 4px;
-    background: rgba(0, 0, 0, 0.05);
-    padding: 4px;
-    border-radius: 999px;
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    max-width: 100%;
+  }
+  @media (max-width: 479px) {
+    .filter-bar { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .filter-btn:last-child { grid-column: 1 / -1; }
   }
 
   .filter-btn {
-    padding: 7px 15px;
-    border-radius: 999px;
-    font-size: 0.76rem;
-    font-weight: 700;
-    border: none;
-    background: transparent;
-    color: var(--color-secondary-label, var(--color-secondary-label));
+    border: 1px solid var(--le-hairline);
+    background: none;
+    color: var(--le-muted);
     cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: var(--transition-feedback);
   }
 
-  .filter-btn:hover {
-    color: var(--color-label, var(--color-label));
-  }
+  .filter-btn:hover { background: var(--le-surface-hover); color: var(--le-ink); }
 
   .filter-btn.active {
-    background: var(--color-surface);
-    color: var(--color-label);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), inset 0 1px 0 var(--color-surface);
+    background: var(--le-ink);
+    border-color: var(--le-ink);
+    color: var(--card);
+    box-shadow: none;
   }
 
   .specialists-grid {
@@ -677,12 +733,9 @@ const faqs = [
     padding: 54px 28px;
     border-radius: 28px;
     text-align: center;
-    background:
-      radial-gradient(circle at 10% 90%, rgba(167, 232, 196, 0.25), transparent 45%),
-      radial-gradient(circle at 90% 10%, rgba(247, 207, 224, 0.2), transparent 45%),
-      linear-gradient(135deg, var(--color-label) 0%, var(--color-label) 100%);
-    color: var(--color-surface);
-    box-shadow: 0 24px 54px rgba(15, 23, 42, 0.18);
+    background: var(--surface-inverse);
+    color: var(--color-text-inverse);
+    box-shadow: none;
     overflow: hidden;
   }
 
@@ -701,16 +754,16 @@ const faqs = [
   }
 
   .closing-inner h2 {
-    font-size: clamp(1.6rem, 3.2vw, 2.3rem);
-    font-weight: 800;
-    color: var(--color-surface);
+    font-size: var(--type-section-title);
+    font-weight: 700;
+    color: var(--color-text-inverse);
     margin: 0 0 12px;
     letter-spacing: -0.03em;
   }
 
   .closing-inner p {
-    font-size: 0.95rem;
-    color: var(--color-separator);
+    font-size: var(--type-body);
+    color: var(--color-text-inverse-muted);
     margin: 0 0 28px;
     line-height: 1.6;
   }
