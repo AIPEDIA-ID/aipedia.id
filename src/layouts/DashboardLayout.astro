@@ -51,7 +51,7 @@ function isMobileTabActive(key: string): boolean {
   <body class="page-learnedge le-legacy-remap workspace-page antialiased font-sans">
     <div class="dashboard-shell flex h-screen overflow-hidden">
       <!-- Desktop Sidebar (macOS style inset card) -->
-      <aside id="dashboard-desktop-sidebar" class="dashboard-desktop-sidebar hidden md:flex shrink-0 p-3 h-full">
+      <aside id="dashboard-desktop-sidebar" class="dashboard-desktop-sidebar hidden md:flex shrink-0 h-full">
         <Sidebar activeNav={activeNav} user={user} />
       </aside>
 
@@ -99,7 +99,7 @@ function isMobileTabActive(key: string): boolean {
 
         <!-- Scrollable Page Content -->
         <main class="dashboard-main flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8">
-          <div class="max-w-6xl mx-auto w-full">
+          <div class="workspace-page-frame w-full">
             <slot />
           </div>
         </main>
@@ -220,7 +220,7 @@ function isMobileTabActive(key: string): boolean {
       }
 
       @media (min-width: 768px) and (max-width: 1023px) {
-        .dashboard-desktop-sidebar :global(.sidebar-container) {
+        .dashboard-desktop-sidebar :global(.sidebar-container:not(.is-collapsed)) {
           width: var(--sidebar-width-tablet);
         }
       }

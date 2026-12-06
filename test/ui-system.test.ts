@@ -96,6 +96,39 @@ describe("UI style system", () => {
     expect(reduced).toContain("scroll-behavior: auto !important");
   });
 
+  it("keeps Specialist examples free of colored side borders and nested decoration", () => {
+    const card = read("src/components/SpecialistCard.astro");
+    expect(card).not.toMatch(/border-left|linear-gradient|avatar-halo|card-glass-shine|font-style:\s*italic/);
+    expect(card).toContain('class="chat-btn btn-primary"');
+    expect(card).toContain('class="chat-btn secondary btn-secondary"');
+    expect(card).toContain("var(--specialist-prompt-height)");
+  });
+
+  it("keeps the requested Specialist animation scoped and controllable", () => {
+    const page = read("src/pages/spesialis.astro");
+    expect(page).toContain('[0, 6, 12].map');
+    expect(page).toContain('data-direction={row === 1 ? "left" : "right"}');
+    expect(page).toContain("animation-direction: reverse");
+    expect(page).toContain('aria-pressed="false"');
+    expect(page).toContain('aria-hidden="true"');
+    expect(page).toContain(".specialist-parade-track { animation: none; }");
+    expect(page).toContain('animation-play-state: paused');
+  });
+
+  it("reuses public links for the mobile disclosure", () => {
+    const navbar = read("src/components/nav/Navbar.astro");
+    expect(navbar.match(/<NavLinks\b/g)).toHaveLength(2);
+    expect(navbar).toContain('class="mobile-public-menu md:hidden"');
+    expect(navbar).toContain('event.key !== "Escape"');
+  });
+
+  it("consumes shared control metrics instead of sizing active navigation differently", () => {
+    for (const name of ["--ui-control-padding-block", "--ui-control-padding-inline", "--ui-control-font-size", "--ui-control-radius", "--ui-nav-padding"]) {
+      expect(tokens).toContain(`${name}:`);
+      expect(ui).toContain(`var(${name})`);
+    }
+  });
+
   it("keeps compatibility styles frozen outside an explicit migration", () => {
     const css = stripComments(read("src/styles/legacy.css")).replace(/\r\n/g, "\n").trim();
     expect(createHash("sha256").update(css).digest("hex")).toBe(

@@ -24,6 +24,16 @@ const { user, currentPath = "", class: className = "" } = Astro.props;
 
     <!-- Actions (User Profile or Sign In) -->
     <div class="navbar-actions flex items-center gap-2">
+      <details class="mobile-public-menu md:hidden">
+        <summary aria-label="Buka navigasi utama">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+          </svg>
+        </summary>
+        <div class="mobile-public-panel">
+          <NavLinks currentPath={currentPath} user={user} />
+        </div>
+      </details>
       <UserMenu user={user} />
     </div>
   </div>
@@ -35,35 +45,48 @@ const { user, currentPath = "", class: className = "" } = Astro.props;
     top: 0;
     z-index: 100;
     width: 100%;
+    max-width: var(--layout-width);
+    margin-inline: auto;
     display: flex;
     justify-content: center;
-    padding: calc(10px + var(--safe-top)) 16px 6px;
+    padding: calc(var(--space-2) + var(--safe-top)) var(--layout-gutter) var(--space-1);
     pointer-events: none;
   }
 
   .navbar-island {
+    position: relative;
     pointer-events: auto;
     width: 100%;
-    max-width: 860px;
-    height: 50px;
-    padding: 0 10px 0 16px;
+    min-width: 0;
+    min-height: var(--ui-nav-shell-height);
+    padding: var(--ui-nav-padding);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: var(--glass-header-bg);
-    -webkit-backdrop-filter: var(--glass-header-blur);
-    backdrop-filter: var(--glass-header-blur);
-    border: 1px solid var(--glass-header-border);
-    border-bottom: 1.5px solid var(--color-tint-hairline);
-    border-radius: 9999px;
-    box-shadow: var(--glass-header-shadow);
-    transition: all 0.2s ease;
-  }
-
-  @media (max-width: 640px) {
-    .navbar-island {
-      height: 46px;
-      padding: 0 8px 0 12px;
-    }
+    gap: var(--space-1);
+    background: var(--card);
+    border: 1px solid var(--le-hairline);
+    border-radius: var(--le-card-radius);
+    box-shadow: none;
+    backdrop-filter: none;
   }
 </style>
+
+<script>
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element;
+    document.querySelectorAll<HTMLDetailsElement>(".mobile-public-menu[open], .nav-services-dropdown[open]").forEach((menu) => {
+      if (!menu.contains(target) || target.closest("a")) menu.open = false;
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const menus = [...document.querySelectorAll<HTMLDetailsElement>(".mobile-public-menu[open], .nav-services-dropdown[open]")];
+    const menu = menus.filter((item) => item.getBoundingClientRect().width > 0).at(-1);
+    if (!menu) return;
+    menu.open = false;
+    menu.querySelector<HTMLElement>(":scope > summary")?.focus();
+    event.preventDefault();
+  });
+</script>

@@ -27,6 +27,8 @@ Use the LearnEdge-inspired neutral canvas, readable ink text, whitespace, white 
 
 Do not introduce ornamental `//` prefixes, terminal-style labels, decorative numbering, stabilo/highlighter headings, glows, shine layers, background blobs, textured pseudo-elements, full-card gradients, excessive pills, repeated pulses, or continuous marquees. A badge must convey useful status, access, or category information. A color accent must have a clear purpose.
 
+The explicitly requested exception is the Specialist hero's three character rows: right, left, right. Keep this animation scoped to that page, with a pause/resume control, hover pause, hidden decorative duplicates, and a static reduced-motion alternative. Specialist prompt examples are plain text, without colored side borders, nested panels, or italic styling.
+
 Apple/HIG references can inform hierarchy and accessibility; they do not override this project's restrained web styling or authorize adding Liquid Glass decoration. Preserve meaningful Specialist character artwork.
 
 ## 3. Where a change belongs
@@ -63,7 +65,8 @@ The `le` prefix and `le-legacy-remap` class are historical names, not homepage-o
 - Member pages use `.workspace-content`, `.workspace-section-heading`, and `.workspace-actions`. Their layout rhythm is defined centrally; do not replace it with arbitrary marketing-page spacing.
 - Use one semantic H1 per page and real heading levels. Muted copy must remain readable; do not use metadata/caption sizing for body paragraphs.
 - Keep cards structurally simple. Use neutral surfaces, hairlines, the shared radius, and shared padding; communicate interactive state with color/border feedback rather than movement.
-- Buttons and form controls consume the shared control-size token. Icon-only actions need an accessible name; links navigate and buttons perform actions. Preserve disabled, active, loading, and empty states.
+- Buttons and form controls consume the shared control-size, type, padding, and radius tokens. Navigation uses the same minimum control height, with a stable border in both inactive and active states so selection never shifts its geometry. Icon-only actions need an accessible name; links navigate and buttons perform actions. Preserve disabled, active, loading, and empty states.
+- Mobile public navigation reuses `NavLinks.astro` through a native disclosure instead of maintaining a second link list. Account menus support arrow/Home/End navigation, Escape focus restoration, and closing when focus leaves.
 
 ## 5. Reuse these components first
 
