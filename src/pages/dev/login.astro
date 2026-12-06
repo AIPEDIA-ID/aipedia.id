@@ -2,7 +2,7 @@
 export const prerender = false;
 import Base from "../../layouts/Base.astro";
 import { isProductionRuntime } from "../../config/auth";
-import { getCurrentUser } from "../../lib/data";
+import { getCurrentUser, isMockBypassActive } from "../../lib/data";
 
 if (!import.meta.env.DEV || isProductionRuntime()) {
   return new Response("Not found", { status: 404 });
@@ -11,6 +11,7 @@ if (!import.meta.env.DEV || isProductionRuntime()) {
 Astro.response.headers.set("Cache-Control", "no-store");
 Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
 const user = await getCurrentUser(Astro.cookies);
+const bypassActive = isMockBypassActive(Astro.cookies);
 ---
 
 <Base title="Development Login - AIPEDIA" bodyClass="page-learnedge le-legacy-remap" showFooter={false} user={user}>
@@ -24,6 +25,10 @@ const user = await getCurrentUser(Astro.cookies);
       <p class="dev-login-status" role="status">
         {user ? `Signed in as ${user.name} (${user.email}).` : "Currently signed out."}
       </p>
+      <!-- Mock Bypass Quick Switcher Banner -->
+      <a href={`/api/auth/mock-toggle?enable=${!bypassActive}`} class="btn-secondary">
+        {bypassActive ? "Disable free-access bypass" : "Enable free-access bypass"}
+      </a>
       <form method="post" action="/api/auth/mock-login?redirect=/app/dashboard">
         <button type="submit" class="btn-primary">Sign in to demo dashboard</button>
       </form>

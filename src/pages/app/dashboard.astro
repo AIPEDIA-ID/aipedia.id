@@ -104,6 +104,7 @@ const categories = [
         <input
           id="search-input"
           type="search"
+          aria-label="Cari materi"
           placeholder="Cari prompt, SOP, script WhatsApp, atau tutorial..."
           class="macos-search-field w-full pl-11 pr-24 py-3 text-sm rounded-xl focus:outline-none placeholder:text-[var(--color-tertiary-label)]"
         />
@@ -127,6 +128,7 @@ const categories = [
               type="button"
               class={`chip shrink-0 ${i === 0 ? "active" : ""}`}
               data-category={cat}
+              aria-pressed={i === 0}
             >
               {cat}
             </button>
@@ -138,7 +140,7 @@ const categories = [
     <!-- Primary Resource Section -->
     <div class="space-y-4">
       <div
-        class="flex items-center justify-between pb-2 border-b border-[var(--color-separator)]"
+        class="workspace-section-heading"
       >
         <div class="flex items-center gap-2">
           <h2 class="text-base font-bold text-[var(--color-label)]">
@@ -178,6 +180,7 @@ const categories = [
           })
         }
       </div>
+      <p id="resource-empty" class="text-sm text-[var(--color-secondary-label)]" role="status" hidden>Tidak ada materi yang cocok. Coba kata kunci atau kategori lain.</p>
     </div>
   </div>
 </DashboardLayout>
@@ -200,9 +203,17 @@ const categories = [
       const title = item.getAttribute("data-title") || "";
       const topics = item.getAttribute("data-topics") || "";
 
-      const matchesCat =
-        activeCategory === "Semua" ||
-        topics.toLowerCase().includes(activeCategory.toLowerCase());
+      const categoryKeys: Record<string, string[]> = {
+        "LLM Prompt": ["llm-prompt"],
+        "Visual AI": ["visual-prompt"],
+        "Customer Service": ["customer", "whatsapp", "closing"],
+        "Marketing & Content": ["marketing", "content", "konten", "copywriting"],
+        "Bisnis & SOP": ["bisnis", "sop", "operasional", "founder"],
+        "Produktivitas": ["produktivitas", "productivity", "workflow", "otomasi"],
+      };
+      const searchable = `${item.dataset.category || ""} ${topics} ${title}`.toLowerCase();
+      const matchesCat = activeCategory === "Semua" ||
+        (categoryKeys[activeCategory] || [activeCategory.toLowerCase()]).some((key) => searchable.includes(key));
       const matchesSearch =
         !query || title.includes(query) || topics.toLowerCase().includes(query);
 
@@ -212,14 +223,20 @@ const categories = [
     });
 
     if (countEl) countEl.textContent = String(visibleCount);
+    const empty = document.getElementById("resource-empty");
+    if (empty) empty.hidden = visibleCount > 0;
   }
 
   searchInput?.addEventListener("input", filterItems);
 
   chips.forEach((chip) => {
     chip.addEventListener("click", () => {
-      chips.forEach((c) => c.classList.remove("active"));
+      chips.forEach((c) => {
+        c.classList.remove("active");
+        c.setAttribute("aria-pressed", "false");
+      });
       chip.classList.add("active");
+      chip.setAttribute("aria-pressed", "true");
       activeCategory = chip.getAttribute("data-category") || "Semua";
       filterItems();
     });

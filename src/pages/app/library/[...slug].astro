@@ -5,10 +5,11 @@ import ResourceCard from "../../../components/ResourceCard.astro";
 import FolderCard from "../../../components/FolderCard.astro";
 import EmptyState from "../../../components/EmptyState.astro";
 import Icon from "../../../components/Icon.astro";
-import { getResources, getCurrentUser } from "../../../lib/data";
-import { toPublicView } from "../../../lib/content";
+import { getResources, getCurrentUser, getGrants } from "../../../lib/data";
+import { canAccess } from "../../../lib/access";
 
 const user = await getCurrentUser(Astro.cookies);
+const grants = user ? await getGrants(user.id, Astro.cookies) : [];
 const slug = Astro.params.slug;
 if (!slug) return Astro.redirect("/404");
 
@@ -132,7 +133,7 @@ const pageTitle = subcategorySlug
         {folders.length > 0 && (
           <div>
             <h2 class="text-headline section-label mb-3">Subkategori</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[var(--space-card-grid)]">
               {folders.map((f) => (
                 <FolderCard name={f.name} href={f.href} itemCount={f.count} />
               ))}
@@ -148,7 +149,7 @@ const pageTitle = subcategorySlug
             )}
             <div class="resource-grid">
               {itemsToShow.map((r) => (
-                <ResourceCard resource={r} hrefPrefix="/app/r" />
+                <ResourceCard resource={r} locked={!canAccess(r, grants)} hrefPrefix="/app/r" />
               ))}
             </div>
           </div>
@@ -165,7 +166,7 @@ const pageTitle = subcategorySlug
   .resource-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: var(--space-card-grid);
   }
   @media (min-width: 640px) {
     .resource-grid {

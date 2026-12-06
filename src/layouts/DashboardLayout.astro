@@ -1,5 +1,5 @@
 ---
-import "../styles/tokens.css";
+import "../styles/index.css";
 import Sidebar from "../components/sidebar/Sidebar.astro";
 import BrandLogo from "../components/BrandLogo.astro";
 import Icon from "../components/Icon.astro";
@@ -159,7 +159,23 @@ function isMobileTabActive(key: string): boolean {
         if ((event.target as HTMLElement).closest("a")) closeMobileSidebar();
       });
       document.addEventListener("keydown", (event) => {
+        if (!overlay || overlay.classList.contains("hidden")) return;
         if (event.key === "Escape") closeMobileSidebar();
+        if (event.key !== "Tab" || !panel) return;
+        const controls = [...panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), [tabindex="0"]')]
+          .filter((element) => element.offsetParent !== null);
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      });
+      window.matchMedia("(min-width: 768px)").addEventListener("change", (event) => {
+        if (event.matches) closeMobileSidebar();
       });
     </script>
 

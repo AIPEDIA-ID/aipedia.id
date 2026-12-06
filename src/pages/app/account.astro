@@ -83,8 +83,8 @@ function formatPrice(price: number): string {
           {user.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase()}
         </div>
         <div class="flex-1 min-w-0">
-          <h2 class="text-lg font-bold text-[var(--color-label)] truncate">{user.name}</h2>
-          <p class="text-sm text-[var(--color-secondary-label)] truncate">{user.email}</p>
+          <h2 class="text-lg font-bold text-[var(--color-label)]">{user.name}</h2>
+          <p class="profile-email text-sm text-[var(--color-secondary-label)]">{user.email}</p>
         </div>
         <a href="/catalog" class="btn-secondary-sm text-xs py-2 px-3">
           <span>Katalog Toko &rarr;</span>
