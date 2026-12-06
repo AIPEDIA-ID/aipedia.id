@@ -130,6 +130,35 @@ describe("UI style system", () => {
     expect(tokens).toContain("--specialist-carousel-card-width:");
   });
 
+  it("shares newsletter presentation between the footer and articles", () => {
+    const footer = read("src/components/Footer.astro");
+    const article = read("src/pages/news/[slug].astro");
+    expect(footer).toContain('import Newsletter from "./Newsletter.astro"');
+    expect(article).toContain('import Newsletter from "../../components/Newsletter.astro"');
+    expect(footer).not.toContain("newsletter-input-group");
+    expect(footer).not.toContain("localStorage");
+    expect(article).not.toContain("in-article-form");
+    expect(article).not.toContain("alert(");
+  });
+
+  it("gives newsletter fields explicit contrast and a shared type hierarchy", () => {
+    const newsletter = read("src/components/Newsletter.astro");
+    for (const name of ["--type-card-title", "--type-body", "--type-small", "--leading-heading", "--leading-body", "--ui-field-background", "--ui-field-foreground"]) {
+      expect(newsletter).toContain(`var(${name})`);
+      expect(tokens).toContain(`${name}:`);
+    }
+    expect(newsletter).toContain('for={`${id}-email`}');
+    expect(newsletter).not.toContain("!important");
+    expect(newsletter).toContain("grid-template-columns: minmax(0, 1fr) auto");
+  });
+
+  it("does not claim subscription success without a newsletter delivery service", () => {
+    const newsletter = read("src/components/Newsletter.astro");
+    expect(newsletter).toContain("Pendaftaran email belum tersedia.");
+    expect(newsletter.match(/\bdisabled\b/g)?.length).toBeGreaterThanOrEqual(2);
+    expect(newsletter).not.toMatch(/localStorage|innerHTML|alert\(|setTimeout/);
+  });
+
   it("reuses public links for the mobile disclosure", () => {
     const navbar = read("src/components/nav/Navbar.astro");
     expect(navbar.match(/<NavLinks\b/g)).toHaveLength(2);

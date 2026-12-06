@@ -47,6 +47,10 @@
   --type-section-title: clamp(1.375rem, 2.4vw, 1.75rem);
   --type-card-title: 1.125rem;
   --type-body: 1rem;
+  --type-small: 0.875rem;
+  --leading-heading: 1.3;
+  --leading-body: 1.6;
+  --leading-control: 1.4;
   --type-meta: 0.8125rem;
   --type-caption: 0.6875rem;
   --artwork-ink: #252522;
@@ -281,8 +285,18 @@
   --ui-control-radius: var(--radius-md);
   --ui-control-padding-block: 10px;
   --ui-control-padding-inline: 18px;
-  --ui-control-font-size: 0.875rem;
-  --ui-control-line-height: 1.4;
+  --ui-control-font-size: var(--type-small);
+  --ui-control-line-height: var(--leading-control);
+  --ui-field-background: var(--card);
+  --ui-field-foreground: var(--le-ink);
+  --ui-field-placeholder: var(--le-muted);
+  --ui-field-border: var(--color-tertiary-label);
+  --newsletter-form-width: 28rem;
+  --newsletter-foreground: var(--le-ink);
+  --newsletter-muted: var(--le-muted);
+  --newsletter-background: var(--card);
+  --newsletter-border: var(--le-hairline);
+  --newsletter-focus: var(--le-ink);
   --ui-nav-shell-height: 64px;
   --ui-nav-padding: 8px;
   --ui-nav-gap: 4px;
@@ -327,6 +341,14 @@
 /* ─── Chrome re-themed through scope only ───
    Navbar: redefine the glass-header tokens on the wrapper so the island
    becomes a soft warm-white pill. Global token values stay untouched. */
+.newsletter[data-tone="inverse"] {
+  --newsletter-foreground: var(--color-text-inverse);
+  --newsletter-muted: var(--color-text-inverse-muted);
+  --newsletter-background: transparent;
+  --newsletter-border: var(--color-separator);
+  --newsletter-focus: var(--color-text-inverse);
+}
+
 body.page-learnedge .app-navbar-wrapper {
   --glass-header-bg: rgba(255, 253, 249, 0.88);
   --glass-header-blur: blur(16px) saturate(160%);

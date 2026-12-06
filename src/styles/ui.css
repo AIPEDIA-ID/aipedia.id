@@ -28,7 +28,6 @@ body.page-learnedge .news-card,
 body.page-learnedge .article-body,
 body.page-learnedge .article-cover,
 body.page-learnedge .related-card,
-body.page-learnedge .footer-newsletter,
 body.page-learnedge .pricing-card,
 body.page-learnedge .product-card,
 body.page-learnedge .feed-card,
@@ -164,7 +163,6 @@ body.page-learnedge .app-footer {
   background-image: none;
   color: var(--color-label);
 }
-body.page-learnedge .app-footer .footer-newsletter { background: var(--footer-panel-background); border-color: var(--color-separator); }
 body.page-learnedge .app-footer .footer-link-list a:hover { color: var(--card); }
 body.page-learnedge .app-footer .highlight-link { color: var(--card) !important; }
 body.page-learnedge .tab-bar { box-shadow: none; background: var(--card); backdrop-filter: none; }
@@ -293,14 +291,7 @@ body.page-learnedge .mobile-public-panel .services-popover {
 body.page-learnedge :is(.tab-item, .dashboard-mobile-tab) { min-height: var(--mobile-nav-height); gap: var(--ui-nav-gap); }
 body.page-learnedge :is(.tab-label, .dashboard-mobile-tab > span) { font-size: var(--type-caption); line-height: 1.25; }
 
-/* Footer newsletter focus ring: the shared Footer's scoped rule hardcodes
-   an amber glow; re-point it to ink on the pages in scope only (homepage
-   footer keeps its current look). Scoped selector `.newsletter-input-group
-   [data-astro-cid]` is 0,2,0 — this wins at 0,3,1. */
-body.page-learnedge.le-legacy-remap .app-footer .newsletter-input-group:focus-within {
-  border-color: var(--le-ink);
-  box-shadow: var(--ui-newsletter-focus-ring);
-}
+/* Newsletter field contrast and focus are owned by Newsletter.astro. */
 
 .app-artwork {
   display: flex;

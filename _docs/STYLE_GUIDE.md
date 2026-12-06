@@ -76,6 +76,7 @@ The `le` prefix and `le-legacy-remap` class are historical names, not homepage-o
 | FAQ disclosure | `src/components/FaqItem.astro` (`q`, `a` or a slot, optional `open`) |
 | General catalog/product/resource/news artwork | `src/components/AppArtwork.astro` (`src`, `alt`, standard image attributes) |
 | Shared icons | `src/components/Icon.astro` |
+| Newsletter surface, form, and availability | `src/components/Newsletter.astro` (`id`, `tone`) |
 | Catalog and product cards | `src/components/CatalogCard.astro`, `src/components/ProductCard.astro` |
 | Learning-resource variants | `src/components/cards/CourseCard.astro`, `StandardCard.astro`, `PromptImageCard.astro` |
 | Specialist presentation | `src/components/SpecialistCard.astro`, `SpecialistSalesPage.astro` |
@@ -86,6 +87,8 @@ The `le` prefix and `le-legacy-remap` class are historical names, not homepage-o
 Read the component's current props and consumers before modifying it. For example, `SectionHeading` does not accept a description prop: do not invent one in a caller and silently lose content.
 
 `AppArtwork` replaces legacy fallback/robot thumbnails at render time and preserves custom images. Dedicated Specialist pages keep their character avatars. Do not rewrite product metadata or replace all images indiscriminately. Decorative artwork uses an empty alt; meaningful artwork needs useful alternative text.
+
+Newsletter typography uses `--type-card-title` for its heading, `--type-body` for copy and email entry, and `--type-small` for labels, buttons, and supporting text. Use the shared leading tokens rather than local font-size/line-height pairs. The footer's supporting text and links use the same small-text scale. Fields own their foreground/background through `--ui-field-*`; never inherit inverse footer text into a light input. The shared newsletter component renders an explicit unavailable state with disabled controls until a real delivery service is connected; do not replace it with local storage, alerts, or simulated success. Each instance needs a unique `id` for its label and explanatory text.
 
 ## 6. Responsive behavior, motion, and accessibility
 

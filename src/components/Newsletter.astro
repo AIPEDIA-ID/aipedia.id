@@ -1,0 +1,139 @@
+---
+interface Props {
+  id: string;
+  tone?: "default" | "inverse";
+}
+
+const { id, tone = "default" } = Astro.props;
+---
+
+<section class="newsletter" data-tone={tone} aria-labelledby={`${id}-title`}>
+  <div class="newsletter-copy">
+    <h2 class="newsletter-title" id={`${id}-title`}>Update AI mingguan</h2>
+    <p class="newsletter-description">Prompt, studi kasus, dan tips AI untuk bisnis.</p>
+  </div>
+  <form class="newsletter-form" data-newsletter-form aria-labelledby={`${id}-title`} aria-describedby={`${id}-notice`}>
+    <label class="newsletter-label" for={`${id}-email`}>Alamat email</label>
+    <div class="newsletter-row">
+      <input
+        class="newsletter-field"
+        type="email"
+        id={`${id}-email`}
+        name="email"
+        placeholder="nama@contoh.com"
+        autocomplete="email"
+        inputmode="email"
+        aria-describedby={`${id}-notice`}
+        disabled
+      />
+      <button class="newsletter-submit" type="submit" disabled>Daftar update</button>
+    </div>
+    <p class="newsletter-notice" id={`${id}-notice`}>
+      Pendaftaran email belum tersedia. <a href="/news">Baca update AI</a>.
+    </p>
+  </form>
+</section>
+
+<script>
+  // Newsletter availability handler
+  function initNewsletterForms() {
+    document.querySelectorAll<HTMLFormElement>("[data-newsletter-form]").forEach((form) => {
+      if (form.dataset.initialized) return;
+      form.dataset.initialized = "true";
+      // Prevent native submissions until a delivery service is connected.
+      form.addEventListener("submit", (event) => event.preventDefault());
+    });
+  }
+  initNewsletterForms();
+  document.addEventListener("astro:page-load", initNewsletterForms);
+</script>
+
+<style>
+  .newsletter {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-3);
+    padding: var(--space-panel);
+    border: 1px solid var(--newsletter-border);
+    border-radius: var(--le-card-radius);
+    background: var(--newsletter-background);
+    color: var(--newsletter-foreground);
+    font-family: var(--font-sans);
+  }
+  .newsletter[data-tone="inverse"] {
+    padding: 0 0 var(--space-4);
+    border: 0;
+    border-bottom: 1px solid var(--newsletter-border);
+    border-radius: 0;
+  }
+  .newsletter-copy, .newsletter-form { min-width: 0; }
+  .newsletter .newsletter-title {
+    margin: 0 0 var(--space-1);
+    color: var(--newsletter-foreground);
+    font-size: var(--type-card-title);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+    letter-spacing: normal;
+  }
+  .newsletter .newsletter-description {
+    margin: 0;
+    color: var(--newsletter-muted);
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
+  }
+  .newsletter-form { width: 100%; margin: 0; }
+  .newsletter-label {
+    display: block;
+    margin-bottom: var(--space-1);
+    color: var(--newsletter-foreground);
+    font-size: var(--type-small);
+    font-weight: 600;
+    line-height: var(--leading-control);
+  }
+  .newsletter-row { display: grid; min-width: 0; gap: var(--space-1); }
+  .newsletter .newsletter-field, .newsletter .newsletter-submit {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--ui-control-height);
+    height: var(--ui-control-height);
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--ui-field-border);
+    border-radius: var(--ui-control-radius);
+    background: var(--ui-field-background);
+    color: var(--ui-field-foreground);
+    font-family: inherit;
+    line-height: var(--leading-control);
+    box-shadow: none;
+    opacity: 1;
+  }
+  .newsletter .newsletter-field { font-size: var(--type-body); }
+  .newsletter-field::placeholder { color: var(--ui-field-placeholder); opacity: 1; }
+  .newsletter .newsletter-submit {
+    font-size: var(--type-small);
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--le-surface-hover);
+    color: var(--le-muted);
+    cursor: not-allowed;
+  }
+  .newsletter-field:focus-visible, .newsletter-submit:focus-visible, .newsletter-notice a:focus-visible {
+    outline: 2px solid var(--newsletter-focus);
+    outline-offset: 3px;
+  }
+  .newsletter .newsletter-notice {
+    margin: var(--space-1) 0 0;
+    color: var(--newsletter-muted);
+    font-size: var(--type-small);
+    line-height: var(--leading-body);
+    overflow-wrap: anywhere;
+  }
+  .newsletter-notice a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  @media (min-width: 640px) {
+    .newsletter-row { grid-template-columns: minmax(0, 1fr) auto; }
+  }
+  @media (min-width: 768px) {
+    .newsletter { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+    .newsletter-form { max-width: var(--newsletter-form-width); justify-self: end; }
+  }
+</style>
