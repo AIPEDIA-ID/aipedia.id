@@ -288,6 +288,7 @@
   --ui-nav-gap: 4px;
   --ui-nav-icon-size: 24px;
   --specialist-avatar-size: 64px;
+  --specialist-carousel-card-width: min(76vw, 20rem);
   --specialist-robot-size: clamp(3rem, 7vw, 4.5rem);
   --motion-specialist-parade: 60s;
   --motion-specialist-parade-alt: 72s;

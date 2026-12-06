@@ -101,18 +101,33 @@ describe("UI style system", () => {
     expect(card).not.toMatch(/border-left|linear-gradient|avatar-halo|card-glass-shine|font-style:\s*italic/);
     expect(card).toContain('class="chat-btn btn-primary"');
     expect(card).toContain('class="chat-btn secondary btn-secondary"');
-    expect(card).toContain("var(--specialist-prompt-height)");
+    expect(card).not.toContain("var(--specialist-prompt-height)");
   });
 
-  it("keeps the requested Specialist animation scoped and controllable", () => {
+  it("does not render a standalone character strip in the Specialist hero", () => {
     const page = read("src/pages/spesialis.astro");
-    expect(page).toContain('[0, 6, 12].map');
+    expect(page).not.toContain("data-specialist-parade");
+    expect(page).not.toContain("specialist-parade-track");
+    expect(page).not.toContain('<img src={assistant.image}');
+  });
+
+  it("runs Specialist cards in three alternating rows with accessible visual copies", () => {
+    const page = read("src/pages/spesialis.astro");
+    expect(page).toContain('[0, 1, 2].map');
     expect(page).toContain('data-direction={row === 1 ? "left" : "right"}');
+    expect(page).toContain("<SpecialistCard assistant={assistant} />");
     expect(page).toContain("animation-direction: reverse");
-    expect(page).toContain('aria-pressed="false"');
-    expect(page).toContain('aria-hidden="true"');
-    expect(page).toContain(".specialist-parade-track { animation: none; }");
+    expect(page).toContain("specialist-cards-drift");
+    expect(page).toContain('copy.setAttribute("aria-hidden", "true")');
+    expect(page).toContain('copy.removeAttribute("id")');
+    expect(page).toContain("child.tabIndex = -1");
+    expect(page).toContain('carousel.dataset.paused = String(paused)');
     expect(page).toContain('animation-play-state: paused');
+    expect(page).toContain('prefers-reduced-motion: reduce');
+    expect(page).toContain('[data-carousel-copy] { display: none; }');
+    expect(page).toContain("activeFilter === \"all\" || slide.dataset.category === activeFilter");
+    expect(page).toContain("new ResizeObserver");
+    expect(tokens).toContain("--specialist-carousel-card-width:");
   });
 
   it("reuses public links for the mobile disclosure", () => {

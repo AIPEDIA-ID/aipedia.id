@@ -75,25 +75,7 @@ const faqs = [
         </a>
       </div>
 
-      <!-- Quick Avatars Strip -->
-      <div class="specialist-parade" data-specialist-parade>
-        <div class="specialist-parade-rows" aria-hidden="true">
-          {[0, 6, 12].map((offset, row) => (
-            <div class="specialist-parade-row" data-direction={row === 1 ? "left" : "right"}>
-              <div class="specialist-parade-track">
-                {[0, 1].map(() => (
-                  <div class="specialist-parade-set">
-                    {[...assistants.slice(offset), ...assistants.slice(0, offset)].map((assistant) => (
-                      <img src={assistant.image} alt="" width="72" height="72" loading="lazy" decoding="async" />
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-        <button type="button" class="specialist-motion-toggle" aria-pressed="false">Jeda animasi</button>
-      </div>
+      <!-- Specialist introduction. -->
     </section>
 
     <!-- Interactive Directory / Filter Section -->
@@ -105,24 +87,40 @@ const faqs = [
         </div>
 
         <!-- Filter Buttons (Apple Segmented Control) -->
-        <div class="filter-bar" role="tablist">
-          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+        <div class="filter-bar" role="group" aria-label="Filter kategori spesialis">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
             Semua (17)
           </button>
-          <button class="filter-btn" data-filter="marketing" role="tab" aria-selected="false">
+          <button type="button" class="filter-btn" data-filter="marketing" aria-pressed="false">
             Marketing (10)
           </button>
-          <button class="filter-btn" data-filter="business" role="tab" aria-selected="false">
+          <button type="button" class="filter-btn" data-filter="business" aria-pressed="false">
             Bisnis & Operasional (7)
           </button>
         </div>
       </div>
 
-      <!-- Cards Grid -->
-      <div class="specialists-grid">
-        {assistants.map((assistant) => (
-          <SpecialistCard assistant={assistant} />
-        ))}
+      <!-- Running Specialist cards. -->
+      <div class="specialist-carousel" data-specialist-carousel role="region" aria-roledescription="carousel" aria-labelledby="directory-title">
+        <div class="specialist-carousel-toolbar" data-carousel-toolbar>
+          <button type="button" class="btn-secondary" data-carousel-toggle aria-pressed="false">Jeda pergerakan kartu</button>
+        </div>
+        <div class="specialist-carousel-rows">
+          {[0, 1, 2].map((row) => (
+            <div class="specialist-carousel-row" data-direction={row === 1 ? "left" : "right"}>
+              <div class="specialist-carousel-track">
+                <div class="specialist-carousel-set" data-carousel-original>
+                  {assistants.slice(row * Math.ceil(assistants.length / 3), (row + 1) * Math.ceil(assistants.length / 3)).map((assistant) => (
+                    <div class="specialist-carousel-slide" data-specialist-slide data-category={assistant.category}>
+                      <SpecialistCard assistant={assistant} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="sr-only" role="status" data-carousel-status></p>
       </div>
     </section>
 
@@ -236,40 +234,101 @@ const faqs = [
 </SalesLayout>
 
 <script>
-  const parade = document.querySelector<HTMLElement>("[data-specialist-parade]");
-  const motionToggle = parade?.querySelector<HTMLButtonElement>(".specialist-motion-toggle");
-  motionToggle?.addEventListener("click", () => {
-    const paused = parade?.dataset.paused !== "true";
-    if (parade) parade.dataset.paused = String(paused);
-    motionToggle.setAttribute("aria-pressed", String(paused));
-    motionToggle.textContent = paused ? "Lanjutkan animasi" : "Jeda animasi";
-  });
+  // Specialist carousel controls
+  function initSpecialistCarousel() {
+    const carousel = document.querySelector<HTMLElement>("[data-specialist-carousel]");
+    if (!carousel || carousel.dataset.initialized) return;
+    carousel.dataset.initialized = "true";
 
-  // Filter buttons interaction
-  document.addEventListener("DOMContentLoaded", () => {
-    const filterBtns = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
-    const cards = document.querySelectorAll<HTMLElement>(".specialist-card");
+    const rows = [...carousel.querySelectorAll<HTMLElement>(".specialist-carousel-row")];
+    const slides = [...carousel.querySelectorAll<HTMLElement>("[data-specialist-slide]")];
+    const filters = [...document.querySelectorAll<HTMLButtonElement>(".filter-btn")];
+    const toggle = carousel.querySelector<HTMLButtonElement>("[data-carousel-toggle]")!;
+    const toolbar = carousel.querySelector<HTMLElement>("[data-carousel-toolbar]")!;
+    const status = carousel.querySelector<HTMLElement>("[data-carousel-status]")!;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let activeFilter = "all";
 
-    filterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach((b) => {
-          b.classList.remove("active");
-          b.setAttribute("aria-selected", "false");
+    function visualCopy(element: HTMLElement) {
+      const copy = element.cloneNode(true) as HTMLElement;
+      copy.setAttribute("aria-hidden", "true");
+      copy.dataset.carouselCopy = "true";
+      copy.removeAttribute("data-carousel-original");
+      copy.removeAttribute("data-specialist-slide");
+      copy.removeAttribute("id");
+      copy.querySelectorAll("[id]").forEach((child) => child.removeAttribute("id"));
+      copy.querySelectorAll("[data-specialist-slide]").forEach((child) => child.removeAttribute("data-specialist-slide"));
+      copy.querySelectorAll<HTMLElement>("a, button, input, select, textarea, [tabindex]").forEach((child) => child.tabIndex = -1);
+      return copy;
+    }
+
+    function renderRows() {
+      carousel.dataset.ready = "false";
+      const matching = slides.filter((slide) => activeFilter === "all" || slide.dataset.category === activeFilter);
+      const count = Math.ceil(matching.length / rows.length);
+      rows.forEach((row, index) => {
+        const track = row.querySelector<HTMLElement>(".specialist-carousel-track")!;
+        const original = row.querySelector<HTMLElement>("[data-carousel-original]")!;
+        track.querySelectorAll(":scope > [data-carousel-copy]").forEach((copy) => copy.remove());
+        const members = matching.slice(index * count, (index + 1) * count);
+        original.replaceChildren(...members);
+        row.hidden = members.length === 0;
+        row.scrollLeft = 0;
+        if (!members.length) return;
+        const repeats = Math.ceil(row.clientWidth / original.scrollWidth);
+        for (let repeat = 1; repeat < repeats; repeat++) original.append(...members.map(visualCopy));
+        track.append(visualCopy(original));
+      });
+      carousel.dataset.ready = "true";
+      return matching.length;
+    }
+
+    filters.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter || "all";
+        filters.forEach((filter) => {
+          const selected = filter === button;
+          filter.classList.toggle("active", selected);
+          filter.setAttribute("aria-pressed", String(selected));
         });
-        btn.classList.add("active");
-        btn.setAttribute("aria-selected", "true");
-
-        const target = btn.dataset.filter;
-        cards.forEach((card) => {
-          if (target === "all" || card.dataset.category === target) {
-            card.style.display = "flex";
-          } else {
-            card.style.display = "none";
-          }
-        });
+        status.textContent = `${renderRows()} spesialis ditampilkan.`;
       });
     });
-  });
+
+    toggle.addEventListener("click", () => {
+      const paused = carousel.dataset.paused !== "true";
+      carousel.dataset.paused = String(paused);
+      toggle.setAttribute("aria-pressed", String(paused));
+      toggle.textContent = paused ? "Lanjutkan pergerakan kartu" : "Jeda pergerakan kartu";
+    });
+
+    carousel.addEventListener("focusin", (event) => {
+      const target = event.target as HTMLElement;
+      if (target.matches(":focus-visible") && target.closest(".specialist-carousel-row")) {
+        requestAnimationFrame(() => target.scrollIntoView({ block: "nearest", inline: "nearest" }));
+      }
+    });
+
+    const syncMotion = () => toolbar.hidden = reducedMotion.matches;
+    reducedMotion.addEventListener("change", syncMotion);
+    syncMotion();
+    renderRows();
+    let width = carousel.clientWidth;
+    const observer = new ResizeObserver(([entry]) => {
+      const next = Math.round(entry.contentRect.width);
+      if (next === width) return;
+      width = next;
+      renderRows();
+    });
+    observer.observe(carousel);
+    document.addEventListener("astro:before-swap", () => {
+      observer.disconnect();
+      reducedMotion.removeEventListener("change", syncMotion);
+    }, { once: true });
+  }
+
+  initSpecialistCarousel();
+  document.addEventListener("astro:page-load", initSpecialistCarousel);
 </script>
 
 <style>
@@ -462,54 +521,6 @@ const faqs = [
     border-color: rgba(0, 0, 0, 0.2);
   }
 
-  .specialist-parade { min-width: 0; margin-top: var(--space-5); }
-  .specialist-parade-rows { display: grid; gap: var(--space-2); }
-  .specialist-parade-row { overflow: hidden; }
-  .specialist-parade-track {
-    display: flex;
-    width: max-content;
-    animation: specialist-parade-drift var(--motion-specialist-parade-alt) linear infinite;
-  }
-  .specialist-parade-row[data-direction="right"] .specialist-parade-track {
-    animation-direction: reverse;
-    animation-duration: var(--motion-specialist-parade);
-  }
-  .specialist-parade-set {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: var(--space-4);
-    padding-inline-end: var(--space-4);
-  }
-  .specialist-parade-set img {
-    width: var(--specialist-robot-size);
-    height: var(--specialist-robot-size);
-    object-fit: contain;
-    flex-shrink: 0;
-  }
-  .specialist-parade-rows:hover .specialist-parade-track,
-  .specialist-parade[data-paused="true"] .specialist-parade-track { animation-play-state: paused; }
-  .specialist-motion-toggle {
-    display: block;
-    min-height: var(--ui-control-height);
-    margin-inline-start: auto;
-    padding: var(--space-1);
-    border: 0;
-    background: none;
-    color: var(--le-muted);
-    font-size: var(--type-caption);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-  }
-  @keyframes specialist-parade-drift {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .specialist-parade-track { animation: none; }
-    .specialist-motion-toggle { display: none; }
-  }
 
   /* Specialist Avatars Strip */
   .specialist-strip {
@@ -637,10 +648,39 @@ const faqs = [
     box-shadow: none;
   }
 
-  .specialists-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 22px;
+  .specialist-carousel, .specialist-carousel-rows { display: grid; min-width: 0; gap: var(--space-card-grid); }
+  .specialist-carousel-toolbar { display: flex; justify-content: flex-end; }
+  .specialist-carousel:not([data-ready="true"]) .specialist-carousel-toolbar,
+  .specialist-carousel-toolbar[hidden], .specialist-carousel-row[hidden] { display: none; }
+  .specialist-carousel-row { min-width: 0; overflow: hidden; }
+  .specialist-carousel-track { display: flex; width: max-content; }
+  .specialist-carousel-set { display: flex; flex-shrink: 0; gap: var(--space-card-grid); padding-inline-end: var(--space-card-grid); }
+  .specialist-carousel-slide {
+    display: flex;
+    flex: 0 0 var(--specialist-carousel-card-width);
+    width: var(--specialist-carousel-card-width);
+    box-sizing: border-box;
+    padding: var(--ui-card-padding);
+    background: var(--card);
+    border: 1px solid var(--le-hairline);
+    border-radius: var(--le-card-radius);
+  }
+  .specialist-carousel[data-ready="true"] .specialist-carousel-track { animation: specialist-cards-drift var(--motion-specialist-parade-alt) linear infinite; }
+  .specialist-carousel[data-ready="true"] [data-direction="right"] .specialist-carousel-track { animation-direction: reverse; animation-duration: var(--motion-specialist-parade); }
+  .specialist-carousel[data-paused="true"] .specialist-carousel-track,
+  .specialist-carousel-row:is(:hover, :focus-within) .specialist-carousel-track { animation-play-state: paused; }
+  .specialist-carousel:not([data-ready="true"]) .specialist-carousel-row,
+  .specialist-carousel-row:has(:focus-visible) { overflow-x: auto; }
+  .specialist-carousel-row:has(:focus-visible) .specialist-carousel-track { animation: none; transform: none; }
+  @keyframes specialist-cards-drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .specialist-carousel[data-ready="true"] .specialist-carousel-track { animation: none; transform: none; }
+    .specialist-carousel-row { overflow-x: auto; }
+    [data-carousel-copy] { display: none; }
+    .specialist-carousel-toolbar { display: none; }
   }
 
   /* Highlights Section */

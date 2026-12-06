@@ -27,7 +27,7 @@ Use the LearnEdge-inspired neutral canvas, readable ink text, whitespace, white 
 
 Do not introduce ornamental `//` prefixes, terminal-style labels, decorative numbering, stabilo/highlighter headings, glows, shine layers, background blobs, textured pseudo-elements, full-card gradients, excessive pills, repeated pulses, or continuous marquees. A badge must convey useful status, access, or category information. A color accent must have a clear purpose.
 
-The explicitly requested exception is the Specialist hero's three character rows: right, left, right. Keep this animation scoped to that page, with a pause/resume control, hover pause, hidden decorative duplicates, and a static reduced-motion alternative. Specialist prompt examples are plain text, without colored side borders, nested panels, or italic styling.
+The explicitly requested exception is the Specialist directory's three rows of running cards: right, left, right. Animate the complete cards, not a separate character strip. Keep this animation scoped to that page, with a pause/resume control, hover/focus pause, and a manually scrollable static reduced-motion/no-JavaScript alternative. Visual copies must have no duplicate IDs or keyboard tab stops and must be hidden from assistive technology; canonical cards remain accessible. Rebuild the rows when filtering or resizing so every row stays filled. Specialist prompt examples are plain text, without colored side borders, nested panels, italic styling, or fixed example heights.
 
 Apple/HIG references can inform hierarchy and accessibility; they do not override this project's restrained web styling or authorize adding Liquid Glass decoration. Preserve meaningful Specialist character artwork.
 

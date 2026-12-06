@@ -4,7 +4,9 @@
 
 **Baseline source:** `e4b5910`, working tree bersih saat pemeriksaan dimulai.
 
-**Status:** analisis saja. Implementasi UI dihentikan atas permintaan pengguna. Dokumen ini bukan persetujuan untuk mengeksekusi usulan di bawah.
+**Status baseline:** implementasi UI menyeluruh dihentikan atas permintaan pengguna. Dokumen ini bukan persetujuan untuk mengeksekusi seluruh usulan di bawah.
+
+**Tindak lanjut yang diminta eksplisit:** pengguna kemudian meminta carousel kartu Spesialis langsung dijalankan. Pengecualian terbatas ini telah diimplementasikan: tiga baris kartu kanan–kiri–kanan, filter kategori, jeda/lanjut, hover/focus pause, dan alternatif reduced motion. Tidak ada strip karakter terpisah. Perombakan UI lainnya tetap menunggu persetujuan audit. Verifikasi setelah perubahan ini: 22 tes arsitektur UI lulus; full suite 165 lulus dan 26 dilewati; build berhasil dengan warning Cloudflare/prerender yang sudah ada. Pengujian browser mencakup arah gerak, filter, resize, jeda, ID unik, dan duplikasi visual pada 320/768/1440px. Cabang CSS reduced motion diuji dengan mengaktifkan media rule pada iframe QA, bukan mengubah preferensi sistem operasi.
 
 ## 1. Kesimpulan utama
 
@@ -150,7 +152,7 @@ Screenshot sesi tidak disalin menjadi aset aplikasi. ID di atas mengacu pada gam
 - Source terkini mengarah ke item tanpa frame, tetapi komposisi itu **belum mendapat persetujuan pengguna**. Jangan menganggap penghapusan border otomatis menghasilkan layout yang rapi.
 - Halaman direktori memiliki 17 item, comparison, highlights, platform, pricing, FAQ, dan CTA. Tinggi dokumen desktop sekitar 6.230px pada diagnostik awal; setiap bagian perlu punya fungsi yang jelas.
 
-**Kebutuhan yang sudah dinyatakan pengguna:** robot di halaman Spesialis tetap digunakan; tiga baris bergerak kanan–kiri–kanan; tidak ada aksen border samping pada prompt. Pause/reduced-motion tetap diperlukan.
+**Klarifikasi pengguna setelah audit:** yang bergerak adalah **kartu Spesialis**, bukan deretan karakter/avatar terpisah. Tiga baris kartu bergerak **atas ke kanan, tengah ke kiri, bawah ke kanan**. Strip karakter yang sebelumnya dibuat merupakan salah interpretasi dan dihapus. Tidak ada aksen border samping pada prompt. Carousel kartu harus dapat dijeda dan menghormati reduced motion; pengguna kemudian meminta implementasi carousel ini secara eksplisit, sehingga bagian terbatas ini sudah dijalankan tanpa melanjutkan perombakan UI lain. Klarifikasi ini tidak otomatis menghapus avatar di seluruh detail karakter.
 
 **Usulan:** sepakati satu komposisi item dan hero pada desktop/mobile, lalu cek 17 variasi konten. Jangan lagi berganti antara boxed/unboxed atau tinggi tetap tanpa pembandingan seluruh grid.
 
@@ -225,7 +227,7 @@ Semua route di tabel diperiksa pada 320/768/1440px lewat DOM/computed style. “
 | `/` | Tinjau alur hero → bukti → konten → CTA; ProductCard/checkout dan konsistensi navigasi memerlukan review. |
 | `/catalog` | Prioritas utama komposisi: F02, F03, F05, F07. Uji foto portrait, artwork, semua jenis item, dan halaman penuh. |
 | `/products/starter-pack-prompt` | Template detail produk diperiksa; perlu kontrak panel beli, light/dark, CTA, dan modal yang konsisten. Slug lain belum diperiksa. |
-| `/spesialis` | F09/F10; komposisi item dan hero belum disetujui; kebutuhan robot kanan–kiri–kanan harus dipertahankan. |
+| `/spesialis` | F09/F10; komposisi item dan hero belum disetujui; carousel yang diminta berisi kartu, bergerak kanan–kiri–kanan, bukan strip karakter. |
 | `/spesialis/mita` | Template masih memiliki closing gradient biru; perlu penyatuan semantic surface. Tidak menganggap computed contrast solid-only sebagai bukti teks gagal di atas gradient. |
 | `/pro` | F01 terkonfirmasi: heading checkout putih di atas putih. Periksa harga dan seluruh teks panel bersama-sama. |
 | `/news` | Tidak ada blocker baru dari diagnostik terbatas; review ritme cover, grid, dan newsletter secara visual. |
@@ -250,7 +252,7 @@ Semua route di tabel diperiksa pada 320/768/1440px lewat DOM/computed style. “
 ## 5. Keputusan yang harus disepakati sebelum implementasi
 
 1. **Komposisi katalog:** proporsi banner All-Access, satu sistem filter yang jelas, keluarga kartu dan frame gambar.
-2. **Karakter direktori Spesialis:** boxed atau unboxed, hirarki nama/peran/robot/prompt, serta ukuran tiga baris robot. Arah geraknya sudah ditentukan pengguna, bukan untuk diperdebatkan ulang.
+2. **Komposisi direktori Spesialis:** boxed atau unboxed, hierarki nama/peran/prompt, serta ukuran dan kepadatan tiga baris **kartu**. Isi carousel bukan gambar karakter terpisah; arah kanan–kiri–kanan sudah ditentukan pengguna.
 3. **Navigasi member:** lebar dan kepadatan sidebar, rel ikon/teks, grouping, collapsed/tablet/mobile states, serta fungsi dashboard dibanding Vault/Koleksi.
 4. **Surface dan type hierarchy:** kapan panel gelap dipakai, pasangan warna teksnya, dan tingkat teks kecil yang masih terbaca.
 5. **Peran kontrol:** tombol primary/secondary/text/icon, filter, dan nav item harus jelas; jangan kembali menyatukan semuanya lewat prefix class.
@@ -300,7 +302,7 @@ Belum ada keputusan di atas yang boleh dianggap disetujui hanya karena source su
 - Alignment sidebar benar pada expanded/collapsed/tablet/mobile; active state tidak menggeser geometri.
 - Jarak section, kepadatan listing, dan hierarki CTA diterima melalui review tampilan utuh, bukan hanya angka CSS.
 - Tidak ada tinggi konten tetap yang dipakai untuk menyembunyikan masalah komposisi tanpa alasan yang disepakati.
-- Robot hanya menjadi karakter utama di konteks Spesialis; tiga baris bergerak sesuai permintaan, dapat dijeda, dan tidak memaksa animasi pada reduced motion.
+- Tidak ada strip karakter terpisah di hero Spesialis. Carousel berisi tiga baris kartu kanan–kiri–kanan, dapat dijeda, dan menghormati reduced motion. Carousel kartu sudah diimplementasikan atas instruksi eksplisit pengguna; persetujuan audit tetap diperlukan untuk perombakan UI lainnya.
 - Tes dan build hijau diperlukan, tetapi **tidak cukup** untuk menyatakan UI rapi. Persetujuan visual pengguna tetap menjadi gate.
 
 ---
